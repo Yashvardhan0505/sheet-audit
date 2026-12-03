@@ -78,3 +78,13 @@ def test_explain_shows_what_failing_formulas_read(tmp_path):
     assert "    Nope!C3: sheet 'Nope' does not exist" in lines
     assert "S!B2  =A3+1  ->  #VALUE!" in lines
     assert "    $S!A1 = 'Q1'  ('$' before a sheet name is not valid Excel)" in lines
+
+
+def test_dollar_before_sheet_name_counts_as_a_problem(tmp_path):
+    from openpyxl import Workbook
+    from sheet_audit.spec import evaluate, problems
+    wb = Workbook()
+    wb.active.title = "S"
+    wb.active["A1"], wb.active["A2"] = 3, "=$S!A1*2"  # pycel would compute 6
+    wb.save(tmp_path / "w.xlsx")
+    assert problems(evaluate(tmp_path / "w.xlsx")) == ["S!A2: #SYNTAX: '$' before a sheet name is not valid Excel"]

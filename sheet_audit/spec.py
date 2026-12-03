@@ -132,12 +132,16 @@ def evaluate(path: Path) -> dict[tuple[str, str], object]:
     xl = ExcelCompiler(filename=str(path))
     wb = load_workbook(path)
     values = {}
-    for sheet, coord, _ in formula_cells(wb):
+    for sheet, coord, f in formula_cells(wb):
         try:
             values[(sheet, coord)] = xl.evaluate(f"'{sheet}'!{coord}")
         except Exception as e:  # pycel raises on unsupported functions and cycles
             last = (str(e).strip().splitlines() or [""])[-1]  # pycel includes a traceback
             values[(sheet, coord)] = f"#EXC {type(e).__name__}: {last}"
+        # pycel reads '$Inputs!B4' as Inputs!B4, but Excel rejects the formula.
+        if any(t.type == "OPERAND" and t.subtype == "RANGE" and t.value.startswith("$") and "!" in t.value
+               for t in tokens(f)):
+            values[(sheet, coord)] = "#SYNTAX: '$' before a sheet name is not valid Excel"
     return values
 
 
