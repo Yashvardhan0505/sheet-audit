@@ -179,6 +179,35 @@ same `$` signs. The seed of such a chain is exempt.
 | after the label fixes | 80 (58%) | 62 (45%) | 3 | 8, all real |
 | with hand-written patterns | **88 (64%)** | **66 (48%)** | **2** | 9, all real (new: ws004 B3, C3, the `$A2` slip found by hand) |
 
-On the fixtures over 4 seeds: one more catch on each, no new alarms. The
-AI-reviewer table above was measured with the earlier rules; `hybrid` and
-`union` build on the rules and need a rerun.
+On the fixtures over 4 seeds: one more catch on each, no new alarms.
+
+## Final development-set comparison (rules with hand-written patterns)
+
+| Reviewer | Caught | Caught (high only) | New alarms | Issues on untouched | Precision (labels) |
+|---|---|---|---|---|---|
+| rules | 88 (64%) | 66 (48%) | 2 | 9 | 9/9 |
+| **hybrid, qwen2.5:14b judges medium findings** | 77 (56%) | **77 (56%)** | 2 | 9 | 9/9 |
+| union, rules + qwen2.5:7b | **96 (70%)** | 74 (54%) | 69 | 16 | 11/16 (69%) |
+| ai alone, qwen2.5:7b | 40 (29%) | 40 (29%) | 96 | 9 | 4/9 (44%) |
+| judge-all, qwen2.5:7b (earlier rules) | 32 (23%) | 28 (20%) | 59 | 5 | 5/5 |
+
+Per error type, caught (high only):
+
+| Error type | Planted | rules | hybrid 14B | union |
+|---|---|---|---|---|
+| absolute_ref_lost | 10 | 9 (9) | 9 (9) | 9 (9) |
+| circular_ref | 8 | 8 (8) | 8 (8) | 8 (8) |
+| hardcoded_value | 22 | 14 (14) | 14 (14) | 15 (15) |
+| range_off_by_one | 19 | 14 (14) | 14 (14) | 15 (15) |
+| sign_error | 18 | 15 (4) | 13 (13) | 16 (5) |
+| unit_mismatch | 20 | 3 (3) | 3 (3) | 4 (4) |
+| wrong_cross_sheet_ref | 20 | 14 (14) | 14 (14) | 15 (15) |
+| wrong_function | 20 | 11 (0) | 2 (2) | 14 (3) |
+
+- The 14B hybrid turns the rules' medium findings into decisions: 9 sign errors
+  confirmed to high confidence, at the cost of 9 wrong-function catches it
+  judged intended. Same alarms and precision as the rules; 11 more catches a
+  reviewer can act on without a second look.
+- Union is the recall option: 96 of 137 (70%), for 69 new alarms.
+- Unit mismatches stay at 15–20% for every reviewer: an input in the wrong
+  unit looks like any other number unless you know what it means.

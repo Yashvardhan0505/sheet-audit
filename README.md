@@ -97,9 +97,9 @@ what each reviewer flags on the untouched workbooks.
 
 | Reviewer | Caught | Caught (high only) | New alarms | Precision |
 |---|---|---|---|---|
-| rules | 58% | 45% | 3 | 8/8 |
-| **hybrid (qwen2.5:14b judges medium findings)** | 51% | **51%** | 4 | 7/7 |
-| union (rules + qwen2.5:7b) | **65%** | 52% | 77 | 67% |
+| rules | 64% | 48% | 2 | 9/9 |
+| **hybrid (qwen2.5:14b judges medium findings)** | 56% | **56%** | 2 | 9/9 |
+| union (rules + qwen2.5:7b) | **70%** | 54% | 69 | 69% |
 | ai alone (qwen2.5:7b) | 29% | 29% | 96 | 44% |
 
 At least 6 of the 11 workbooks whose formulas all compute give wrong numbers
