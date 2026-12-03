@@ -150,3 +150,19 @@ def test_inject_skips_a_workbook_with_an_unparseable_formula(tmp_path):
     wb.active["A1"], wb.active["A2"] = 1, "=SUM(A1:A1))"
     wb.save(clean / "bad.xlsx")
     assert inject_dir(clean, tmp_path / "out", per_type=1, seed=0) == []
+
+
+def test_running_total_first_row_is_not_a_short_range(tmp_path):
+    # E3 =SUM(C$3:C3) is a running total's first row, not a range stopping before D3.
+    cells = {"C3": 5, "D3": 7, "E3": "=SUM(C$3:C3)"}
+    assert check(sheet(tmp_path, cells)) == []
+
+
+def test_report_groups_one_empty_input_read_by_many_formulas(tmp_path):
+    cells = {**{f"A{r}": r for r in range(1, 5)}, **{f"B{r}": f"=A{r}*(1+$D$1)" for r in range(1, 5)}}
+    path = sheet(tmp_path, cells)
+    findings = check(path)
+    assert len([f for f in findings if f.rule == "ref_to_empty"]) == 4
+    text = report(path, findings)
+    assert "1 issue(s) found, in 4 cell(s)." in text
+    assert "S!D1 is empty but 4 formulas read it" in text

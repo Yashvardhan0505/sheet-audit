@@ -39,6 +39,7 @@ class Finding:
     message: str
     suggestion: str = ""
     confidence: str = "high"  # "medium" when the evidence is also consistent with intent
+    group: str = ""  # findings sharing rule and group are one mistake copied to several cells
 
 
 # ---- helpers --------------------------------------------------------------
@@ -215,9 +216,10 @@ def ranges_omitting_cells(book: Book):
             if not m.group("b") or (m.group("sheet") and m.group("sheet").strip("'") != sheet):
                 continue
             c1, r1, c2, r2 = area_bounds(m.group("a"), m.group("b"))
-            if c1 == c2 == here_c and r2 < here_r - 1:      # a column above the formula
+            # A one-cell range (=SUM(C$3:C3), a running total's first row) runs in no direction.
+            if c1 == c2 == here_c and r1 < r2 < here_r - 1:      # a column above the formula
                 nxt = f"{get_column_letter(c2)}{r2 + 1}"
-            elif r1 == r2 == here_r and c2 < here_c - 1:    # a row left of the formula
+            elif r1 == r2 == here_r and c1 < c2 < here_c - 1:    # a row left of the formula
                 nxt = f"{get_column_letter(c2 + 1)}{r2}"
             else:
                 continue
@@ -235,9 +237,10 @@ def ranges_omitting_cells(book: Book):
 def refs_to_empty(book: Book):
     for sheet, coord, f in book.formulas():
         for target, a, b, text in _refs(f, sheet):
-            if b is None and target in book.sheets and book.get(target, a.replace("$", "")) is None:
+            cell = a.replace("$", "")
+            if b is None and target in book.sheets and book.get(target, cell) is None:
                 yield Finding("ref_to_empty", sheet, coord, f"{f} reads {text}, which is empty and counts as 0",
-                              "Point the reference at the intended input.")
+                              "Point the reference at the intended input.", group=f"{target}!{cell}")
 
 
 def unit_outliers(book: Book):
@@ -303,14 +306,30 @@ def check(path: Path) -> list[Finding]:
     return findings
 
 
+def grouped(findings: list[Finding]) -> list[list[Finding]]:
+    """One entry per mistake: findings that share a rule and group are one
+    mistake copied to several cells; every other finding stands alone."""
+    groups: dict = {}
+    for i, f in enumerate(findings):
+        groups.setdefault((f.rule, f.group) if f.group else i, []).append(f)
+    return list(groups.values())
+
+
 def report(path: Path, findings: list[Finding]) -> str:
     """Markdown report: what is wrong, where, and what to do about it."""
     lines = [f"# Review of {Path(path).name}", ""]
     if not findings:
         return "\n".join(lines + ["No issues found by the rules-based checks."])
-    lines += [f"{len(findings)} issue(s) found.", "",
+    issues = grouped(findings)
+    lines += [f"{len(issues)} issue(s) found, in {len({(f.sheet, f.cell) for f in findings})} cell(s).", "",
               "| Cell | Check | Confidence | Problem | Suggested fix |", "|---|---|---|---|---|"]
-    for f in findings:
-        row = [f"{f.sheet}!{f.cell}", f.rule, f.confidence, f.message, f.suggestion]
+    for group in issues:
+        f = group[0]
+        where = f"{f.sheet}!{f.cell}"
+        message = f.message
+        if len(group) > 1:
+            where += f" and {len(group) - 1} more"
+            message = f"{f.group} is empty but {len(group)} formulas read it, e.g. {f.message.split(' reads ')[0]}"
+        row = [where, f.rule, f.confidence, message, f.suggestion]
         lines.append("| " + " | ".join(x.replace("|", "\\|") for x in row) + " |")
     return "\n".join(lines)
