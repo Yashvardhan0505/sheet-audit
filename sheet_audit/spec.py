@@ -161,3 +161,47 @@ def shift_cell(cell: str, drow: int) -> str | None:
     d1, col, d2, row = CELL_RE.match(cell).groups()
     new = int(row) + drow
     return f"{d1}{col}{d2}{new}" if new >= 1 else None
+
+
+def explain(path: Path) -> list[str]:
+    """For each formula that fails, show it next to what the cells it reads hold.
+    A failure whose inputs hold no errors is marked ROOT: that is where the
+    mistake is. The others fail only because something they read failed."""
+    wb = load_workbook(path)
+    values = evaluate(path)
+
+    def is_err(v):
+        return isinstance(v, str) and v.startswith("#")
+
+    out = []
+    for sheet, coord, f in formula_cells(wb):
+        result = values[(sheet, coord)]
+        if not is_err(result):
+            continue
+        details, upstream_error = [], False
+        for t in tokens(f):
+            if not is_ref(t):
+                continue
+            m = REF_RE.match(t.value)
+            target = (m.group("sheet") or sheet).strip("'")
+            if target not in wb.sheetnames:
+                details.append(f"    {t.value}: sheet '{target}' does not exist")
+                continue
+            ws = wb[target]
+            if m.group("b"):
+                cells = [c for row in ws[f"{m.group('a')}:{m.group('b')}".replace("$", "")] for c in row]
+                vals = [values.get((target, c.coordinate), c.value) for c in cells]
+                errs = sum(is_err(v) for v in vals)
+                text = sum(isinstance(v, str) and not is_err(v) for v in vals)
+                empty = sum(v is None for v in vals)
+                upstream_error |= errs > 0
+                details.append(f"    {t.value}: {len(cells)} cells, {text} text, {empty} empty, {errs} errors")
+            else:
+                c = m.group("a").replace("$", "")
+                v = values.get((target, c), ws[c].value)
+                upstream_error |= is_err(v)
+                details.append(f"    {t.value} = {v!r}")
+        tag = "" if upstream_error else "  [ROOT]"
+        out.append(f"{sheet}!{coord}  {f}  ->  {result}{tag}")
+        out.extend(details)
+    return out

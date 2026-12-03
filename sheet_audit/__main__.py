@@ -14,6 +14,8 @@ sub.add_parser("build", help="rebuild data/clean/*.xlsx from data/specs/*.json")
 i = sub.add_parser("inject", help="plant errors into data/clean, write data/injected")
 i.add_argument("--per-type", type=int, default=2)
 i.add_argument("--seed", type=int, default=0)
+e = sub.add_parser("explain", help="show failing formulas and what the cells they read hold")
+e.add_argument("ids", nargs="*", help="workbook ids, e.g. ws001 (default: all)")
 args = p.parse_args()
 
 if args.cmd == "generate":
@@ -26,3 +28,12 @@ elif args.cmd == "inject":
     for r in recs:
         by_type[r["type"]] = by_type.get(r["type"], 0) + 1
     print(f"{len(recs)} injected errors: {by_type}")
+elif args.cmd == "explain":
+    from .spec import explain
+    paths = [args.data / "clean" / f"{i}.xlsx" for i in args.ids] or sorted((args.data / "clean").glob("*.xlsx"))
+    for path in paths:
+        lines = explain(path)
+        heads = [l for l in lines if not l.startswith(" ")]
+        roots = sum(l.endswith("[ROOT]") for l in heads)
+        print(f"== {path.stem}: {len(heads)} failing formula(s), {roots} root cause(s)")
+        print("\n".join(lines))

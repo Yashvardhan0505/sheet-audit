@@ -59,3 +59,20 @@ def test_build_repairs_small_model_slips_and_records_them(tmp_path):
     assert ws["A7"].value == "=$A$2*1.05"
     assert ws["A9"].value == "see notes"
     assert ws["A5"].value == "=SUM(A1:A2)"
+
+
+def test_explain_shows_what_failing_formulas_read(tmp_path):
+    from openpyxl import Workbook
+    from sheet_audit.spec import explain
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "S"
+    ws["A1"], ws["A2"], ws["A3"] = "Q1", 5, "=A1*A2"
+    ws["B1"] = "=SUM(A1:A2)+Nope!C3"
+    ws["B2"] = "=A3+1"  # fails only because A3 fails
+    wb.save(tmp_path / "w.xlsx")
+    lines = explain(tmp_path / "w.xlsx")
+    assert "S!A3  =A1*A2  ->  #VALUE!  [ROOT]" in lines
+    assert "    A1 = 'Q1'" in lines and "    A2 = 5" in lines
+    assert "    Nope!C3: sheet 'Nope' does not exist" in lines
+    assert "S!B2  =A3+1  ->  #VALUE!" in lines
