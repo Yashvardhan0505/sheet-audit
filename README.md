@@ -79,9 +79,11 @@ python -m sheet_audit generate             # all 50 topics; resumes where it sto
 python -m sheet_audit inject --per-type 2
 ```
 
-Use another model with `--model`, e.g. `--model llama3.1:8b`. Specs that
-can't be built (invalid cell references, units inside number cells) are
-recorded in `data/clean/index.json` with a `build_error`.
+Use another model with `--model`, e.g. `--model llama3.1:8b`. Small models slip
+(a `%` inside a number cell, an empty value, an invalid cell reference). The
+build repairs what Excel would accept on typing, keeps the rest as text or
+skips it, and records every repair under `spec_issues` in
+`data/clean/index.json`, since those slips are errors the model made itself.
 
 ## Tests
 

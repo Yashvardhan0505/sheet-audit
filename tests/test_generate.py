@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 
+from openpyxl import load_workbook
+
 from sheet_audit import generate as gen
 
 FIXTURE = Path(__file__).parent / "fixtures" / "cloud_cost.json"
@@ -28,14 +30,24 @@ def test_generate_one_skips_truncated_and_invalid(monkeypatch):
     assert gen.generate_one("m", "t", 0) is None
 
 
-def test_build_all_records_unbuildable_specs(tmp_path):
+def test_build_repairs_small_model_slips_and_records_them(tmp_path):
     specs = tmp_path / "specs"
     specs.mkdir()
     (specs / "good.json").write_text(FIXTURE.read_text())
-    bad = {"title": "bad", "sheets": [{"name": "S", "cells": [{"ref": "B", "type": "number", "value": "15%"}]}]}
-    (specs / "bad.json").write_text(json.dumps(bad))
+    messy = {"title": "messy", "sheets": [{"name": "S", "cells": [
+        {"ref": "A1", "type": "number", "value": "15%"},
+        {"ref": "A2", "type": "number", "value": "$1,200"},
+        {"ref": "A3", "type": "number", "value": ">$B$2*1.05"},
+        {"ref": "A4", "type": "number", "value": ""},
+        {"ref": "B", "type": "number", "value": "3"},
+        {"ref": "A5", "type": "formula", "value": "SUM(A1:A2)"},
+    ]}]}
+    (specs / "messy.json").write_text(json.dumps(messy))
     gen.build_all(specs, tmp_path / "clean")
     index = {e["id"]: e for e in json.loads((tmp_path / "clean" / "index.json").read_text())}
-    assert "build_error" in index["bad"]
-    assert index["good"]["eval_problems"] == []
-    assert (tmp_path / "clean" / "good.xlsx").exists()
+    assert index["good"]["spec_issues"] == [] and index["good"]["eval_problems"] == []
+    assert len(index["messy"]["spec_issues"]) == 3  # A3 kept as text, A4 empty, B invalid ref
+    ws = load_workbook(tmp_path / "clean" / "messy.xlsx")["S"]
+    assert ws["A1"].value == 0.15 and ws["A2"].value == 1200
+    assert ws["A3"].value == ">$B$2*1.05"
+    assert ws["A5"].value == "=SUM(A1:A2)"

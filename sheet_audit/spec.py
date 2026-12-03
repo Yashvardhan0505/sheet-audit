@@ -46,19 +46,45 @@ SPEC_SCHEMA = {
 }
 
 
-def build_workbook(spec: dict) -> Workbook:
+def _to_number(text: str):
+    """Parse '1,200', '$40' or '15%' the way Excel would on typing. None if not a number."""
+    t = text.strip().replace(",", "").replace("$", "")
+    scale = 1
+    if t.endswith("%"):
+        t, scale = t[:-1], 0.01
+    try:
+        v = float(t) * scale
+    except ValueError:
+        return None
+    return int(v) if v.is_integer() else v
+
+
+def build_workbook(spec: dict, issues: list[str] | None = None) -> Workbook:
+    """Build the workbook, tolerating what small models get wrong. Each repair is
+    appended to `issues`, since those slips are errors the model made itself."""
+    issues = [] if issues is None else issues
     wb = Workbook()
     wb.remove(wb.active)
     for sheet in spec["sheets"]:
-        ws = wb.create_sheet(sheet["name"])
+        ws = wb.create_sheet(sheet["name"][:31])
         for cell in sheet["cells"]:
-            value = cell["value"]
-            if cell["type"] == "number":
-                value = float(value)
-                value = int(value) if value.is_integer() else value
-            elif cell["type"] == "formula" and not value.startswith("="):
+            ref, kind, value = cell["ref"].strip().upper(), cell["type"], cell["value"]
+            where = f"{ws.title}!{ref}"
+            if value.strip() == "":
+                issues.append(f"{where}: empty {kind} cell skipped")
+                continue
+            if kind == "number":
+                num = _to_number(value)
+                if num is None:
+                    issues.append(f"{where}: number cell holds {value!r}, kept as text")
+                else:
+                    value = num
+            elif kind == "formula" and not value.startswith("="):
                 value = "=" + value
-            ws[cell["ref"]] = value
+            try:
+                ws[ref] = value
+            except (ValueError, KeyError, TypeError, AttributeError) as e:
+                issues.append(f"{where}: invalid cell reference skipped ({e})")
     return wb
 
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import httpx
 import ollama
 
 from .spec import SPEC_SCHEMA, build_workbook, evaluate, problems
@@ -111,7 +112,11 @@ def generate(data_dir: Path, model: str, limit: int | None = None) -> None:
         if spec_path.exists():
             continue
         print(f"[{sid}] {topic}")
-        spec = generate_one(model, topic, seed=i)
+        try:
+            spec = generate_one(model, topic, seed=i)
+        except (httpx.HTTPError, ollama.ResponseError) as e:
+            print(f"  skipped: Ollama error ({e}); rerun to retry")
+            continue
         if spec is not None:
             spec_path.write_text(json.dumps(spec, indent=1))
     build_all(specs_dir, clean_dir)
@@ -126,15 +131,17 @@ def build_all(specs_dir: Path, clean_dir: Path) -> None:
     for spec_path in sorted(specs_dir.glob("*.json")):
         spec = json.loads(spec_path.read_text())
         out = clean_dir / f"{spec_path.stem}.xlsx"
+        issues = []
         try:
-            build_workbook(spec).save(out)
+            build_workbook(spec, issues).save(out)
             probs = problems(evaluate(out))
         except Exception as e:  # e.g. the model wrote an invalid cell reference
             print(f"  {spec_path.stem}: could not build ({e})")
             index.append({"id": spec_path.stem, "title": spec.get("title"), "build_error": str(e)})
             continue
         index.append({"id": spec_path.stem, "title": spec["title"],
-                      "topic": spec.get("_meta", {}).get("topic"), "eval_problems": probs})
-        if probs:
-            print(f"  {spec_path.stem}: {len(probs)} formula(s) fail to evaluate")
+                      "topic": spec.get("_meta", {}).get("topic"),
+                      "spec_issues": issues, "eval_problems": probs})
+        print(f"  {spec_path.stem}: built; {len(issues)} cell(s) repaired, "
+              f"{len(probs)} formula(s) fail to evaluate")
     (clean_dir / "index.json").write_text(json.dumps(index, indent=1))
