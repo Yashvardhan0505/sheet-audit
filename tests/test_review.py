@@ -211,5 +211,5 @@ def test_unusable_answers_are_counted(book, monkeypatch, tmp_path):
             done_reason="stop", message=SimpleNamespace(content=content)))
         rv.ai_review(book, "m", tmp_path)
         book.write_bytes(book.read_bytes())
-        (tmp_path / "m" / "ai" / "cloud.json").rename(tmp_path / "m" / "ai" / f"{content[:2]}.json")
+        (tmp_path / "m" / "ai" / "cloud.json").rename(tmp_path / "m" / "ai" / f"answer{len(content)}.json")
     assert rv.unusable_answers(tmp_path, "m", "ai") == (1, 2)
