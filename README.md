@@ -16,7 +16,7 @@ catches.
 | 1 | Generate spreadsheets, plant errors with ground truth | **done** |
 | 2 | Rules-based checker and scoring | **done**; first real numbers in [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md) |
 | 3 | AI reviewer, hybrid reviewer, hand labels | **done** on the development set: [results](results/dev-set-v2.0.0.md) |
-| 4 | Evaluation, results site | |
+| 4 | Held-out evaluation with confidence intervals, write-up | tools ready; protocol fixed in [results/heldout-protocol.md](results/heldout-protocol.md) |
 
 ## How it works
 
@@ -105,7 +105,10 @@ what each reviewer flags on the untouched workbooks.
 At least 6 of the 11 workbooks whose formulas all compute give wrong numbers
 anyway (an empty growth rate, a forecast that is all zeros, a vendor priced at
 $0). Details and caveats: [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md).
-Final numbers will come from a held-out set.
+These are **development-set** numbers: the rules were tuned on these
+workbooks, so they are optimistic. The numbers to quote come from a held-out
+set of 80 new topics, scored once with the code frozen beforehand
+([protocol](results/heldout-protocol.md)).
 
 ## Reviewers
 
@@ -119,7 +122,9 @@ Final numbers will come from a held-out set.
 
 All are scored the same way, on the same planted errors. Model answers
 are cached in `data/reviews/<model>/<reviewer>/`, keyed by a hash of the
-workbook and the prompt, so an interrupted run resumes and rescoring is free.
+model and the exact prompt (which holds the workbook as text), so an interrupted
+run resumes, rescoring is free, and a fresh clone reproduces the tables without
+running a model.
 The model runs at temperature 0 with a fixed seed.
 
 ### Hand labels
@@ -131,6 +136,29 @@ rows around it and asks: **m** real mistake, **f** false alarm, **s** skip,
 formula that shows 0 because an input is empty is a false alarm for that cell;
 the empty input is the mistake, and it counts once. Labels are saved per issue
 (cell and check) in `data/labels.jsonl`, and `score` then reports precision.
+
+To check that the labels are repeatable, `label --second` asks about every
+labelled issue again, blind and in a new order. `label --agreement` then gives
+Cohen's kappa between the two passes, and `label --settle` decides the
+disagreements (saved separately, so the agreement figure stays as measured).
+
+## Statistics
+
+The sets are small, so every headline number carries a 95% interval:
+
+- **Catch rate**: a cluster bootstrap that resamples whole workbooks, not
+  single errors. Errors planted in the same workbook succeed or fail together
+  (no copied formulas means no inconsistency to find), so treating them as
+  independent would make the interval falsely narrow.
+- **Precision**: a Wilson interval. 9/9 is "70–100%", not "100%".
+- **Reviewer vs reviewer**: paired on the same planted errors, so the noise
+  shared by both cancels out.
+
+`compare` prints all of it in one table:
+
+```bash
+python -m sheet_audit --data data_14b compare rules hybrid@qwen2.5:14b union ai --out results/dev.md
+```
 
 ## Run it
 
@@ -172,6 +200,19 @@ python -m sheet_audit label                                            # hand-la
 python -m sheet_audit label --reviewer ai                              # then what the AI flags
 ```
 
+### The held-out set
+
+Follow [results/heldout-protocol.md](results/heldout-protocol.md): the code is
+tagged `heldout-freeze` first, then:
+
+```bash
+python -m sheet_audit --data data_heldout generate --set heldout --model qwen2.5:14b
+python -m sheet_audit --data data_heldout inject --per-type 2 --seed 0
+python -m sheet_audit --data data_heldout compare rules hybrid@qwen2.5:14b union ai --out results/heldout.md
+python -m sheet_audit --data data_heldout label --reviewer union
+python -m sheet_audit --data data_heldout label --reviewer ai
+```
+
 Use another model with `--model`, e.g. `--model llama3.1:8b`. Small models slip
 (a `%` inside a number cell, an empty value, an invalid cell reference). The
 build repairs what Excel would accept on typing, keeps the rest as text or
@@ -195,10 +236,15 @@ skips it, and records every repair under `spec_issues` in
   each rule finding by verdict, judges a cell flagged by two rules once, and never sends facts
   (cycles, failing formulas) to the model.
 - Labelling writes one line per cell, resumes where it stopped, and gives precision per issue.
+  The second pass is blind and only asks about labelled issues; settling leaves both passes unchanged.
+- A rebuilt workbook (new file bytes, same cells) reuses the saved answer, and answers saved
+  under the old file-hash key are reused and re-keyed.
+- Statistics: Wilson at 0/n and n/n, a bootstrap that resamples workbooks and not single
+  errors, paired differences, and Cohen's kappa including the undefined case.
 
 ## Known limitations
 
-- Spreadsheets come from a small (7–8B) local model, so they are simpler than
+- Spreadsheets come from a 14B local model, so they are simpler than
   what a frontier model would build and may contain more errors of their own.
 - The generation prompt asks for an inputs sheet, cross-sheet references and
   absolute references, so injectors have somewhere to act. That makes the

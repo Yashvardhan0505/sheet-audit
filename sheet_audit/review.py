@@ -165,17 +165,29 @@ def _ask(model: str, prompt: str, schema: dict) -> dict:
 class Cache:
     """Model answers on disk: <root>/<model>/<mode>/<file>.json"""
 
+    counts = {"asked": 0, "reused": 0}  # over the whole run, for the summary line
+
     def __init__(self, root: Path | None, model: str, mode: str):
         self.dir = root / re.sub(r"[^A-Za-z0-9_.-]", "_", model) / mode if root else None
 
-    def get(self, path: Path, key: str, compute):
+    def get(self, path: Path, key: str, compute, legacy_keys: tuple[str, ...] = ()):
+        """The saved answer if its key matches, else compute() and save it.
+        An answer saved under a legacy key (version 2 hashed the .xlsx file,
+        whose bytes change on every rebuild) is reused and re-saved under the
+        current key."""
         if self.dir is None:
             return compute()
         f = self.dir / f"{Path(path).stem}.json"
         if f.exists():
             saved = json.loads(f.read_text())
             if saved.get("key") == key:
+                Cache.counts["reused"] += 1
                 return saved["answer"]
+            if saved.get("key") in legacy_keys:
+                f.write_text(json.dumps({"key": key, "answer": saved["answer"]}, indent=1))
+                Cache.counts["reused"] += 1
+                return saved["answer"]
+        Cache.counts["asked"] += 1
         answer = compute()
         self.dir.mkdir(parents=True, exist_ok=True)
         f.write_text(json.dumps({"key": key, "answer": answer}, indent=1))
@@ -191,7 +203,18 @@ def unusable_answers(cache_root: Path, model: str, mode: str) -> tuple[int, int]
     return bad, len(answers)
 
 
-def _key(path: Path, *parts: str) -> str:
+def _key(*parts: str) -> str:
+    """Key of a model answer: the model and the exact prompt it was sent, so a
+    rebuilt or re-cloned workbook with the same content reuses the answer."""
+    h = hashlib.sha256()
+    for p in parts:
+        h.update(p.encode())
+        h.update(b"\0")
+    return h.hexdigest()[:16]
+
+
+def _file_key(path: Path, *parts: str) -> str:
+    """Version 2 key (file bytes + prompt template), kept to reuse old answers."""
     h = hashlib.sha256(Path(path).read_bytes())
     for p in parts:
         h.update(p.encode())
@@ -243,9 +266,10 @@ def ai_review(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | 
     """The model reviews the whole workbook on its own."""
     values = evaluate(path)
     text = render_workbook(path, values)
+    prompt = REVIEW_PROMPT.format(workbook=text)
     answer = Cache(cache_root, model, "ai").get(
-        path, _key(path, model, REVIEW_PROMPT),
-        lambda: _ask(model, REVIEW_PROMPT.format(workbook=text), REVIEW_SCHEMA))
+        path, _key(model, prompt), lambda: _ask(model, prompt, REVIEW_SCHEMA),
+        legacy_keys=(_file_key(path, model, REVIEW_PROMPT),))
     wb = load_workbook(path)
     cells = set(snapshot(wb))
     out, seen = [], set()
@@ -282,9 +306,10 @@ def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | Non
         lines.append(f"{i}. {where}: " + "; ".join(dict.fromkeys(f.message for f in g)))
     candidates = "\n".join(lines)
     text = render_workbook(path)
+    prompt = VERDICT_PROMPT.format(workbook=text, candidates=candidates)
     answer = Cache(cache_root, model, "hybrid" if judge == "all" else "hybrid-medium").get(
-        path, _key(path, model, VERDICT_PROMPT, candidates),
-        lambda: _ask(model, VERDICT_PROMPT.format(workbook=text, candidates=candidates), VERDICT_SCHEMA))
+        path, _key(model, prompt), lambda: _ask(model, prompt, VERDICT_SCHEMA),
+        legacy_keys=(_file_key(path, model, VERDICT_PROMPT, candidates),))
     verdicts = {}
     for v in _items(answer, "verdicts"):
         try:

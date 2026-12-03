@@ -70,6 +70,97 @@ TOPICS = [
     "monthly cloud cost anomaly report against budget by service",
 ]
 
+# The held-out set: topics never used while the checker was being written. Its
+# numbers are the ones to quote; the development set above is where the rules
+# were tuned, so its numbers are optimistic.
+HELDOUT_TOPICS = [
+    "Kafka cluster partition and broker sizing for three traffic scenarios",
+    "monthly Azure cost estimate for a data analytics platform",
+    "GCP BigQuery storage and query cost by team for a quarter",
+    "load balancer and NAT gateway cost comparison across two clouds",
+    "engineering intern programme budget with stipends and mentor hours",
+    "uptime report per region with monthly availability percentages",
+    "container image registry storage and egress cost forecast",
+    "serverless function invocation cost by service and month",
+    "QA automation ROI: manual test hours saved per release",
+    "data labelling project budget by annotation task type",
+    "monitoring alert volume and noise ratio by team",
+    "VPN and zero-trust access licence cost by headcount growth",
+    "web app performance budget: page weight and load time per page",
+    "Postgres read-replica sizing and cost by environment",
+    "annual cloud reserved-instance savings versus on-demand",
+    "engineering conference travel budget per attendee",
+    "service ownership matrix with on-call load per engineer",
+    "email delivery service cost by monthly send volume",
+    "game server fleet capacity for peak concurrent players",
+    "video transcoding cost per minute across three resolutions",
+    "support ticket escalations to engineering by product area per month",
+    "embedded firmware build matrix with test hours per board",
+    "data retention policy storage cost by data class over 5 years",
+    "A/B test results summary with conversion rates and uplift",
+    "lab sample processing throughput and reagent cost",
+    "DNS and certificate management cost across domains",
+    "deployment frequency and change failure rate by quarter",
+    "third-party API spend (maps, SMS, payments) by month",
+    "search relevance evaluation scores across 4 ranking models",
+    "warehouse robotics fleet maintenance cost per unit",
+    "SOC 2 audit preparation effort and cost by control area",
+    "office network switch and access point refresh budget",
+    "data centre rack power and cooling budget",
+    "notification service throughput and cost by channel",
+    "chaos engineering experiment schedule with engineer hours",
+    "open-source dependency upgrade effort by repository",
+    "translation and localisation cost per language for an app",
+    "batch job runtime and compute cost by nightly pipeline",
+    "employee onboarding IT equipment cost per new hire by role",
+    "streaming analytics cluster cost: Flink vs Spark Streaming",
+    "API latency SLO compliance by endpoint per week",
+    "browser and device test matrix cost on a cloud testing service",
+    "petabyte-scale data lake storage tier cost projection",
+    "GPU cluster utilisation and idle cost by research team",
+    "release hotfix count and engineering hours by month",
+    "customer data platform event volume and cost by source",
+    "vehicle telematics data cost per vehicle per month",
+    "hackathon budget with prizes, food and venue per team",
+    "software estimation: story points to hours by team",
+    "secrets manager and KMS key usage cost by service",
+    "geospatial tile server cache sizing and bandwidth cost",
+    "electric vehicle charging network capacity for a campus",
+    "biometric device rollout cost across office sites",
+    "speech-to-text API cost by hours of audio per month",
+    "product analytics seat licences by department",
+    "recommendation model retraining cost by frequency",
+    "solar panel output and savings estimate for a server room",
+    "observability data ingestion cost by log, metric and trace volume",
+    "penetration test findings count and remediation hours by severity",
+    "lab equipment depreciation for a hardware engineering team",
+    "mobile push notification delivery rate and cost by platform",
+    "inventory of cloud VMs with rightsizing savings",
+    "WAN link utilisation and upgrade cost by branch office",
+    "help desk staffing model by ticket volume and handle time",
+    "time-series database retention and downsampling storage cost",
+    "printer and print-server fleet cost per floor",
+    "wiki and documentation hosting cost by team",
+    "machine vision camera fleet storage cost per site",
+    "payment processing fees by method and monthly volume",
+    "code quality metrics: lint warnings and complexity by service",
+    "on-premise to cloud migration cost over three years",
+    "app store revenue share and infrastructure cost per subscriber",
+    "devops toolchain licence consolidation savings",
+    "quarterly bug intake versus fixes by component",
+    "satellite ground station data download cost per pass",
+    "MLOps feature store storage and serving cost",
+    "backup restore drill timings by system against target RTO",
+    "graphics rendering farm cost per frame for three projects",
+    "IT asset disposal and recycling cost by device type",
+    "data engineering team capacity plan by quarter",
+]
+assert not set(HELDOUT_TOPICS) & set(TOPICS) and len(set(HELDOUT_TOPICS)) == len(HELDOUT_TOPICS)
+
+# Each set: (topics, id prefix, seed offset). Held-out seeds differ from the
+# development seeds so no workbook is a rerun of one already seen.
+TOPIC_SETS = {"dev": (TOPICS, "ws", 0), "heldout": (HELDOUT_TOPICS, "ho", 1000)}
+
 PROMPT = """Build a realistic spreadsheet that an engineer would make for: {topic}.
 
 Requirements:
@@ -105,22 +196,30 @@ def generate_one(model: str, topic: str, seed: int) -> dict | None:
     return spec
 
 
-def generate(data_dir: Path, model: str, limit: int | None = None) -> None:
+def generate(data_dir: Path, model: str, limit: int | None = None, topic_set: str = "dev") -> None:
+    topics, prefix, seed0 = TOPIC_SETS[topic_set]
     specs_dir, clean_dir = data_dir / "specs", data_dir / "clean"
     specs_dir.mkdir(parents=True, exist_ok=True)
-    for i, topic in enumerate(TOPICS[:limit]):
-        sid = f"ws{i:03d}"
+    other = {p.stem[:2] for p in specs_dir.glob("*.json")} - {prefix}
+    if other:
+        raise SystemExit(f"{specs_dir} already holds specs of another set ({', '.join(sorted(other))}...): "
+                         "keep each set in its own --data folder.")
+    for i, topic in enumerate(topics[:limit]):
+        sid = f"{prefix}{i:03d}"
         spec_path = specs_dir / f"{sid}.json"
         if spec_path.exists():
             continue
-        print(f"[{sid}] {topic}")
+        print(f"[{sid}] {topic}", flush=True)
         try:
-            spec = generate_one(model, topic, seed=i)
+            spec = generate_one(model, topic, seed=seed0 + i)
         except (httpx.HTTPError, ollama.ResponseError) as e:
             print(f"  skipped: Ollama error ({e}); rerun to retry")
             continue
         if spec is not None:
-            spec_path.write_text(json.dumps(spec, indent=1))
+            # write then rename, so a stop mid-write never leaves half a spec behind
+            tmp = spec_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(spec, indent=1))
+            tmp.replace(spec_path)
     build_all(specs_dir, clean_dir)
 
 

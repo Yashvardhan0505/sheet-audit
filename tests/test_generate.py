@@ -89,3 +89,33 @@ def test_dollar_before_sheet_name_counts_as_a_problem(tmp_path):
     wb.active["A1"], wb.active["A2"] = 3, "=$S!A1*2"  # pycel would compute 6
     wb.save(tmp_path / "w.xlsx")
     assert problems(evaluate(tmp_path / "w.xlsx")) == ["S!A2: #SYNTAX: '$' before a sheet name is not valid Excel"]
+
+
+def test_version_matches_pyproject():
+    import re
+    import sheet_audit
+    toml = (Path(__file__).parent.parent / "pyproject.toml").read_text()
+    assert re.search(r'^version = "(.+)"', toml, re.M).group(1) == sheet_audit.__version__
+
+
+def test_heldout_topics_are_new_and_use_their_own_ids_and_seeds(tmp_path, monkeypatch):
+    assert not set(gen.HELDOUT_TOPICS) & set(gen.TOPICS)
+    seen = []
+
+    def chat(**kwargs):
+        seen.append(kwargs["options"]["seed"])
+        return SimpleNamespace(done_reason="stop", message=SimpleNamespace(content=FIXTURE.read_text()))
+    monkeypatch.setattr(gen.ollama, "chat", chat)
+    gen.generate(tmp_path, "m", limit=2, topic_set="heldout")
+    assert sorted(p.name for p in (tmp_path / "specs").glob("*.json")) == ["ho000.json", "ho001.json"]
+    assert seen == [1000, 1001]
+    meta = json.loads((tmp_path / "specs" / "ho001.json").read_text())["_meta"]
+    assert meta["topic"] == gen.HELDOUT_TOPICS[1]
+
+
+def test_generate_refuses_to_mix_sets_in_one_folder(tmp_path, monkeypatch):
+    import pytest
+    (tmp_path / "specs").mkdir()
+    (tmp_path / "specs" / "ws000.json").write_text(FIXTURE.read_text())
+    with pytest.raises(SystemExit, match="another set"):
+        gen.generate(tmp_path, "m", limit=1, topic_set="heldout")

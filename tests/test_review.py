@@ -285,3 +285,60 @@ def test_a_model_stuck_repeating_itself_is_an_unusable_answer_not_a_crash(book, 
     monkeypatch.setattr(rv.ollama, "chat", missing)
     with pytest.raises(ollama.ResponseError):
         rv.ai_review(book, "m")  # no cache: a missing model must still stop the run
+
+
+def test_a_rebuilt_workbook_with_the_same_content_reuses_the_saved_answer(book, monkeypatch, tmp_path):
+    fake = FakeOllama({"findings": [{"cell": "Costs!H9", "problem": "p", "fix": "x", "confidence": "high"}]})
+    monkeypatch.setattr(rv.ollama, "chat", fake)
+    first = rv.ai_review(book, "m", tmp_path / "reviews")
+    build_workbook(json.loads(FIXTURE.read_text())).save(book)  # new file bytes, same cells
+    assert rv.ai_review(book, "m", tmp_path / "reviews") == first and len(fake.prompts) == 1
+
+
+def test_an_answer_saved_under_the_version_2_key_is_reused_and_rekeyed(book, monkeypatch, tmp_path):
+    saved = tmp_path / "reviews" / "m" / "ai" / "cloud.json"
+    saved.parent.mkdir(parents=True)
+    answer = {"findings": [{"cell": "Costs!H9", "problem": "p", "fix": "x", "confidence": "high"}]}
+    saved.write_text(json.dumps({"key": rv._file_key(book, "m", rv.REVIEW_PROMPT), "answer": answer}))
+    monkeypatch.setattr(rv.ollama, "chat", FakeOllama())  # would fail if asked
+    assert [f.cell for f in rv.ai_review(book, "m", tmp_path / "reviews")] == ["H9"]
+    assert json.loads(saved.read_text())["key"] != rv._file_key(book, "m", rv.REVIEW_PROMPT)
+    assert [f.cell for f in rv.ai_review(book, "m", tmp_path / "reviews")] == ["H9"]
+
+
+def test_second_pass_agreement_and_settle(book, tmp_path):
+    from sheet_audit import label as lb
+    from sheet_audit.score import final_labels
+    _planted(tmp_path, book)
+    flagged = [Finding("ai", "Costs", "H9", "a"), Finding("ai", "Costs", "E2", "b"),
+               Finding("ai", "Costs", "F2", "c")]
+    reviewer = lambda p: flagged
+    assert lb.second_pass(tmp_path, reviewer, ask=lambda _: "m", show=lambda _: None) == 0  # nothing labelled yet
+    answers = iter(["m", "f", "s"])
+    lb.run(tmp_path, reviewer, ask=lambda _: next(answers), show=lambda _: None)
+    shown = []
+    assert lb.second_pass(tmp_path, reviewer, ask=lambda _: "m", show=shown.append) == 2  # only labelled ones
+    assert not any("mistake" in s or "false_alarm" in s for s in shown if s.startswith("ai:"))  # blind
+    text = lb.agreement(tmp_path, reviewer)
+    assert "labelled twice: 2; same answer both times: 1 (50%)" in text and "Costs!E2" in text
+    shown = []
+    assert lb.settle(tmp_path, reviewer, ask=lambda _: "f", show=shown.append) == 1
+    assert any("[first pass: false_alarm; second pass: mistake]" in s for s in shown)
+    assert final_labels(tmp_path)[("cloud.xlsx", "Costs", "E2", "ai")] == "false_alarm"
+    assert "labelled twice: 2; same answer both times: 1" in lb.agreement(tmp_path, reviewer)  # passes unchanged
+    assert lb.settle(tmp_path, reviewer, ask=lambda _: "m", show=lambda _: None) == 0
+
+
+def test_compare_pairs_reviewers_on_the_same_errors(book, tmp_path, monkeypatch):
+    from sheet_audit import compare as cp
+    _planted(tmp_path, book)
+    found = {"rules": [Finding("x", "Costs", "H9", "m")],
+             "ai": [Finding("ai", "Costs", "H9", "m"), Finding("ai", "Costs", "E3", "m")]}
+    monkeypatch.setattr(cp, "make_reviewer", lambda name, model, root: (lambda p: found[name]))
+    text = cp.compare(tmp_path, ["rules", "ai@big:model"])
+    assert "4 planted errors in 1 workbooks" in text
+    assert "| rules | 1 (25%) |" in text and "| ai (big:model) | 2 (50%) |" in text
+    assert "| ai (big:model) | +25 pts |" in text
+    assert "not labelled yet (`label --reviewer ai --model big:model`)" in text
+    with pytest.raises(SystemExit):
+        cp.parse("nonsense@m")
