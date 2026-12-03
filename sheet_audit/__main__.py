@@ -5,6 +5,12 @@ from .generate import DEFAULT_MODEL, build_all, generate
 from .inject import inject_dir
 from .review import DEFAULT_REVIEW_MODEL, REVIEWERS
 
+import sys
+
+# Model text can hold characters a Windows console code page cannot print (→, 中).
+for stream in (sys.stdout, sys.stderr):
+    stream.reconfigure(errors="replace")
+
 p = argparse.ArgumentParser(prog="sheet_audit")
 p.add_argument("--data", type=Path, default=Path("data"))
 sub = p.add_subparsers(dest="cmd", required=True)
@@ -54,8 +60,6 @@ elif args.cmd == "check":
     from .check import check, report
     print(report(args.file, check(args.file)))
 else:
-    import sys
-
     import httpx
     import ollama
 
@@ -75,10 +79,17 @@ else:
                            progress=(lambda m: print(m, file=sys.stderr, flush=True)) if slow else None)
             print(f"Reviewer: {args.reviewer}" + (f" ({args.model})" if slow else ""))
             print(format_score(result, load_labels(args.data / "labels.jsonl")))
+            if slow:
+                from .review import unusable_answers
+                bad, n = unusable_answers(args.data / "reviews", args.model, args.reviewer)
+                print(f"Model answers that could not be used (cut off, invalid JSON, wrong shape): {bad} of {n}"
+                      + (" - those workbooks count as 'nothing found'" if bad else ""))
             if args.misses:
                 print("\nMissed:")
                 for m in result["misses"]:
                     print(f"  {m['file']}: {m['sheet']}!{m['cell']}  {m['before']} -> {m['after']}")
+    except KeyboardInterrupt:
+        sys.exit("\nStopped. Answers so far are saved; rerun the same command to continue.")
     except (ConnectionError, httpx.HTTPError, ollama.ResponseError) as e:
         sys.exit(f"Ollama error: {e}\nIs Ollama running, and is the model pulled (ollama pull {args.model})? "
                  "Answers so far are saved; rerun to continue.")

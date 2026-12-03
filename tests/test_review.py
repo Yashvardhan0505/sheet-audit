@@ -163,3 +163,53 @@ def test_label_writes_one_line_per_cell_and_resumes(book, tmp_path):
     label_run(tmp_path, lambda p: flagged, ask=lambda _: next(answers), show=shown.append)
     assert load_labels(tmp_path / "labels.jsonl")[("cloud.xlsx", "Costs", "H9")] == "false_alarm"
     assert label_run(tmp_path, lambda p: flagged, ask=lambda _: "q", show=shown.append) == 0
+
+
+@pytest.mark.parametrize("content", [None, "hello", "[1, 2]", '{"x": 1}', '{"findings": "Costs!H9"}',
+                                     '{"findings": [5, null, "s", {"cell": 7}]}'])
+def test_malformed_answers_mean_nothing_found(book, monkeypatch, content):
+    monkeypatch.setattr(rv.ollama, "chat", lambda **kw: SimpleNamespace(
+        done_reason="stop", message=SimpleNamespace(content=content)))
+    assert rv.ai_review(book, "m") == []
+
+
+@pytest.mark.parametrize("text", ["Costs!H9", "costs!h9", "Costs ! H9", "'Costs'!$H$9", "Costs!H9:H10",
+                                  "Costs!H9 (should cover H5)", "Nope!A1 or Costs!H9"])
+def test_cell_names_the_way_small_models_write_them(book, text):
+    wb = load_workbook(book)
+    from sheet_audit.spec import snapshot
+    assert rv._parse_cell(text, wb.sheetnames, set(snapshot(wb))) == ("Costs", "H9")
+
+
+@pytest.mark.parametrize("text", ["H9", "Costs!Z99", "the total row", "", None, 5])
+def test_cells_that_cannot_be_placed_are_dropped(book, text):
+    wb = load_workbook(book)
+    from sheet_audit.spec import snapshot
+    assert rv._parse_cell(text, wb.sheetnames, set(snapshot(wb))) is None
+
+
+def test_verdicts_are_read_leniently_and_unknown_ones_keep_the_rule_finding(book, monkeypatch):
+    wb = load_workbook(book)
+    wb["Costs"]["E4"] = 1121.28
+    wb["Costs"]["H9"] = "=AVERAGE(H2:H4)"
+    wb.save(book)
+
+    def run(verdicts):
+        monkeypatch.setattr(rv.ollama, "chat", FakeOllama({"verdicts": verdicts}))
+        return {f.cell: f.confidence for f in rv.hybrid(book, "m")}
+
+    # "Mistake" with a capital once counted as intended and dropped a real finding
+    assert run([{"id": "0", "reason": "", "verdict": "Mistake"}, {"id": 1.0, "reason": "", "verdict": "INTENDED"}]) \
+        == {"E4": "high", "H9": "low"}
+    assert run([{"id": 0, "reason": "", "verdict": "unsure"}, None, {"id": None}]) == {"E4": "high", "H9": "high"}
+    assert run([{"id": 0, "reason": "", "verdict": "intended"}, {"id": 0, "reason": "", "verdict": "mistake"}])["E4"] == "low"
+
+
+def test_unusable_answers_are_counted(book, monkeypatch, tmp_path):
+    for content in ['{"findings": []}', "oops"]:
+        monkeypatch.setattr(rv.ollama, "chat", lambda **kw: SimpleNamespace(
+            done_reason="stop", message=SimpleNamespace(content=content)))
+        rv.ai_review(book, "m", tmp_path)
+        book.write_bytes(book.read_bytes())
+        (tmp_path / "m" / "ai" / "cloud.json").rename(tmp_path / "m" / "ai" / f"{content[:2]}.json")
+    assert rv.unusable_answers(tmp_path, "m", "ai") == (1, 2)

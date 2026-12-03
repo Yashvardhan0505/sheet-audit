@@ -146,7 +146,7 @@ def _ask(model: str, prompt: str, schema: dict) -> dict:
     if response.done_reason == "length":
         return {"error": "output cut off"}
     try:
-        return json.loads(response.message.content)
+        return json.loads(response.message.content or "")
     except json.JSONDecodeError as e:
         return {"error": f"invalid JSON ({e})"}
 
@@ -171,6 +171,15 @@ class Cache:
         return answer
 
 
+def unusable_answers(cache_root: Path, model: str, mode: str) -> tuple[int, int]:
+    """(answers the model gave that could not be used, all answers) in the cache."""
+    d = Cache(cache_root, model, mode).dir
+    answers = [json.loads(f.read_text())["answer"] for f in d.glob("*.json")] if d and d.exists() else []
+    bad = sum(not isinstance(a, dict) or "error" in a or not isinstance(a.get(
+        "findings" if mode == "ai" else "verdicts"), list) for a in answers)
+    return bad, len(answers)
+
+
 def _key(path: Path, *parts: str) -> str:
     h = hashlib.sha256(Path(path).read_bytes())
     for p in parts:
@@ -180,22 +189,31 @@ def _key(path: Path, *parts: str) -> str:
 
 # ---- reviewers ------------------------------------------------------------
 
-def _parse_cell(text: str, sheets: list[str], grid_cells: set) -> tuple[str, str] | None:
-    """'Costs!$C$5', "'Cost Plan'!C5" or 'C5' (only if one sheet) -> (sheet, 'C5')."""
-    text = text.strip().replace("$", "")
-    sheet, _, cell = text.rpartition("!")
-    sheet = sheet.strip("'\" ")
-    cell = cell.strip().upper()
-    if not re.fullmatch(r"[A-Z]{1,3}\d+", cell):
+CELL_IN_TEXT = re.compile(r"(?:('[^']+'|[^\s!'\"(),:;]+)\s*!\s*)?\$?([A-Za-z]{1,3})\$?(\d+)\b")
+
+
+def _parse_cell(text, sheets: list[str], grid_cells: set) -> tuple[str, str] | None:
+    """The first cell named in the model's text: 'Costs!$C$5', "'Cost Plan'!C5",
+    'Costs!C5:C9' (its first cell), 'Costs!C5 (should be absolute)', or 'C5'
+    when the workbook has one sheet -> (sheet, 'C5'). None if no such cell."""
+    if not isinstance(text, str):
         return None
-    if not sheet:
-        if len(sheets) != 1:
-            return None
-        sheet = sheets[0]
-    match = [s for s in sheets if s.lower() == sheet.lower()]
-    if not match or (match[0], cell) not in grid_cells:
-        return None  # a cell that does not exist cannot hold the mistake
-    return match[0], cell
+    for m in CELL_IN_TEXT.finditer(text):
+        sheet, cell = (m.group(1) or "").strip("'\" "), f"{m.group(2).upper()}{m.group(3)}"
+        if not sheet:
+            if len(sheets) != 1:
+                continue
+            sheet = sheets[0]
+        match = [s for s in sheets if s.lower() == sheet.lower()]
+        if match and (match[0], cell) in grid_cells:
+            return match[0], cell
+    return None  # a cell that does not exist cannot hold the mistake
+
+
+def _items(answer, key: str) -> list[dict]:
+    """answer[key] as a list of dicts, whatever shape the model actually returned."""
+    items = answer.get(key) if isinstance(answer, dict) else None
+    return [x for x in items if isinstance(x, dict)] if isinstance(items, list) else []
 
 
 def ai_review(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None) -> list[Finding]:
@@ -208,13 +226,13 @@ def ai_review(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | 
     wb = load_workbook(path)
     cells = set(snapshot(wb))
     out, seen = [], set()
-    for item in answer.get("findings", []):
-        where = _parse_cell(item.get("cell", ""), wb.sheetnames, cells)
+    for item in _items(answer, "findings"):
+        where = _parse_cell(item.get("cell"), wb.sheetnames, cells)
         if where is None or where in seen:
             continue
         seen.add(where)
-        out.append(Finding("ai", *where, item.get("problem", ""), item.get("fix", ""),
-                           "high" if item.get("confidence") == "high" else "medium"))
+        out.append(Finding("ai", *where, str(item.get("problem", "")), str(item.get("fix", "")),
+                           "high" if str(item.get("confidence", "")).lower() == "high" else "medium"))
     return out
 
 
@@ -234,7 +252,15 @@ def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | Non
     answer = Cache(cache_root, model, "hybrid").get(
         path, _key(path, model, VERDICT_PROMPT, candidates),
         lambda: _ask(model, VERDICT_PROMPT.format(workbook=text, candidates=candidates), VERDICT_SCHEMA))
-    verdicts = {v.get("id"): v for v in answer.get("verdicts", [])}
+    verdicts = {}
+    for v in _items(answer, "verdicts"):
+        try:
+            i = int(v.get("id"))  # small models write "3" or 3.0
+        except (TypeError, ValueError):
+            continue
+        verdict = str(v.get("verdict", "")).strip().lower()
+        if verdict in {"mistake", "intended"}:
+            verdicts.setdefault(i, {"verdict": verdict, "reason": str(v.get("reason", ""))})
     out = [f for f in findings if f.rule in FACT_RULES]
     for i, g in enumerate(issues):
         v = verdicts.get(i)
