@@ -9,6 +9,7 @@ from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.formula import Tokenizer
+from openpyxl.utils.cell import column_index_from_string, coordinate_from_string, range_boundaries
 from pycel import ExcelCompiler
 
 # pycel logs every failing formula; we collect failures in problems() instead.
@@ -138,6 +139,9 @@ def evaluate(path: Path) -> dict[tuple[str, str], object]:
         except Exception as e:  # pycel raises on unsupported functions and cycles
             last = (str(e).strip().splitlines() or [""])[-1]  # pycel includes a traceback
             values[(sheet, coord)] = f"#EXC {type(e).__name__}: {last}"
+            # After an error (a cycle especially) pycel's state is left broken and
+            # later, unrelated cells fail too. Start a fresh compiler.
+            xl = ExcelCompiler(filename=str(path))
         # pycel reads '$Inputs!B4' as Inputs!B4, but Excel rejects the formula.
         if any(t.type == "OPERAND" and t.subtype == "RANGE" and t.value.startswith("$") and "!" in t.value
                for t in tokens(f)):
@@ -177,16 +181,38 @@ def shift_cell(cell: str, drow: int) -> str | None:
     return f"{d1}{col}{d2}{new}" if new >= 1 else None
 
 
-def explain(path: Path) -> list[str]:
-    """For each formula that fails, show it next to what the cells it reads hold.
-    A failure whose inputs hold no errors is marked ROOT: that is where the
-    mistake is. The others fail only because something they read failed."""
-    wb = load_workbook(path)
-    values = evaluate(path)
+def snapshot(wb) -> dict[tuple[str, str], object]:
+    """The non-empty cells, read once. Look cells up here, never with ws[coord]:
+    in openpyxl reading a cell creates it, and one reference to XFD1048576 then
+    makes the sheet a million rows by 16k columns."""
+    return {(ws.title, c.coordinate): c.value
+            for ws in wb.worksheets for row in ws.iter_rows() for c in row if c.value is not None}
 
-    def is_err(v):
-        return isinstance(v, str) and v.startswith("#")
 
+def area_bounds(a: str, b: str) -> tuple[int, int, int, int]:
+    """(min_col, min_row, max_col, max_row) of the area a:b, ignoring $ markers."""
+    return range_boundaries(f"{a}:{b}".replace("$", ""))
+
+
+def cells_in(grid, sheet, bounds):
+    """(coord, value) for the non-empty cells of sheet inside bounds."""
+    c1, r1, c2, r2 = bounds
+    for (s, coord), v in grid.items():
+        if s == sheet:
+            col, row = coordinate_from_string(coord)
+            if c1 <= column_index_from_string(col) <= c2 and r1 <= row <= r2:
+                yield coord, v
+
+
+def is_err(v) -> bool:
+    return isinstance(v, str) and v.startswith("#")
+
+
+def failing_formulas(wb, values, grid=None) -> list[dict]:
+    """Every formula that fails, with what the cells it reads hold. A failure is a
+    root cause when none of its inputs (other than itself, in a cycle) hold an
+    error: that is where the mistake is. The others fail because an input failed."""
+    grid = snapshot(wb) if grid is None else grid
     out = []
     for sheet, coord, f in formula_cells(wb):
         result = values[(sheet, coord)]
@@ -202,27 +228,36 @@ def explain(path: Path) -> list[str]:
                 ref, note = ref[1:], "  ('$' before a sheet name is not valid Excel)"
             m = REF_RE.match(ref)
             if m is None:
-                details.append(f"    {t.value}: not a valid cell reference")
+                details.append(f"{t.value}: not a valid cell reference")
                 continue
             target = (m.group("sheet") or sheet).strip("'")
             if target not in wb.sheetnames:
-                details.append(f"    {t.value}: sheet '{target}' does not exist")
+                details.append(f"{t.value}: sheet '{target}' does not exist")
                 continue
-            ws = wb[target]
             if m.group("b"):
-                cells = [c for row in ws[f"{m.group('a')}:{m.group('b')}".replace("$", "")] for c in row]
-                vals = [values.get((target, c.coordinate), c.value) for c in cells]
+                bounds = area_bounds(m.group("a"), m.group("b"))
+                size = (bounds[2] - bounds[0] + 1) * (bounds[3] - bounds[1] + 1)
+                vals = [values.get((target, c), v) for c, v in cells_in(grid, target, bounds)
+                        if (target, c) != (sheet, coord)]
                 errs = sum(is_err(v) for v in vals)
                 text = sum(isinstance(v, str) and not is_err(v) for v in vals)
-                empty = sum(v is None for v in vals)
                 upstream_error |= errs > 0
-                details.append(f"    {t.value}: {len(cells)} cells, {text} text, {empty} empty, {errs} errors{note}")
+                details.append(f"{t.value}: {size} cells, {text} text, {size - len(vals)} empty, {errs} errors{note}")
             else:
                 c = m.group("a").replace("$", "")
-                v = values.get((target, c), ws[c].value)
-                upstream_error |= is_err(v)
-                details.append(f"    {t.value} = {v!r}{note}")
-        tag = "" if upstream_error else "  [ROOT]"
-        out.append(f"{sheet}!{coord}  {f}  ->  {result}{tag}")
-        out.extend(details)
+                v = values.get((target, c), grid.get((target, c)))
+                upstream_error |= is_err(v) and (target, c) != (sheet, coord)
+                details.append(f"{t.value} = {v!r}{note}")
+        out.append({"sheet": sheet, "cell": coord, "formula": f, "result": result,
+                    "details": details, "root": not upstream_error})
+    return out
+
+
+def explain(path: Path) -> list[str]:
+    """Readable version of failing_formulas, marking root causes [ROOT]."""
+    out = []
+    for x in failing_formulas(load_workbook(path), evaluate(path)):
+        tag = "  [ROOT]" if x["root"] else ""
+        out.append(f"{x['sheet']}!{x['cell']}  {x['formula']}  ->  {x['result']}{tag}")
+        out.extend("    " + d for d in x["details"])
     return out

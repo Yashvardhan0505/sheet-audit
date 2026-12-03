@@ -57,10 +57,17 @@ def test_injected_formulas_still_parse(clean):
 
 def test_circular_ref_makes_a_cycle(clean, tmp_path):
     wb = load_workbook(clean)
-    rec = INJECTORS["circular_ref"](wb, evaluate(clean), random.Random(0))
-    out = tmp_path / "circ.xlsx"
-    wb.save(out)
-    assert problems(evaluate(out)), "a circular reference should not evaluate cleanly"
+    INJECTORS["circular_ref"](wb, evaluate(clean), random.Random(0))
+    wb.save(tmp_path / "circ.xlsx")
+    assert problems(evaluate(tmp_path / "circ.xlsx")), "a circular reference should not evaluate cleanly"
+
+
+def test_a_cycle_does_not_break_unrelated_formulas(clean, tmp_path):
+    wb = load_workbook(clean)
+    wb["Costs"]["E6"] = "=SUM(E2:E6)"  # nothing else reads E6
+    wb.save(tmp_path / "circ.xlsx")
+    failing = problems(evaluate(tmp_path / "circ.xlsx"))
+    assert [p.split(":")[0] for p in failing] == ["Costs!E6"]
 
 
 def test_inject_dir_is_deterministic(clean, tmp_path):

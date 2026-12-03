@@ -1,0 +1,285 @@
+{
+ "title": "Quarterly capacity plan (hand-written test fixture)",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumption"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Quarterly traffic growth"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.08"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Cost per node"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "220"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Headroom"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.25"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Storage cost per TB"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "23"
+    }
+   ]
+  },
+  {
+   "name": "Plan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Metric"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Q1"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Q2"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Q3"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Q4"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Peak requests/s (k)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "12"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=MAX(B2:E2)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Nodes needed"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*2*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*2*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*2*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=E2*2*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=MAX(B3:E3)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Node cost"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*Inputs!$B$3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*Inputs!$B$3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*Inputs!$B$3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*Inputs!$B$3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(B4:E4)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Storage (TB)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "40"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "46"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "53"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "61"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=MAX(B5:E5)"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Storage cost"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*Inputs!$B$5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C5*Inputs!$B$5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5*Inputs!$B$5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E5*Inputs!$B$5"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(B6:E6)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total cost"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B4+B6"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C4+C6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D4+D6"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E4+E6"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(B7:E7)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Average quarterly cost"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=AVERAGE(B7:E7)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+import json
+from pathlib import Path
+
+import pytest
+from openpyxl import Workbook
+
+from sheet_audit.check import check, report
+from sheet_audit.inject import inject_dir
+from sheet_audit.score import score
+from sheet_audit.spec import build_workbook
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def build(tmp_path, name):
+    path = tmp_path / f"{name}.xlsx"
+    build_workbook(json.loads((FIXTURES / f"{name}.json").read_text())).save(path)
+    return path
+
+
+def sheet(tmp_path, cells, title="S"):
+    wb = Workbook()
+    ws = wb.active
+    ws.title = title
+    for ref, v in cells.items():
+        ws[ref] = v
+    path = tmp_path / "w.xlsx"
+    wb.save(path)
+    return path
+
+
+def found(path):
+    return {(f.cell, f.rule): f for f in check(path)}
+
+
+@pytest.mark.parametrize("name", ["cloud_cost", "hiring_plan"])
+def test_no_findings_on_clean_fixtures(tmp_path, name):
+    assert check(build(tmp_path, name)) == []
+
+
+def test_alternating_sum_and_max_is_only_a_medium_finding(tmp_path):
+    # The capacity plan's total column mixes MAX (peaks) and SUM (costs) on purpose.
+    assert {f.confidence for f in check(build(tmp_path, "capacity_plan"))} == {"medium"}
+
+
+ROWS = {"A1": 1, "A2": 2, "A3": 3, "A4": 4}
+
+
+def test_inconsistent_reference_is_high_confidence(tmp_path):
+    cells = {**ROWS, **{f"B{r}": f"=A{r}*2" for r in range(1, 5)}, "B3": "=A2*2"}
+    f = found(sheet(tmp_path, cells))[("B3", "inconsistent_formula")]
+    assert f.confidence == "high" and f.suggestion.endswith("=A3*2")
+
+
+def test_changed_operator_is_medium_confidence(tmp_path):
+    cells = {**ROWS, **{f"B{r}": f"=A{r}+1" for r in range(1, 5)}, "B3": "=A3-1"}
+    assert found(sheet(tmp_path, cells))[("B3", "inconsistent_formula")].confidence == "medium"
+
+
+def test_typed_number_among_copied_formulas(tmp_path):
+    cells = {**ROWS, **{f"B{r}": f"=A{r}*2" for r in range(1, 5)}, "B4": 8}
+    assert found(sheet(tmp_path, cells))[("B4", "hardcoded_number")].suggestion.endswith("=A4*2")
+
+
+def test_starting_value_of_a_growth_series_is_not_hardcoded(tmp_path):
+    cells = {"B1": 100, "C1": "=B1*1.1", "D1": "=C1*1.1", "E1": "=D1*1.1"}
+    assert check(sheet(tmp_path, cells)) == []
+
+
+def test_range_stopping_short(tmp_path):
+    cells = {**ROWS, "A5": "=SUM(A1:A3)"}
+    assert ("A5", "range_omits_cell") in found(sheet(tmp_path, cells))
+
+
+def test_range_leaving_out_a_subtotal_is_fine(tmp_path):
+    cells = {**ROWS, "A5": "=SUM(A1:A4)", "A6": "=AVERAGE(A1:A4)"}
+    assert check(sheet(tmp_path, cells)) == []
+
+
+def test_reference_to_empty_cell(tmp_path):
+    assert ("B1", "ref_to_empty") in found(sheet(tmp_path, {"A1": 5, "B1": "=A1*C9"}))
+
+
+def test_unit_outlier_among_inputs_to_a_copied_formula(tmp_path):
+    cells = {"A1": 10, "A2": 12, "A3": 9000, "A4": 11, **{f"B{r}": f"=A{r}*2" for r in range(1, 5)}}
+    assert ("A3", "unit_outlier") in found(sheet(tmp_path, cells))
+
+
+def test_only_the_root_of_a_failure_is_reported(tmp_path):
+    cells = {"A1": "Q1", "A2": "=A1*2", "A3": "=A2+1", "A4": "=A3+1"}
+    errors = [f for f in check(sheet(tmp_path, cells)) if f.rule == "eval_error"]
+    assert [f.cell for f in errors] == ["A2"]
+
+
+def test_cycle_is_reported_as_circular_ref(tmp_path):
+    cells = {"A1": 1, "A2": 2, "A3": "=SUM(A1:A3)"}
+    assert ("A3", "circular_ref") in found(sheet(tmp_path, cells))
+
+
+def test_report_is_a_markdown_table(tmp_path):
+    path = sheet(tmp_path, {"A1": 5, "B1": "=A1*C9"})
+    text = report(path, check(path))
+    assert "| S!B1 | ref_to_empty | high |" in text
+    assert report(path, []).endswith("No issues found by the rules-based checks.")
+
+
+def test_score_on_fixtures(tmp_path):
+    """Regression guard for the whole pipeline: build, plant, check, score."""
+    clean = tmp_path / "clean"
+    clean.mkdir()
+    for name in ["cloud_cost", "capacity_plan", "hiring_plan"]:
+        build(clean, name)
+    inject_dir(clean, tmp_path / "injected", per_type=2, seed=0)
+    result = score(clean, tmp_path / "injected")
+    n = sum(r["n"] for r in result["by_type"].values())
+    caught = sum(r["caught"] for r in result["by_type"].values())
+    assert caught / n >= 0.75
+    assert sum(r["new_alarms"] for r in result["by_type"].values()) == 0
+
+
+def test_far_reference_does_not_blow_up_the_sheet(tmp_path):
+    # Reading XFD1048576 through openpyxl would create it and make every
+    # later loop walk a million rows; the checker must stay instant.
+    assert [f.rule for f in check(sheet(tmp_path, {"A1": 5, "B1": "=XFD1048576+1"}))] == ["ref_to_empty"]
+
+
+def test_failure_that_is_not_a_cycle_is_not_called_one(tmp_path):
+    # pycel fails =SUM(A:A) with a RecursionError although nothing is circular.
+    assert [f.rule for f in check(sheet(tmp_path, {"A1": 5, "B1": "=SUM(A:A)"}))] == ["eval_error"]
+
+
+def test_cycle_through_another_cell(tmp_path):
+    cells = {"A1": "=B1+1", "B1": "=A1*2", "C1": 3}
+    assert {(f.cell, f.rule) for f in check(sheet(tmp_path, cells))} == {("A1", "circular_ref"), ("B1", "circular_ref")}

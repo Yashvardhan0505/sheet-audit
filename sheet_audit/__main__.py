@@ -14,6 +14,10 @@ sub.add_parser("build", help="rebuild data/clean/*.xlsx from data/specs/*.json")
 i = sub.add_parser("inject", help="plant errors into data/clean, write data/injected")
 i.add_argument("--per-type", type=int, default=2)
 i.add_argument("--seed", type=int, default=0)
+c = sub.add_parser("check", help="run the rules-based checker on one .xlsx and print a review")
+c.add_argument("file", type=Path)
+sc = sub.add_parser("score", help="measure the checker on data/injected against the planted errors")
+sc.add_argument("--misses", action="store_true", help="also list the planted errors it missed")
 e = sub.add_parser("explain", help="show failing formulas and what the cells they read hold")
 e.add_argument("ids", nargs="*", help="workbook ids, e.g. ws001 (default: all)")
 args = p.parse_args()
@@ -37,3 +41,14 @@ elif args.cmd == "explain":
         roots = sum(l.endswith("[ROOT]") for l in heads)
         print(f"== {path.stem}: {len(heads)} failing formula(s), {roots} root cause(s)")
         print("\n".join(lines))
+elif args.cmd == "check":
+    from .check import check, report
+    print(report(args.file, check(args.file)))
+elif args.cmd == "score":
+    from .score import format_score, score
+    result = score(args.data / "clean", args.data / "injected")
+    print(format_score(result))
+    if args.misses:
+        print("\nMissed:")
+        for r in result["misses"]:
+            print(f"  {r['file']}: {r['sheet']}!{r['cell']}  {r['before']} -> {r['after']}")

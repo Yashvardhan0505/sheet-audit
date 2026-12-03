@@ -1,0 +1,316 @@
+"""Rules-based spreadsheet checker.
+
+Each rule is a standard spreadsheet-auditing check, written without reference to
+how errors are planted, so its results on planted errors are a fair test:
+
+- circular_ref         a formula depends on itself, directly or through other cells
+- eval_error           a formula fails to compute (root causes only, not knock-on failures)
+- inconsistent_formula a formula breaks the pattern its neighbours share when copied
+- hardcoded_number     a typed number sits where its neighbours have a copied formula
+- range_omits_cell     SUM/AVERAGE/... stops one short of a value next to its range
+- ref_to_empty         a formula reads an empty cell, which silently counts as 0
+- unit_outlier         an input is ~100x off the other inputs to the same copied formula
+
+Cells are read from a snapshot (spec.snapshot), never with ws[coord], which in
+openpyxl creates the cell it reads.
+"""
+
+from __future__ import annotations
+
+import statistics
+from collections import defaultdict
+from dataclasses import dataclass
+from pathlib import Path
+
+from openpyxl import load_workbook
+from openpyxl.formula.translate import Translator
+from openpyxl.utils.cell import column_index_from_string, coordinate_from_string, get_column_letter
+
+from .spec import REF_RE, area_bounds, cells_in, evaluate, failing_formulas, is_ref, snapshot, tokens
+
+AGGREGATES = {"SUM", "AVERAGE", "MIN", "MAX", "COUNT", "SUMPRODUCT"}
+
+
+@dataclass
+class Finding:
+    rule: str
+    sheet: str
+    cell: str
+    message: str
+    suggestion: str = ""
+    confidence: str = "high"  # "medium" when the evidence is also consistent with intent
+
+
+# ---- helpers --------------------------------------------------------------
+
+def _is_formula(v) -> bool:
+    return isinstance(v, str) and v.startswith("=")
+
+
+def _is_number(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _tokens(f: str):
+    try:
+        return tokens(f)
+    except Exception:  # malformed formula; eval_error reports it
+        return []
+
+
+def _canon(f: str) -> str:
+    return "=" + "".join(t.value for t in _tokens(f) if t.type != "WHITE-SPACE").upper()
+
+
+def _shape(f: str) -> tuple:
+    """The formula with every cell reference blanked out."""
+    return tuple("REF" if is_ref(t) else (t.type, t.value.upper()) for t in _tokens(f) if t.type != "WHITE-SPACE")
+
+
+def _families(f: str) -> frozenset:
+    names = {t.value[:-1].upper() for t in _tokens(f) if t.type == "FUNC" and t.subtype == "OPEN"}
+    return frozenset("AGG" if n in AGGREGATES else n for n in names)
+
+
+def _copy(formula: str, src: str, dst: str) -> str | None:
+    """The formula Excel would show in dst if formula were copied there from src."""
+    try:
+        return Translator(formula, origin=src).translate_formula(dst)
+    except Exception:  # copying would push a reference off the sheet
+        return None
+
+
+def _same_pattern(f1: str, c1: str, f2: str, c2: str) -> bool:
+    moved = _copy(f1, c1, c2)
+    return moved is not None and _canon(moved) == _canon(f2)
+
+
+def _rc(coord: str) -> tuple[int, int]:
+    col, row = coordinate_from_string(coord)
+    return row, column_index_from_string(col)
+
+
+def _offset(coord: str, dr: int, dc: int) -> str | None:
+    r, c = _rc(coord)
+    r, c = r + dr, c + dc
+    return f"{get_column_letter(c)}{r}" if c >= 1 and r >= 1 else None
+
+
+def _refs(f: str, sheet: str):
+    """(target_sheet, a, b) for every cell or area reference in f; b is None for a single cell."""
+    for t in _tokens(f):
+        if is_ref(t):
+            m = REF_RE.match(t.value)
+            yield (m.group("sheet") or sheet).strip("'"), m.group("a"), m.group("b"), t.value
+
+
+class Book:
+    def __init__(self, wb, values):
+        self.sheets = wb.sheetnames
+        self.grid = snapshot(wb)
+        self.values = values
+
+    def get(self, sheet, coord):
+        return self.grid.get((sheet, coord)) if coord else None
+
+    def formulas(self):
+        return [(s, c, v) for (s, c), v in self.grid.items() if _is_formula(v)]
+
+    def numbers(self):
+        return [(s, c, v) for (s, c), v in self.grid.items() if _is_number(v)]
+
+    def formula_at(self, sheet, coord):
+        v = self.get(sheet, coord)
+        return (coord, v) if _is_formula(v) else None
+
+    def pattern_neighbours(self, sheet, coord):
+        """Pairs of formula neighbours that share a copied pattern, nearest first:
+        the two sides of the cell (above/below, left/right), then two in a row on one side."""
+        def at(dr, dc):
+            return self.formula_at(sheet, _offset(coord, dr, dc))
+
+        pairs = [("sides", at(-1, 0), at(1, 0)), ("sides", at(0, -1), at(0, 1))]
+        pairs += [("one_side", at(dr, dc), at(2 * dr, 2 * dc)) for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]]
+        for kind, n1, n2 in pairs:
+            if n1 and n2 and _same_pattern(n1[1], n1[0], n2[1], n2[0]):
+                yield kind, n1, n2
+
+
+# ---- rules ----------------------------------------------------------------
+
+def circular_refs(book: Book):
+    """Cells that can reach themselves through the formulas they read."""
+    deps = defaultdict(set)
+    formulas = {(s, c): f for s, c, f in book.formulas()}
+    for (s, c), f in formulas.items():
+        for target, a, b, _ in _refs(f, s):
+            if b is None:
+                cell = (target, a.replace("$", ""))
+                if cell in formulas:
+                    deps[(s, c)].add(cell)
+            else:
+                deps[(s, c)].update((target, x) for x, v in cells_in(book.grid, target, area_bounds(a, b))
+                                    if _is_formula(v))
+    for start in formulas:
+        seen, stack = set(), list(deps[start])
+        while stack:
+            node = stack.pop()
+            if node == start:
+                yield Finding("circular_ref", *start, f"{formulas[start]} depends on its own result",
+                              "Remove the reference that leads back to this cell.")
+                break
+            if node not in seen:
+                seen.add(node)
+                stack.extend(deps[node])
+
+
+def eval_errors(book: Book, wb, skip):
+    for x in failing_formulas(wb, book.values, book.grid):
+        if x["root"] and (x["sheet"], x["cell"]) not in skip:
+            yield Finding("eval_error", x["sheet"], x["cell"],
+                          f"{x['formula']} does not compute: {x['result'].lstrip('#')}",
+                          "Check the cells it reads: " + "; ".join(x["details"]) if x["details"] else "")
+
+
+def inconsistent_formulas(book: Book):
+    for sheet, coord, f in book.formulas():
+        for kind, n1, _ in book.pattern_neighbours(sheet, coord):
+            # From one side only, compare like with like: a total row under a
+            # block of row formulas is a different formula, not a broken copy.
+            if kind == "one_side" and _families(n1[1]) != _families(f):
+                continue
+            if not _same_pattern(n1[1], n1[0], f, coord):
+                expected = _copy(n1[1], n1[0], coord)
+                # Only references differ: almost always a slip. A different function
+                # or operator may be intended (MAX for a peak next to SUM for a cost).
+                refs_only = _shape(expected) == _shape(f)
+                yield Finding("inconsistent_formula", sheet, coord,
+                              f"{f} differs from the pattern of {n1[0]} ({n1[1]})",
+                              f"If it should follow the pattern: {expected}",
+                              "high" if refs_only else "medium")
+            break
+
+
+def hardcoded_numbers(book: Book):
+    for sheet, coord, v in book.numbers():
+        for _, n1, n2 in book.pattern_neighbours(sheet, coord):
+            # A starting value that the next formula builds on (B2, C2=B2*1.08...) is fine.
+            if any(t == sheet and b is None and a.replace("$", "") == coord for t, a, b, _ in _refs(n1[1], sheet)):
+                break
+            yield Finding("hardcoded_number", sheet, coord,
+                          f"typed number {v} where {n1[0]} and {n2[0]} hold a copied formula",
+                          f"Replace with the formula: {_copy(n1[1], n1[0], coord)}")
+            break
+
+
+def ranges_omitting_cells(book: Book):
+    for sheet, coord, f in book.formulas():
+        items = _tokens(f)
+        here_r, here_c = _rc(coord)
+        for prev, t in zip(items, items[1:]):
+            if not (prev.type == "FUNC" and prev.subtype == "OPEN"
+                    and prev.value[:-1].upper() in AGGREGATES and is_ref(t)):
+                continue
+            m = REF_RE.match(t.value)
+            if not m.group("b") or (m.group("sheet") and m.group("sheet").strip("'") != sheet):
+                continue
+            c1, r1, c2, r2 = area_bounds(m.group("a"), m.group("b"))
+            if c1 == c2 == here_c and r2 < here_r - 1:      # a column above the formula
+                nxt = f"{get_column_letter(c2)}{r2 + 1}"
+            elif r1 == r2 == here_r and c2 < here_c - 1:    # a row left of the formula
+                nxt = f"{get_column_letter(c2 + 1)}{r2}"
+            else:
+                continue
+            raw = book.get(sheet, nxt)
+            # A subtotal right after a block is meant to be left out of it.
+            if _is_formula(raw) and "AGG" in _families(raw):
+                continue
+            v = book.values.get((sheet, nxt), raw)
+            if _is_number(v):
+                yield Finding("range_omits_cell", sheet, coord,
+                              f"{t.value} stops just before {nxt} ({v:g}), which sits between the range and this formula",
+                              f"Extend the range to include {nxt}.")
+
+
+def refs_to_empty(book: Book):
+    for sheet, coord, f in book.formulas():
+        for target, a, b, text in _refs(f, sheet):
+            if b is None and target in book.sheets and book.get(target, a.replace("$", "")) is None:
+                yield Finding("ref_to_empty", sheet, coord, f"{f} reads {text}, which is empty and counts as 0",
+                              "Point the reference at the intended input.")
+
+
+def unit_outliers(book: Book):
+    """Group formulas copied along a row or column; the cells feeding the same
+    relative reference in each copy should be comparable quantities."""
+    seen = set()
+    for group in _copied_groups(book):
+        parsed = [_tokens(book.get(s, c)) for s, c in group]
+        if len({len(p) for p in parsed}) != 1:
+            continue
+        for i, t in enumerate(parsed[0]):
+            if not is_ref(t) or ":" in t.value or t.value.count("$") == 2:
+                continue
+            inputs = []
+            for (sheet, _), items in zip(group, parsed):
+                m = REF_RE.match(items[i].value)
+                target, cell = (m.group("sheet") or sheet).strip("'"), m.group("a").replace("$", "")
+                v = book.get(target, cell)
+                if _is_number(v) and v != 0:
+                    inputs.append((target, cell, v))
+            if len(inputs) < 3:
+                continue
+            med = statistics.median(abs(v) for *_, v in inputs)
+            for target, cell, v in inputs:
+                ratio = abs(v) / med
+                if (ratio >= 100 or ratio <= 0.01) and (target, cell) not in seen:
+                    seen.add((target, cell))
+                    size = f"{ratio:.0f}x" if ratio >= 1 else f"1/{1 / ratio:.0f} of"
+                    yield Finding("unit_outlier", target, cell,
+                                  f"{v:g} is {size} the typical value ({med:g}) of the inputs it is used alongside",
+                                  "Check the unit (thousands vs units, % vs fraction).")
+
+
+def _copied_groups(book: Book):
+    """Runs of 3+ adjacent formula cells (along a row or a column) sharing one pattern."""
+    lines = defaultdict(list)
+    for sheet, coord, _ in book.formulas():
+        r, c = _rc(coord)
+        lines[(sheet, "col", c)].append((r, coord))
+        lines[(sheet, "row", r)].append((c, coord))
+    groups = []
+    for (sheet, _, _), cells in lines.items():
+        cells.sort()
+        run = []
+        for pos, coord in cells + [(None, None)]:
+            f = book.get(sheet, coord)
+            if run and pos == run[-1][0] + 1 and _same_pattern(book.get(sheet, run[0][1]), run[0][1], f, coord):
+                run.append((pos, coord))
+                continue
+            if len(run) >= 3:
+                groups.append([(sheet, c) for _, c in run])
+            run = [(pos, coord)] if coord else []
+    return groups
+
+
+def check(path: Path) -> list[Finding]:
+    wb = load_workbook(path)
+    book = Book(wb, evaluate(path))
+    cycles = list(circular_refs(book))
+    findings = cycles + list(eval_errors(book, wb, skip={(f.sheet, f.cell) for f in cycles}))
+    for rule in (inconsistent_formulas, hardcoded_numbers, ranges_omitting_cells, refs_to_empty, unit_outliers):
+        findings.extend(rule(book))
+    return findings
+
+
+def report(path: Path, findings: list[Finding]) -> str:
+    """Markdown report: what is wrong, where, and what to do about it."""
+    lines = [f"# Review of {Path(path).name}", ""]
+    if not findings:
+        return "\n".join(lines + ["No issues found by the rules-based checks."])
+    lines += [f"{len(findings)} issue(s) found.", "",
+              "| Cell | Check | Confidence | Problem | Suggested fix |", "|---|---|---|---|---|"]
+    for f in findings:
+        row = [f"{f.sheet}!{f.cell}", f.rule, f.confidence, f.message, f.suggestion]
+        lines.append("| " + " | ".join(x.replace("|", "\\|") for x in row) + " |")
+    return "\n".join(lines)

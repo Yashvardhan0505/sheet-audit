@@ -14,7 +14,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.utils.cell import range_boundaries, get_column_letter
 
-from .spec import CELL_RE, REF_RE, evaluate, formula_cells, is_ref, problems, render, shift_cell, tokens
+from .spec import CELL_RE, REF_RE, evaluate, formula_cells, is_ref, problems, render, shift_cell, snapshot, tokens
 
 AGGREGATES = {"SUM", "AVERAGE", "MIN", "MAX", "COUNT", "SUMPRODUCT"}
 SWAPS = {"SUM": "AVERAGE", "AVERAGE": "SUM", "MAX": "MIN", "MIN": "MAX"}
@@ -148,6 +148,8 @@ def _referenced_cells(wb):
             target = (m.group("sheet") or sheet).strip("'")
             area = m.group("a") + (":" + m.group("b") if m.group("b") else "")
             min_col, min_row, max_col, max_row = range_boundaries(area.replace("$", ""))
+            if (max_row - min_row + 1) * (max_col - min_col + 1) > 10_000:
+                continue  # a huge range is not a list of inputs worth scaling
             for r in range(min_row, max_row + 1):
                 for col in range(min_col, max_col + 1):
                     refs.add((target, f"{get_column_letter(col)}{r}"))
@@ -155,10 +157,11 @@ def _referenced_cells(wb):
 
 
 def unit_mismatch(wb, values, rng):
+    grid = snapshot(wb)
     cands = []
     for s, c in sorted(_referenced_cells(wb)):
         if s in wb.sheetnames:
-            v = wb[s][c].value
+            v = grid.get((s, c))
             if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
                 cands.append((s, c, v))
     if not cands:

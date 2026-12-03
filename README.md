@@ -13,8 +13,8 @@ catches.
 
 | Week | Stage | State |
 |---|---|---|
-| 1 | Generate spreadsheets, plant errors with ground truth | **done** (generator not yet run on the full 50 topics) |
-| 2 | Rules-based checker (formula graph, pattern breaks, recalculation) | next |
+| 1 | Generate spreadsheets, plant errors with ground truth | **done** |
+| 2 | Rules-based checker and scoring | **done** (tested on hand-written fixtures; generated corpus next) |
 | 3 | AI reviewer + human review of 30 sheets | |
 | 4 | Evaluation, results site | |
 
@@ -50,6 +50,46 @@ catches.
 Formulas are edited through openpyxl's formula tokenizer, not with string
 replacement, so an edit can't land inside a sheet name or a string.
 
+## The rules-based checker
+
+`python -m sheet_audit check file.xlsx` prints a review as a Markdown table:
+cell, check, confidence, problem and a suggested fix. The checks are standard
+spreadsheet-auditing rules, written without reference to how errors are
+planted:
+
+| Check | Flags |
+|---|---|
+| `circular_ref` | a formula that depends on its own result (found from the formulas, not from evaluator errors) |
+| `eval_error` | a formula that fails to compute; only the root cause, not every formula downstream of it |
+| `inconsistent_formula` | a formula that breaks the pattern its neighbours share when copied. **High** confidence when only references differ; **medium** when a function or operator differs, since that may be intended (MAX for a peak next to SUM for a cost) |
+| `hardcoded_number` | a typed number where neighbours hold a copied formula (but not a starting value the next formula builds on) |
+| `range_omits_cell` | SUM/AVERAGE/... stopping one short of a value between the range and the formula (subtotals excepted) |
+| `ref_to_empty` | a reference to an empty cell, which silently counts as 0 |
+| `unit_outlier` | an input ~100x off the other inputs to the same copied formula |
+
+Example, for a planted `absolute_ref_lost` (the suggested fix restores the original):
+
+| Cell | Check | Confidence | Problem | Suggested fix |
+|---|---|---|---|---|
+| Hires!E3 | inconsistent_formula | high | `=B3*Inputs!B3*D3/12*(1+Inputs!B7)` differs from the pattern of E2 | `=B3*Inputs!B3*D3/12*(1+Inputs!$B$6)` |
+| Hires!E3 | ref_to_empty | high | reads Inputs!B7, which is empty and counts as 0 | Point the reference at the intended input. |
+
+`python -m sheet_audit score` runs the checker on every planted-error file and
+reports, per error type, how many it caught and how many new alarms it raised
+on other cells. `--misses` lists what it missed.
+
+### First results (hand-written fixtures only)
+
+On the 3 fixtures in `tests/fixtures/` with 114 planted errors: **80% caught,
+61% at high confidence, 0 new alarms**, and 2 medium findings on the untouched
+workbooks (a column that deliberately mixes MAX and SUM). The misses are the
+semantic cases: `MAX` turned into `MIN` under "Most expensive role", or a 10%
+discount typed as 100. Spotting those needs to know what a cell *means*, which
+is what the AI reviewer (week 3) will be tested on.
+
+These numbers are optimistic: the same person wrote the fixtures and the
+rules. The real measurement is on the generated corpus.
+
 ## Run it
 
 Python 3.10–3.13.
@@ -77,6 +117,7 @@ ollama pull qwen2.5:7b
 python -m sheet_audit generate --limit 3   # try a few first
 python -m sheet_audit generate             # all 50 topics; resumes where it stopped
 python -m sheet_audit inject --per-type 2
+python -m sheet_audit score
 ```
 
 Use another model with `--model`, e.g. `--model llama3.1:8b`. Small models slip
@@ -92,6 +133,11 @@ skips it, and records every repair under `spec_issues` in
 - A planted circular reference really fails to evaluate.
 - Injection is deterministic for a given seed.
 - Generation parses model output and skips cut-off or invalid JSON (Ollama is mocked).
+- Each checker rule has a positive case and the false-alarm cases found while building it
+  (a growth series' starting value, a subtotal after a block, alternating MAX/SUM).
+- Malformed model output (Python in a formula, `$` before a sheet name, a reference
+  to XFD1048576, an unclosed bracket) is reported, never crashes or hangs the checker.
+- End to end: build, plant, check and score the fixtures; at least 75% caught, no new alarms.
 
 ## Known limitations
 
@@ -102,4 +148,4 @@ skips it, and records every repair under `spec_issues` in
   corpus more structured than typical spreadsheets.
 - One planted error per file. Real spreadsheets can have several interacting errors.
 - `unit_mismatch` only models a ×1000 slip.
-- `tests/fixtures/cloud_cost.json` is hand-written, so the tests don't need a model.
+- The fixtures in `tests/fixtures/` are hand-written, so the tests don't need a model.
