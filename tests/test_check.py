@@ -132,3 +132,21 @@ def test_failure_that_is_not_a_cycle_is_not_called_one(tmp_path):
 def test_cycle_through_another_cell(tmp_path):
     cells = {"A1": "=B1+1", "B1": "=A1*2", "C1": 3}
     assert {(f.cell, f.rule) for f in check(sheet(tmp_path, cells))} == {("A1", "circular_ref"), ("B1", "circular_ref")}
+
+
+@pytest.mark.parametrize("formula", ["=SUM(A1:A3))", '="abc'])
+def test_unparseable_formula_is_reported_not_a_crash(tmp_path, formula):
+    from sheet_audit.spec import evaluate, problems
+    path = sheet(tmp_path, {"A1": 1, "A2": 2, "A3": 3, "B1": formula})
+    assert problems(evaluate(path)) == ["S!B1: #SYNTAX: formula cannot be parsed"
+                                        + (" (IndexError)" if formula.endswith("))") else " (TokenizerError)")]
+    assert [f.rule for f in check(path)] == ["eval_error"]
+
+
+def test_inject_skips_a_workbook_with_an_unparseable_formula(tmp_path):
+    clean = tmp_path / "clean"
+    clean.mkdir()
+    wb = Workbook()
+    wb.active["A1"], wb.active["A2"] = 1, "=SUM(A1:A1))"
+    wb.save(clean / "bad.xlsx")
+    assert inject_dir(clean, tmp_path / "out", per_type=1, seed=0) == []

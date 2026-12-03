@@ -135,6 +135,11 @@ def evaluate(path: Path) -> dict[tuple[str, str], object]:
     values = {}
     for sheet, coord, f in formula_cells(wb):
         try:
+            items = tokens(f)
+        except Exception as e:  # e.g. an extra ')' or an unclosed '"'; Excel rejects these too
+            values[(sheet, coord)] = f"#SYNTAX: formula cannot be parsed ({type(e).__name__})"
+            continue
+        try:
             values[(sheet, coord)] = xl.evaluate(f"'{sheet}'!{coord}")
         except Exception as e:  # pycel raises on unsupported functions and cycles
             last = (str(e).strip().splitlines() or [""])[-1]  # pycel includes a traceback
@@ -144,7 +149,7 @@ def evaluate(path: Path) -> dict[tuple[str, str], object]:
             xl = ExcelCompiler(filename=str(path))
         # pycel reads '$Inputs!B4' as Inputs!B4, but Excel rejects the formula.
         if any(t.type == "OPERAND" and t.subtype == "RANGE" and t.value.startswith("$") and "!" in t.value
-               for t in tokens(f)):
+               for t in items):
             values[(sheet, coord)] = "#SYNTAX: '$' before a sheet name is not valid Excel"
     return values
 
@@ -219,7 +224,12 @@ def failing_formulas(wb, values, grid=None) -> list[dict]:
         if not is_err(result):
             continue
         details, upstream_error = [], False
-        for t in tokens(f):
+        try:
+            items = tokens(f)
+        except Exception:
+            items = []
+            details.append("the formula cannot be parsed (unbalanced brackets or quotes)")
+        for t in items:
             if not (t.type == "OPERAND" and t.subtype == "RANGE"):
                 continue
             ref, note = t.value, ""

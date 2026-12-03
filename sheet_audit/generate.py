@@ -139,6 +139,7 @@ def build_all(specs_dir: Path, clean_dir: Path) -> None:
             probs = problems(evaluate(out))
         except Exception as e:  # e.g. the model wrote an invalid cell reference
             print(f"  {spec_path.stem}: could not build ({e})")
+            out.unlink(missing_ok=True)  # never leave a half-checked workbook for inject to pick up
             index.append({"id": spec_path.stem, "title": spec.get("title"), "build_error": str(e)})
             continue
         index.append({"id": spec_path.stem, "title": spec["title"],
