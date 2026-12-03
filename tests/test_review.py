@@ -269,3 +269,19 @@ def test_label_ignores_a_pasted_prompt_marker(book, tmp_path):
     flagged = [Finding("ai", "Costs", "H9", "average misses a row")]
     label_run(tmp_path, lambda p: flagged, ask=lambda _: "> f fine", show=lambda _: None)
     assert load_labels(tmp_path / "labels.jsonl")[("cloud.xlsx", "Costs", "H9", "ai")] == "false_alarm"
+
+
+def test_a_model_stuck_repeating_itself_is_an_unusable_answer_not_a_crash(book, monkeypatch, tmp_path):
+    import ollama
+
+    def chat(**kw):
+        raise ollama.ResponseError("prediction aborted, token repeat limit reached", 500)
+    monkeypatch.setattr(rv.ollama, "chat", chat)
+    assert rv.ai_review(book, "m", tmp_path) == []
+    assert rv.unusable_answers(tmp_path, "m", "ai") == (1, 1)
+
+    def missing(**kw):
+        raise ollama.ResponseError('model "m" not found, try pulling it first', 404)
+    monkeypatch.setattr(rv.ollama, "chat", missing)
+    with pytest.raises(ollama.ResponseError):
+        rv.ai_review(book, "m")  # no cache: a missing model must still stop the run

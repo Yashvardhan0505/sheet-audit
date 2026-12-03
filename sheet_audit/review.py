@@ -138,13 +138,22 @@ def render_workbook(path: Path, values: dict | None = None, rows: tuple[int, int
 # ---- the model call, cached ----------------------------------------------
 
 def _ask(model: str, prompt: str, schema: dict) -> dict:
-    response = ollama.chat(
-        model=model,
-        messages=[{"role": "user", "content": prompt}],
-        format=schema,
-        # temperature 0 + a fixed seed: the same workbook gets the same review.
-        options={"num_ctx": 16384, "temperature": 0, "seed": 0, "num_predict": 4000},
-    )
+    try:
+        response = ollama.chat(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+            format=schema,
+            # temperature 0 + a fixed seed: the same workbook gets the same review.
+            options={"num_ctx": 16384, "temperature": 0, "seed": 0, "num_predict": 4000},
+        )
+    except ollama.ResponseError as e:
+        # Ollama stops a model stuck repeating itself ("prediction aborted, token
+        # repeat limit reached"). That is the model's answer for this workbook,
+        # not an outage: record it and go on. Anything else (model not found,
+        # out of memory) stops the run.
+        if "prediction aborted" in str(e).lower():
+            return {"error": f"aborted by Ollama ({e.error})"}
+        raise
     if response.done_reason == "length":
         return {"error": "output cut off"}
     try:
