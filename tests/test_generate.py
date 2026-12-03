@@ -12,6 +12,7 @@ FIXTURE = Path(__file__).parent / "fixtures" / "cloud_cost.json"
 def fake_chat(content, done_reason="stop"):
     def chat(**kwargs):
         assert kwargs["format"] == gen.SPEC_SCHEMA
+        assert kwargs["options"]["num_predict"] > 0  # a looping model must stop
         return SimpleNamespace(done_reason=done_reason, message=SimpleNamespace(content=content))
     return chat
 

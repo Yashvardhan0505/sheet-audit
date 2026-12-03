@@ -89,7 +89,9 @@ def generate_one(model: str, topic: str, seed: int) -> dict | None:
         format=SPEC_SCHEMA,
         # Ollama's default context is too small for a whole workbook as JSON.
         # The seed makes a rerun of the same topic give the same workbook.
-        options={"num_ctx": 16384, "seed": seed},
+        # num_predict stops a model stuck repeating itself; real workbooks are
+        # well under it, and a cut-off one is skipped below.
+        options={"num_ctx": 16384, "seed": seed, "num_predict": 10000},
     )
     if response.done_reason == "length":
         print("  skipped: output was cut off")
