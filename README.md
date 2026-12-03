@@ -1,5 +1,7 @@
 # sheet-audit
 
+[![tests](https://github.com/Yashvardhan0505/sheet-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/Yashvardhan0505/sheet-audit/actions/workflows/tests.yml)
+
 When an AI model builds a spreadsheet, what goes wrong, and what catches it best:
 a rules-based checker, an AI reviewer, or both together?
 
@@ -50,7 +52,20 @@ replacement, so an edit can't land inside a sheet name or a string.
 
 ## Run it
 
+Python 3.10–3.13.
+
+Use it as a tool, without cloning:
+
 ```bash
+pip install "git+https://github.com/Yashvardhan0505/sheet-audit"
+python -m sheet_audit --help
+```
+
+Or clone it to work on the code:
+
+```bash
+git clone https://github.com/Yashvardhan0505/sheet-audit
+cd sheet-audit
 pip install -e ".[dev]"
 python -m pytest
 ```
@@ -80,7 +95,6 @@ recorded in `data/clean/index.json` with a `build_error`.
 
 - Spreadsheets come from a small (7–8B) local model, so they are simpler than
   what a frontier model would build and may contain more errors of their own.
-
 - The generation prompt asks for an inputs sheet, cross-sheet references and
   absolute references, so injectors have somewhere to act. That makes the
   corpus more structured than typical spreadsheets.
