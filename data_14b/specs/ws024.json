@@ -1,0 +1,375 @@
+{
+ "title": "Snowflake Warehouse Credit Usage Forecast Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Current Month Credits Used"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Credit Usage Growth Rate"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Number of Forecast Months"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Cost per Credit Unit"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B2*(1+B$3)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*(1+B$3)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7*(1+B$3)"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B8*(1+B$3)"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B9*(1+B$3)"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=B10*(1+B$3)"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=B11*(1+B$3)"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=B12*(1+B$3)"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=B13*(1+B$3)"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=B14*(1+B$3)"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=AVERAGE(B6:B15)"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=MAX(B6:B15)"
+    },
+    {
+     "ref": "B18",
+     "type": "formula",
+     "value": "=MIN(B6:B15)"
+    },
+    {
+     "ref": "B19",
+     "type": "formula",
+     "value": "=SUM(B6:B15)"
+    },
+    {
+     "ref": "A20",
+     "type": "text",
+     "value": "Total Forecasted Credits"
+    },
+    {
+     "ref": "B20",
+     "type": "formula",
+     "value": "=B19*B$5"
+    },
+    {
+     "ref": "A21",
+     "type": "text",
+     "value": "Total Cost"
+    }
+   ]
+  },
+  {
+   "name": "Forecast",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Current Month Credits Used"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Forecasted Credits"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cost per Credit Unit"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "6"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "7"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "8"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "9"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "10"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "='Inputs'!B2"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "='Inputs'!B6"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "='Inputs'!B7"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "='Inputs'!B8"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "='Inputs'!B9"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "='Inputs'!B10"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "='Inputs'!B11"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "='Inputs'!B12"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "='Inputs'!B13"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "='Inputs'!B14"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "='Inputs'!B5"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=B2*D2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3*D3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4*D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=C5*D5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=C6*D6"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=C7*D7"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=C8*D8"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=C9*D9"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=C10*D10"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=SUM(E2:E11)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "Snowflake warehouse credit usage forecast",
+  "model": "qwen2.5:14b",
+  "seed": 24
+ }
+}

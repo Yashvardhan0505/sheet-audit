@@ -1,0 +1,320 @@
+{
+ "title": "Engineering Team Velocity and Story Point Burndown Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Team Velocity"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ">100"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Story Points Per Sprint"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "40"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Ideal Velocity (as a % of actual velocity)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.85"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Initial Backlog Story Points"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "200"
+    }
+   ]
+  },
+  {
+   "name": "Burndown",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Burndown Report"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Sprint"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Actual Story Points"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Ideal Story Points"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Remaining Backlog"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Velocity"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ">1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3+1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4+1"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5+1"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6+1"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7+1"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B8+1"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B9+1"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=B10+1"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "30"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "32"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "35"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "31"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "28"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "25"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "30"
+    },
+    {
+     "ref": "C10",
+     "type": "number",
+     "value": "28"
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": "25"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$B$5*$B$7"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3+$B$5*$B$7"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4+$B$5*$B$7"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5+$B$5*$B$7"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6+$B$5*$B$7"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=D7+$B$5*$B$7"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=D8+$B$5*$B$7"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=D9+$B$5*$B$7"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=D10+$B$5*$B$7"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$B$9-SUM(C$3:C3)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3-SUM(C$4:C4)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4-SUM(C$5:C5)"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E5-SUM(C$6:C6)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E6-SUM(C$7:C7)"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=E7-SUM(C$8:C8)"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=E8-SUM(C$9:C9)"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=E9-SUM(C$10:C10)"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=E10-SUM(C$11:C11)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(C$3:C3)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(C$3:C4)"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=SUM(C$3:C5)"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(C$3:C6)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(C$3:C7)"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=SUM(C$3:C8)"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=SUM(C$3:C9)"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=SUM(C$3:C10)"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=SUM(C$3:C11)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "team velocity and story point burndown over 8 sprints",
+  "model": "qwen2.5:14b",
+  "seed": 21
+ }
+}

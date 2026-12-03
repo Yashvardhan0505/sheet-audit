@@ -1,0 +1,1295 @@
+{
+ "title": "IoT Sensor Data Ingestion Volume and Storage Cost Forecast",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Input Variables"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Monthly Ingestion Volume (GB)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "TBD"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Data Storage Cost per GB per Month"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "TBD"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Growth Rate per Month"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "TBD"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Number of Months for Forecast"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "TBD"
+    }
+   ]
+  },
+  {
+   "name": "Forecast",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Ingestion Volume (GB)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Storage Cost (USD)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cumulative Cost (USD)"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month 1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Month 2"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!B3 * B2"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!B3 * B3"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=C2"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=D2 + C3"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3 + 1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3 * (1 + $Inputs!B$4)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!B3 * B4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3 + C4"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4 * (1 + $Inputs!B$4)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!B3 * B5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4 + C5"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5 * (1 + $Inputs!B$4)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!B3 * B6"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5 + C6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-2)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!B3 * B7"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6 + C7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-3)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=Inputs!B3 * B8"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=D7 + C8"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-4)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=Inputs!B3 * B9"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=D8 + C9"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-5)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=Inputs!B3 * B10"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=D9 + C10"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-6)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=Inputs!B3 * B11"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=D10 + C11"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-7)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=Inputs!B3 * B12"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=D11 + C12"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-8)"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=Inputs!B3 * B13"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=D12 + C13"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-9)"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=Inputs!B3 * B14"
+    },
+    {
+     "ref": "D14",
+     "type": "formula",
+     "value": "=D13 + C14"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-10)"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=Inputs!B3 * B15"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=D14 + C15"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-11)"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=Inputs!B3 * B16"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=D15 + C16"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-12)"
+    },
+    {
+     "ref": "C17",
+     "type": "formula",
+     "value": "=Inputs!B3 * B17"
+    },
+    {
+     "ref": "D17",
+     "type": "formula",
+     "value": "=D16 + C17"
+    },
+    {
+     "ref": "B18",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-13)"
+    },
+    {
+     "ref": "C18",
+     "type": "formula",
+     "value": "=Inputs!B3 * B18"
+    },
+    {
+     "ref": "D18",
+     "type": "formula",
+     "value": "=D17 + C18"
+    },
+    {
+     "ref": "B19",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-14)"
+    },
+    {
+     "ref": "C19",
+     "type": "formula",
+     "value": "=Inputs!B3 * B19"
+    },
+    {
+     "ref": "D19",
+     "type": "formula",
+     "value": "=D18 + C19"
+    },
+    {
+     "ref": "B20",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-15)"
+    },
+    {
+     "ref": "C20",
+     "type": "formula",
+     "value": "=Inputs!B3 * B20"
+    },
+    {
+     "ref": "D20",
+     "type": "formula",
+     "value": "=D19 + C20"
+    },
+    {
+     "ref": "B21",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-16)"
+    },
+    {
+     "ref": "C21",
+     "type": "formula",
+     "value": "=Inputs!B3 * B21"
+    },
+    {
+     "ref": "D21",
+     "type": "formula",
+     "value": "=D20 + C21"
+    },
+    {
+     "ref": "B22",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-17)"
+    },
+    {
+     "ref": "C22",
+     "type": "formula",
+     "value": "=Inputs!B3 * B22"
+    },
+    {
+     "ref": "D22",
+     "type": "formula",
+     "value": "=D21 + C22"
+    },
+    {
+     "ref": "B23",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-18)"
+    },
+    {
+     "ref": "C23",
+     "type": "formula",
+     "value": "=Inputs!B3 * B23"
+    },
+    {
+     "ref": "D23",
+     "type": "formula",
+     "value": "=D22 + C23"
+    },
+    {
+     "ref": "B24",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-19)"
+    },
+    {
+     "ref": "C24",
+     "type": "formula",
+     "value": "=Inputs!B3 * B24"
+    },
+    {
+     "ref": "D24",
+     "type": "formula",
+     "value": "=D23 + C24"
+    },
+    {
+     "ref": "B25",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-20)"
+    },
+    {
+     "ref": "C25",
+     "type": "formula",
+     "value": "=Inputs!B3 * B25"
+    },
+    {
+     "ref": "D25",
+     "type": "formula",
+     "value": "=D24 + C25"
+    },
+    {
+     "ref": "B26",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-21)"
+    },
+    {
+     "ref": "C26",
+     "type": "formula",
+     "value": "=Inputs!B3 * B26"
+    },
+    {
+     "ref": "D26",
+     "type": "formula",
+     "value": "=D25 + C26"
+    },
+    {
+     "ref": "B27",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-22)"
+    },
+    {
+     "ref": "C27",
+     "type": "formula",
+     "value": "=Inputs!B3 * B27"
+    },
+    {
+     "ref": "D27",
+     "type": "formula",
+     "value": "=D26 + C27"
+    },
+    {
+     "ref": "B28",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-23)"
+    },
+    {
+     "ref": "C28",
+     "type": "formula",
+     "value": "=Inputs!B3 * B28"
+    },
+    {
+     "ref": "D28",
+     "type": "formula",
+     "value": "=D27 + C28"
+    },
+    {
+     "ref": "B29",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-24)"
+    },
+    {
+     "ref": "C29",
+     "type": "formula",
+     "value": "=Inputs!B3 * B29"
+    },
+    {
+     "ref": "D29",
+     "type": "formula",
+     "value": "=D28 + C29"
+    },
+    {
+     "ref": "B30",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-25)"
+    },
+    {
+     "ref": "C30",
+     "type": "formula",
+     "value": "=Inputs!B3 * B30"
+    },
+    {
+     "ref": "D30",
+     "type": "formula",
+     "value": "=D29 + C30"
+    },
+    {
+     "ref": "B31",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-26)"
+    },
+    {
+     "ref": "C31",
+     "type": "formula",
+     "value": "=Inputs!B3 * B31"
+    },
+    {
+     "ref": "D31",
+     "type": "formula",
+     "value": "=D30 + C31"
+    },
+    {
+     "ref": "B32",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-27)"
+    },
+    {
+     "ref": "C32",
+     "type": "formula",
+     "value": "=Inputs!B3 * B32"
+    },
+    {
+     "ref": "D32",
+     "type": "formula",
+     "value": "=D31 + C32"
+    },
+    {
+     "ref": "B33",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-28)"
+    },
+    {
+     "ref": "C33",
+     "type": "formula",
+     "value": "=Inputs!B3 * B33"
+    },
+    {
+     "ref": "D33",
+     "type": "formula",
+     "value": "=D32 + C33"
+    },
+    {
+     "ref": "B34",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-29)"
+    },
+    {
+     "ref": "C34",
+     "type": "formula",
+     "value": "=Inputs!B3 * B34"
+    },
+    {
+     "ref": "D34",
+     "type": "formula",
+     "value": "=D33 + C34"
+    },
+    {
+     "ref": "B35",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-30)"
+    },
+    {
+     "ref": "C35",
+     "type": "formula",
+     "value": "=Inputs!B3 * B35"
+    },
+    {
+     "ref": "D35",
+     "type": "formula",
+     "value": "=D34 + C35"
+    },
+    {
+     "ref": "B36",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-31)"
+    },
+    {
+     "ref": "C36",
+     "type": "formula",
+     "value": "=Inputs!B3 * B36"
+    },
+    {
+     "ref": "D36",
+     "type": "formula",
+     "value": "=D35 + C36"
+    },
+    {
+     "ref": "B37",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-32)"
+    },
+    {
+     "ref": "C37",
+     "type": "formula",
+     "value": "=Inputs!B3 * B37"
+    },
+    {
+     "ref": "D37",
+     "type": "formula",
+     "value": "=D36 + C37"
+    },
+    {
+     "ref": "B38",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-33)"
+    },
+    {
+     "ref": "C38",
+     "type": "formula",
+     "value": "=Inputs!B3 * B38"
+    },
+    {
+     "ref": "D38",
+     "type": "formula",
+     "value": "=D37 + C38"
+    },
+    {
+     "ref": "B39",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-34)"
+    },
+    {
+     "ref": "C39",
+     "type": "formula",
+     "value": "=Inputs!B3 * B39"
+    },
+    {
+     "ref": "D39",
+     "type": "formula",
+     "value": "=D38 + C39"
+    },
+    {
+     "ref": "B40",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-35)"
+    },
+    {
+     "ref": "C40",
+     "type": "formula",
+     "value": "=Inputs!B3 * B40"
+    },
+    {
+     "ref": "D40",
+     "type": "formula",
+     "value": "=D39 + C40"
+    },
+    {
+     "ref": "B41",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-36)"
+    },
+    {
+     "ref": "C41",
+     "type": "formula",
+     "value": "=Inputs!B3 * B41"
+    },
+    {
+     "ref": "D41",
+     "type": "formula",
+     "value": "=D40 + C41"
+    },
+    {
+     "ref": "B42",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-37)"
+    },
+    {
+     "ref": "C42",
+     "type": "formula",
+     "value": "=Inputs!B3 * B42"
+    },
+    {
+     "ref": "D42",
+     "type": "formula",
+     "value": "=D41 + C42"
+    },
+    {
+     "ref": "B43",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-38)"
+    },
+    {
+     "ref": "C43",
+     "type": "formula",
+     "value": "=Inputs!B3 * B43"
+    },
+    {
+     "ref": "D43",
+     "type": "formula",
+     "value": "=D42 + C43"
+    },
+    {
+     "ref": "B44",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-39)"
+    },
+    {
+     "ref": "C44",
+     "type": "formula",
+     "value": "=Inputs!B3 * B44"
+    },
+    {
+     "ref": "D44",
+     "type": "formula",
+     "value": "=D43 + C44"
+    },
+    {
+     "ref": "B45",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-40)"
+    },
+    {
+     "ref": "C45",
+     "type": "formula",
+     "value": "=Inputs!B3 * B45"
+    },
+    {
+     "ref": "D45",
+     "type": "formula",
+     "value": "=D44 + C45"
+    },
+    {
+     "ref": "B46",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-41)"
+    },
+    {
+     "ref": "C46",
+     "type": "formula",
+     "value": "=Inputs!B3 * B46"
+    },
+    {
+     "ref": "D46",
+     "type": "formula",
+     "value": "=D45 + C46"
+    },
+    {
+     "ref": "B47",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-42)"
+    },
+    {
+     "ref": "C47",
+     "type": "formula",
+     "value": "=Inputs!B3 * B47"
+    },
+    {
+     "ref": "D47",
+     "type": "formula",
+     "value": "=D46 + C47"
+    },
+    {
+     "ref": "B48",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-43)"
+    },
+    {
+     "ref": "C48",
+     "type": "formula",
+     "value": "=Inputs!B3 * B48"
+    },
+    {
+     "ref": "D48",
+     "type": "formula",
+     "value": "=D47 + C48"
+    },
+    {
+     "ref": "B49",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-44)"
+    },
+    {
+     "ref": "C49",
+     "type": "formula",
+     "value": "=Inputs!B3 * B49"
+    },
+    {
+     "ref": "D49",
+     "type": "formula",
+     "value": "=D48 + C49"
+    },
+    {
+     "ref": "B50",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-45)"
+    },
+    {
+     "ref": "C50",
+     "type": "formula",
+     "value": "=Inputs!B3 * B50"
+    },
+    {
+     "ref": "D50",
+     "type": "formula",
+     "value": "=D49 + C50"
+    },
+    {
+     "ref": "B51",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-46)"
+    },
+    {
+     "ref": "C51",
+     "type": "formula",
+     "value": "=Inputs!B3 * B51"
+    },
+    {
+     "ref": "D51",
+     "type": "formula",
+     "value": "=D50 + C51"
+    },
+    {
+     "ref": "B52",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-47)"
+    },
+    {
+     "ref": "C52",
+     "type": "formula",
+     "value": "=Inputs!B3 * B52"
+    },
+    {
+     "ref": "D52",
+     "type": "formula",
+     "value": "=D51 + C52"
+    },
+    {
+     "ref": "B53",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-48)"
+    },
+    {
+     "ref": "C53",
+     "type": "formula",
+     "value": "=Inputs!B3 * B53"
+    },
+    {
+     "ref": "D53",
+     "type": "formula",
+     "value": "=D52 + C53"
+    },
+    {
+     "ref": "B54",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-49)"
+    },
+    {
+     "ref": "C54",
+     "type": "formula",
+     "value": "=Inputs!B3 * B54"
+    },
+    {
+     "ref": "D54",
+     "type": "formula",
+     "value": "=D53 + C54"
+    },
+    {
+     "ref": "B55",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-50)"
+    },
+    {
+     "ref": "C55",
+     "type": "formula",
+     "value": "=Inputs!B3 * B55"
+    },
+    {
+     "ref": "D55",
+     "type": "formula",
+     "value": "=D54 + C55"
+    },
+    {
+     "ref": "B56",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-51)"
+    },
+    {
+     "ref": "C56",
+     "type": "formula",
+     "value": "=Inputs!B3 * B56"
+    },
+    {
+     "ref": "D56",
+     "type": "formula",
+     "value": "=D55 + C56"
+    },
+    {
+     "ref": "B57",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-52)"
+    },
+    {
+     "ref": "C57",
+     "type": "formula",
+     "value": "=Inputs!B3 * B57"
+    },
+    {
+     "ref": "D57",
+     "type": "formula",
+     "value": "=D56 + C57"
+    },
+    {
+     "ref": "B58",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-53)"
+    },
+    {
+     "ref": "C58",
+     "type": "formula",
+     "value": "=Inputs!B3 * B58"
+    },
+    {
+     "ref": "D58",
+     "type": "formula",
+     "value": "=D57 + C58"
+    },
+    {
+     "ref": "B59",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-54)"
+    },
+    {
+     "ref": "C59",
+     "type": "formula",
+     "value": "=Inputs!B3 * B59"
+    },
+    {
+     "ref": "D59",
+     "type": "formula",
+     "value": "=D58 + C59"
+    },
+    {
+     "ref": "B60",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-55)"
+    },
+    {
+     "ref": "C60",
+     "type": "formula",
+     "value": "=Inputs!B3 * B60"
+    },
+    {
+     "ref": "D60",
+     "type": "formula",
+     "value": "=D59 + C60"
+    },
+    {
+     "ref": "B61",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-56)"
+    },
+    {
+     "ref": "C61",
+     "type": "formula",
+     "value": "=Inputs!B3 * B61"
+    },
+    {
+     "ref": "D61",
+     "type": "formula",
+     "value": "=D60 + C61"
+    },
+    {
+     "ref": "B62",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-57)"
+    },
+    {
+     "ref": "C62",
+     "type": "formula",
+     "value": "=Inputs!B3 * B62"
+    },
+    {
+     "ref": "D62",
+     "type": "formula",
+     "value": "=D61 + C62"
+    },
+    {
+     "ref": "B63",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-58)"
+    },
+    {
+     "ref": "C63",
+     "type": "formula",
+     "value": "=Inputs!B3 * B63"
+    },
+    {
+     "ref": "D63",
+     "type": "formula",
+     "value": "=D62 + C63"
+    },
+    {
+     "ref": "B64",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-59)"
+    },
+    {
+     "ref": "C64",
+     "type": "formula",
+     "value": "=Inputs!B3 * B64"
+    },
+    {
+     "ref": "D64",
+     "type": "formula",
+     "value": "=D63 + C64"
+    },
+    {
+     "ref": "B65",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-60)"
+    },
+    {
+     "ref": "C65",
+     "type": "formula",
+     "value": "=Inputs!B3 * B65"
+    },
+    {
+     "ref": "D65",
+     "type": "formula",
+     "value": "=D64 + C65"
+    },
+    {
+     "ref": "B66",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-61)"
+    },
+    {
+     "ref": "C66",
+     "type": "formula",
+     "value": "=Inputs!B3 * B66"
+    },
+    {
+     "ref": "D66",
+     "type": "formula",
+     "value": "=D65 + C66"
+    },
+    {
+     "ref": "B67",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-62)"
+    },
+    {
+     "ref": "C67",
+     "type": "formula",
+     "value": "=Inputs!B3 * B67"
+    },
+    {
+     "ref": "D67",
+     "type": "formula",
+     "value": "=D66 + C67"
+    },
+    {
+     "ref": "B68",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-63)"
+    },
+    {
+     "ref": "C68",
+     "type": "formula",
+     "value": "=Inputs!B3 * B68"
+    },
+    {
+     "ref": "D68",
+     "type": "formula",
+     "value": "=D67 + C68"
+    },
+    {
+     "ref": "B69",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-64)"
+    },
+    {
+     "ref": "C69",
+     "type": "formula",
+     "value": "=Inputs!B3 * B69"
+    },
+    {
+     "ref": "D69",
+     "type": "formula",
+     "value": "=D68 + C69"
+    },
+    {
+     "ref": "B70",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-65)"
+    },
+    {
+     "ref": "C70",
+     "type": "formula",
+     "value": "=Inputs!B3 * B70"
+    },
+    {
+     "ref": "D70",
+     "type": "formula",
+     "value": "=D69 + C70"
+    },
+    {
+     "ref": "B71",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-66)"
+    },
+    {
+     "ref": "C71",
+     "type": "formula",
+     "value": "=Inputs!B3 * B71"
+    },
+    {
+     "ref": "D71",
+     "type": "formula",
+     "value": "=D70 + C71"
+    },
+    {
+     "ref": "B72",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-67)"
+    },
+    {
+     "ref": "C72",
+     "type": "formula",
+     "value": "=Inputs!B3 * B72"
+    },
+    {
+     "ref": "D72",
+     "type": "formula",
+     "value": "=D71 + C72"
+    },
+    {
+     "ref": "B73",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-68)"
+    },
+    {
+     "ref": "C73",
+     "type": "formula",
+     "value": "=Inputs!B3 * B73"
+    },
+    {
+     "ref": "D73",
+     "type": "formula",
+     "value": "=D72 + C73"
+    },
+    {
+     "ref": "B74",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-69)"
+    },
+    {
+     "ref": "C74",
+     "type": "formula",
+     "value": "=Inputs!B3 * B74"
+    },
+    {
+     "ref": "D74",
+     "type": "formula",
+     "value": "=D73 + C74"
+    },
+    {
+     "ref": "B75",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-70)"
+    },
+    {
+     "ref": "C75",
+     "type": "formula",
+     "value": "=Inputs!B3 * B75"
+    },
+    {
+     "ref": "D75",
+     "type": "formula",
+     "value": "=D74 + C75"
+    },
+    {
+     "ref": "B76",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-71)"
+    },
+    {
+     "ref": "C76",
+     "type": "formula",
+     "value": "=Inputs!B3 * B76"
+    },
+    {
+     "ref": "D76",
+     "type": "formula",
+     "value": "=D75 + C76"
+    },
+    {
+     "ref": "B77",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-72)"
+    },
+    {
+     "ref": "C77",
+     "type": "formula",
+     "value": "=Inputs!B3 * B77"
+    },
+    {
+     "ref": "D77",
+     "type": "formula",
+     "value": "=D76 + C77"
+    },
+    {
+     "ref": "B78",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-73)"
+    },
+    {
+     "ref": "C78",
+     "type": "formula",
+     "value": "=Inputs!B3 * B78"
+    },
+    {
+     "ref": "D78",
+     "type": "formula",
+     "value": "=D77 + C78"
+    },
+    {
+     "ref": "B79",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-74)"
+    },
+    {
+     "ref": "C79",
+     "type": "formula",
+     "value": "=Inputs!B3 * B79"
+    },
+    {
+     "ref": "D79",
+     "type": "formula",
+     "value": "=D78 + C79"
+    },
+    {
+     "ref": "B80",
+     "type": "formula",
+     "value": "=Inputs!B2 * (1 + $Inputs!B$4) ^ (ROW()-75)"
+    },
+    {
+     "ref": "C80",
+     "type": "formula",
+     "value": "=Inputs!B3 * B80"
+    },
+    {
+     "ref": "D80",
+     "type": "formula",
+     "value": "=D79 + C80"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "IoT sensor data ingestion volume and storage cost forecast",
+  "model": "qwen2.5:14b",
+  "seed": 43
+ }
+}

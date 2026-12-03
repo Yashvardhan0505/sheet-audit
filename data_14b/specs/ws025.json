@@ -1,0 +1,340 @@
+{
+ "title": "Engineering OKR Progress Tracker",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ".85"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ".15"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ".20"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ".05"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ".10"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ".90"
+    }
+   ]
+  },
+  {
+   "name": "OKRs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Objective"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Key Result"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Weight"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Target"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Current"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Progress"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Score"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Improve Productivity"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Reduce Development Time"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "0.2"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "0.85"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=0.80"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "=(D2-E2)*F2*C2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Enhance Customer Experience"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Increase Customer Satisfaction"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "0.3"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "0.90"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=0.85"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "=(D3-E3)*F3*C3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Streamline Development Process"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Decrease Bugs"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.25"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "0.75"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=0.70"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "G4",
+     "type": "number",
+     "value": "=(D4-E4)*F4*C4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Enhance Team Skills"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Increase Training Completion"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "0.15"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "0.95"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=0.90"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "G5",
+     "type": "number",
+     "value": "=(D5-E5)*F5*C5"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Optimize Resource Allocation"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Increase Resource Efficiency"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "0.90"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=0.85"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "G6",
+     "type": "number",
+     "value": "=(D6-E6)*F6*C6"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Improve Product Quality"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Decrease Defect Rate"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "0.80"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=0.75"
+    },
+    {
+     "ref": "F7",
+     "type": "number",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "G7",
+     "type": "number",
+     "value": "=(D7-E7)*F7*C7"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Overall Score"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "=SUM(OKRs!G2:G7)"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Average Score"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=AVERAGE(OKRs!G2:G7)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Minimum Score"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=MIN(OKRs!G2:G7)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Maximum Score"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=MAX(OKRs!G2:G7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "engineering OKR progress tracker with weighted scores",
+  "model": "qwen2.5:14b",
+  "seed": 25
+ }
+}

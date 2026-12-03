@@ -1,0 +1,370 @@
+{
+ "title": "Network Bandwidth Capacity Plan Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate Per GB"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Initial Users"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Bandwidth Per User GB/month"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "5"
+    }
+   ]
+  },
+  {
+   "name": "Bandwidth Plan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Initial Users"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Users After Growth"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Bandwidth Per User"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Bandwidth GB"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*(1+C2)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2*E2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2*$B$1"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=D3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*(1+C4)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=D4*E4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4*$B$1"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=D4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*(1+C5)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=D5*E5"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=F5*$B$1"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=D5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=B6*(1+C6)"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=D6*E6"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=F6*$B$1"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=D6"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=B7*(1+C7)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=D7*E7"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=F7*$B$1"
+    },
+    {
+     "ref": "A8",
+     "type": "formula",
+     "value": "=A7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=D7"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=B8*(1+C8)"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=D8*E8"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=F8*$B$1"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=SUM(G2:G8)"
+    },
+    {
+     "ref": "H3",
+     "type": "text",
+     "value": "Total Bandwidth"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=SUM(F2:F8)"
+    },
+    {
+     "ref": "H5",
+     "type": "text",
+     "value": "Average Monthly Cost"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=AVERAGE(G2:G8)"
+    },
+    {
+     "ref": "H7",
+     "type": "text",
+     "value": "Average Bandwidth GB"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=AVERAGE(F2:F8)"
+    },
+    {
+     "ref": "H9",
+     "type": "text",
+     "value": "Max Monthly Cost"
+    },
+    {
+     "ref": "H10",
+     "type": "formula",
+     "value": "=MAX(G2:G8)"
+    },
+    {
+     "ref": "H11",
+     "type": "text",
+     "value": "Min Monthly Cost"
+    },
+    {
+     "ref": "H12",
+     "type": "formula",
+     "value": "=MIN(G2:G8)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "network bandwidth capacity plan for an office expansion",
+  "model": "qwen2.5:14b",
+  "seed": 29
+ }
+}

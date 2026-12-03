@@ -1,0 +1,135 @@
+{
+ "title": "Data Warehouse Query Cost by Department Chargeback",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "How much does a query cost (in dollars)? 0.05"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "What is the annual growth rate of query costs? 0.03"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "What is the budget allocation per department for query costs? 10000"
+    }
+   ]
+  },
+  {
+   "name": "Query Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Department"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Total Queries"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Sales"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Marketing"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Engineering"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "HR"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Finance"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "2000"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "1500"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "3000"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*$Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*$Inputs!B3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*$Inputs!B3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*$Inputs!B3"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=B6*$Inputs!B3"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(C2:C6)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=C7*(1+$Inputs!B4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "data warehouse query cost by department chargeback",
+  "model": "qwen2.5:14b",
+  "seed": 37
+ }
+}

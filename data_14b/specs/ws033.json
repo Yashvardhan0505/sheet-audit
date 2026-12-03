@@ -1,0 +1,320 @@
+{
+ "title": "Message Queue Throughput Sizing Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate of Message Production (messages/second)"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Rate of Message Consumption (messages/second)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Average Message Size (bytes)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Estimated Peak Load Increase (%)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Cost per GB of Data Transferred ($)"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Cost per Hour for Message Queue Service ($)"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "/s"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "/s"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "N/A"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "/100"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "/GB"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "/hour"
+    },
+    {
+     "ref": "C1",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "950"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "data_size"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "0.15"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "0.5"
+    }
+   ]
+  },
+  {
+   "name": "Throughput_Sizing",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Hourly Message Production"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hourly Message Consumption"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hourly Throughput"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Daily Throughput"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Daily Production"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Daily Consumption"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Peak Daily Throughput"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Peak Daily Production"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Peak Daily Consumption"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Estimated Data Transfer (GB)"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Daily Transfer Cost"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Hourly Service Cost"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Daily Service Cost"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Total Daily Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "=$C$1*3600"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=$C$2*3600"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=(B1-B2)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=(B1+B2)*24"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=(B1*24)"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=(B2*24)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=(B5-B6)*1.4"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=(B5)*1.4"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=(B6)*1.4"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=data_size*B7/1024/1024"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=$C$5*B10"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=$C$6"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=B12*24"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=B11+B13"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Messages/hour"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Messages/hour"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Messages/hour"
+    },
+    {
+     "ref": "C4",
+     "type": "text",
+     "value": "Messages/day"
+    },
+    {
+     "ref": "C5",
+     "type": "text",
+     "value": "Messages/day"
+    },
+    {
+     "ref": "C6",
+     "type": "text",
+     "value": "Messages/day"
+    },
+    {
+     "ref": "C7",
+     "type": "text",
+     "value": "Messages/day"
+    },
+    {
+     "ref": "C8",
+     "type": "text",
+     "value": "Messages/day"
+    },
+    {
+     "ref": "C9",
+     "type": "text",
+     "value": "Messages/day"
+    },
+    {
+     "ref": "C10",
+     "type": "text",
+     "value": "GB"
+    },
+    {
+     "ref": "C11",
+     "type": "text",
+     "value": "$"
+    },
+    {
+     "ref": "C12",
+     "type": "text",
+     "value": "$/hour"
+    },
+    {
+     "ref": "C13",
+     "type": "text",
+     "value": "$/day"
+    },
+    {
+     "ref": "C14",
+     "type": "text",
+     "value": "$/day"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "message queue throughput sizing for peak events",
+  "model": "qwen2.5:14b",
+  "seed": 33
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "title": "Security Tooling Budget",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Per-Seat Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Per-Host Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Our data will be inserted here for a per-seat cost."
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Our data will be inserted here for a per-host cost."
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.05"
+    }
+   ]
+  },
+  {
+   "name": "Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Security Tooling Budget"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Line Item"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Per-Seat Licenses"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Per-Host Licenses"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Number of Seats"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total Number of Hosts"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Cost of Per-Seat Licenses"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=B3*B5"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Cost of Per-Host Licenses"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "=B4*B6"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "=SUM(B7:B8)"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Average Annual Growth"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Projected Cost After 1 Year"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "=B9*(1+$B$10)"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Projected Cost After 2 Years"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "=B9*(1+$B$10)^2"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Projected Cost After 3 Years"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "=B9*(1+$B$10)^3"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "security tooling budget with per-seat and per-host pricing",
+  "model": "qwen2.5:14b",
+  "seed": 32
+ }
+}

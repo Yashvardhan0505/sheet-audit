@@ -1,0 +1,455 @@
+{
+ "title": "Engineering Hiring Plan Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "WeeklySalaryRate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "OhRateMultiplier"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "RecruitmentCostPerEngineer"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "OnboardingCostPerEngineer"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "OnboardingWeeks"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "OnboardingOHRate"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "OnboardingDays"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "OnboardingCostPerDay"
+    }
+   ]
+  },
+  {
+   "name": "HiringPlan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Number of New Engineers"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Recruitment Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Onboarding Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "OH Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Jul"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Aug"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Sep"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Oct"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Nov"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Dec"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*Inputs!B5"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*Inputs!B5"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*Inputs!B5"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*Inputs!B5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=B6*Inputs!B5"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=B7*Inputs!B5"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=B8*Inputs!B5"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=B9*Inputs!B5"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=B10*Inputs!B5"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=B11*Inputs!B5"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=B12*Inputs!B5"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=B13*Inputs!B5"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*Inputs!B6"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*Inputs!B6"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*Inputs!B6"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*Inputs!B6"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=B6*Inputs!B6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=B7*Inputs!B6"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=B8*Inputs!B6"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=B9*Inputs!B6"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=B10*Inputs!B6"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=B11*Inputs!B6"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=B12*Inputs!B6"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=B13*Inputs!B6"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=SUM(B2:D2)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=SUM(B3:D3)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(B4:D4)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=SUM(B5:D5)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(B6:D6)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(B7:D7)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=SUM(B8:D8)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=SUM(B9:D9)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=SUM(B10:D10)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=SUM(B11:D11)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=SUM(B12:D12)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "E13",
+     "type": "formula",
+     "value": "=SUM(B13:D13)*Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=SUM(E2:E2)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(E3:E3)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(E4:E4)"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=SUM(E5:E5)"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(E6:E6)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(E7:E7)"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=SUM(E8:E8)"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=SUM(E9:E9)"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=SUM(E10:E10)"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=SUM(E11:E11)"
+    },
+    {
+     "ref": "F12",
+     "type": "formula",
+     "value": "=SUM(E12:E12)"
+    },
+    {
+     "ref": "F13",
+     "type": "formula",
+     "value": "=SUM(E13:E13)"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(F2:F13)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "engineering hiring plan with salaries and ramp-up for one year",
+  "model": "qwen2.5:14b",
+  "seed": 3
+ }
+}

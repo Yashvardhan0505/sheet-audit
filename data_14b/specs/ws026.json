@@ -1,0 +1,620 @@
+{
+ "title": "Test Coverage and Defect Density Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Module Name"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Lines of Code"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Test Cases"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Test Coverage (%)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Defects Found"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Defect Density"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Module 1"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Module 2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Module 3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Module 4"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Implicit"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "data"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "user"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!$D$2"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!$D$2"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=Inputs!$D$2"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=Inputs!$D$2"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "math"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "=Inputs!$E$2/Inputs!B3"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=Inputs!$E$2/Inputs!B4"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=Inputs!$E$2/Inputs!B5"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "=Inputs!$E$2/Inputs!B6"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Notes"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Module 1 Test Coverage"
+    },
+    {
+     "ref": "G4",
+     "type": "text",
+     "value": "Module 2 Test Coverage"
+    },
+    {
+     "ref": "G5",
+     "type": "text",
+     "value": "Module 3 Test Coverage"
+    },
+    {
+     "ref": "G6",
+     "type": "text",
+     "value": "Module 4 Test Coverage"
+    }
+   ]
+  },
+  {
+   "name": "TestCoverage",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Module Name"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Lines of Code"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Test Cases"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Test Coverage (%)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Defects Found"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Defect Density"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Module 1"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Module 2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Module 3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Module 4"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!C3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!C4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!D3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!D4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=Inputs!D5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=Inputs!D6"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!E3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!E4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!E5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=Inputs!E6"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!F3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=Inputs!F4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=Inputs!F5"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=Inputs!F6"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Module 1 Test Coverage"
+    },
+    {
+     "ref": "G4",
+     "type": "text",
+     "value": "Module 2 Test Coverage"
+    },
+    {
+     "ref": "G5",
+     "type": "text",
+     "value": "Module 3 Test Coverage"
+    },
+    {
+     "ref": "G6",
+     "type": "text",
+     "value": "Module 4 Test Coverage"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Notes"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=SUM(D3:D6)"
+    },
+    {
+     "ref": "H4",
+     "type": "text",
+     "value": "Average"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=AVERAGE(D3:D6)"
+    },
+    {
+     "ref": "H6",
+     "type": "text",
+     "value": "Defect Density"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=AVERAGE(F3:F6)"
+    }
+   ]
+  },
+  {
+   "name": "DefectDensity",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Module Name"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Lines of Code"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Test Cases"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Test Coverage (%)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Defects Found"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Defect Density"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Module 1"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Module 2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Module 3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Module 4"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!C3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!C4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!D3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!D4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=Inputs!D5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=Inputs!D6"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!E3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!E4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!E5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=Inputs!E6"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!F3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=Inputs!F4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=Inputs!F5"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=Inputs!F6"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Module 1 Test Coverage"
+    },
+    {
+     "ref": "G4",
+     "type": "text",
+     "value": "Module 2 Test Coverage"
+    },
+    {
+     "ref": "G5",
+     "type": "text",
+     "value": "Module 3 Test Coverage"
+    },
+    {
+     "ref": "G6",
+     "type": "text",
+     "value": "Module 4 Test Coverage"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Notes"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=SUM(E3:E6)"
+    },
+    {
+     "ref": "H4",
+     "type": "text",
+     "value": "Average"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=AVERAGE(E3:E6)"
+    },
+    {
+     "ref": "H6",
+     "type": "text",
+     "value": "Defect Density"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=AVERAGE(F3:F6)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "test coverage and defect density by module",
+  "model": "qwen2.5:14b",
+  "seed": 26
+ }
+}

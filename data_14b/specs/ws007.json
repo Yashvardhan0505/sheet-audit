@@ -1,0 +1,225 @@
+{
+ "title": "API Rate-Limit Capacity Plan Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "There should be an actual number here, for example: 1000"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.02"
+    }
+   ]
+  },
+  {
+   "name": "Capacity Plan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Customer Tier"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Monthly Rate Limit"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "API Calls Per Month"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Excess API Calls"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Overage Rate"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Overage Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Tier 1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Tier 2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Tier 3"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B3*2"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "900"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "1200"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "1500"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=MAX(0, C2-B2)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=MAX(0, C3-B3)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=MAX(0, C4-B4)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2*E2"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=D3*E3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=D4*E4"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "H3",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "H4",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "H5",
+     "type": "text",
+     "value": "Grand Total"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=SUM(G2:G4)"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=SUM(G2:G4)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=SUM(G2:G4)"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=SUM(I2:I4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "API rate-limit capacity plan per customer tier",
+  "model": "qwen2.5:14b",
+  "seed": 7
+ }
+}

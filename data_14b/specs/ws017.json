@@ -1,0 +1,355 @@
+{
+ "title": "Incident Postmortem Metrics Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Rate per hour for incident resolution"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Rate per hour for detection"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "People cost per hour for incident resolution"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "People cost per hour for incident detection"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ":$150"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ":$100"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Number of incidents per month"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "MTTR (mean time to resolution) in hours"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "MTTD (mean time to detection) in hours"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "name": "Metrics",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Metrics"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Incidents"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "MTTR (hours)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "MTTD (hours)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Cost MTTR (USD)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Cost MTTD (USD)"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total Cost (USD)"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=C2*$D$3*D2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=C2*$C$3*E2"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=F2+G2"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "22"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=C3*$D$3*D3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=C3*$C$3*E3"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=F3+G3"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "25"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=C4*$D$3*D4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=C4*$C$3*E4"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=F4+G4"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "28"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=C5*$D$3*D5"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=C5*$C$3*E5"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=F5+G5"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "30"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=C6*$D$3*D6"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=C6*$C$3*E6"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=F6+G6"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "32"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=Inputs!C6"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=C7*$D$3*D7"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=C7*$C$3*E7"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=F7+G7"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=SUM(F2:F7)"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=SUM(G2:G7)"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=SUM(H2:H7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "incident postmortem metrics: MTTR and MTTD by month",
+  "model": "qwen2.5:14b",
+  "seed": 17
+ }
+}

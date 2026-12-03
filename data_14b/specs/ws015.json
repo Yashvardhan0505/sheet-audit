@@ -1,0 +1,380 @@
+{
+ "title": "CDN Bandwidth Cost Forecast by Region",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Region"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Asia"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Europe"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "North America"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "South America"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Monthly Bandwidth Rate (GB)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "$0.12"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "$0.13"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "$0.11"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "$0.14"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.04"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "0.06"
+    }
+   ]
+  },
+  {
+   "name": "Forecast",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "CDN Bandwidth Cost Forecast"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ":YEAR()"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Asia"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Europe"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "North America"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "South America"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "Min Cost"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "Max Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": ":YEAR()+1"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": ":YEAR()+2"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": ":YEAR()+3"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": ":YEAR()+4"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": ":YEAR()+5"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$C$3^((A3-:YEAR()))*1024"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$C$3^((A4-:YEAR()))*1024"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$C$3^((A5-:YEAR()))*1024"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$C$3^((A6-:YEAR()))*1024"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$C$3^((A7-:YEAR()))*1024"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!$B$4*Inputs!$C$4^((A3-:YEAR()))*1024"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!$B$4*Inputs!$C$4^((A4-:YEAR()))*1024"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=Inputs!$B$4*Inputs!$C$4^((A5-:YEAR()))*1024"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=Inputs!$B$4*Inputs!$C$4^((A6-:YEAR()))*1024"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=Inputs!$B$4*Inputs!$C$4^((A7-:YEAR()))*1024"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!$B$5*Inputs!$C$5^((A3-:YEAR()))*1024"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!$B$5*Inputs!$C$5^((A4-:YEAR()))*1024"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!$B$5*Inputs!$C$5^((A5-:YEAR()))*1024"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=Inputs!$B$5*Inputs!$C$5^((A6-:YEAR()))*1024"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=Inputs!$B$5*Inputs!$C$5^((A7-:YEAR()))*1024"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!$B$6*Inputs!$C$6^((A3-:YEAR()))*1024"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=Inputs!$B$6*Inputs!$C$6^((A4-:YEAR()))*1024"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=Inputs!$B$6*Inputs!$C$6^((A5-:YEAR()))*1024"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=Inputs!$B$6*Inputs!$C$6^((A6-:YEAR()))*1024"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=Inputs!$B$6*Inputs!$C$6^((A7-:YEAR()))*1024"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=SUM(C3:F3)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=SUM(C4:F4)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=SUM(C5:F5)"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=SUM(C6:F6)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=SUM(C7:F7)"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=AVERAGE(C3:F3)"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=AVERAGE(C4:F4)"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=AVERAGE(C5:F5)"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=AVERAGE(C6:F6)"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=AVERAGE(C7:F7)"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=MIN(C3:F3)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=MIN(C4:F4)"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=MIN(C5:F5)"
+    },
+    {
+     "ref": "I6",
+     "type": "formula",
+     "value": "=MIN(C6:F6)"
+    },
+    {
+     "ref": "I7",
+     "type": "formula",
+     "value": "=MIN(C7:F7)"
+    },
+    {
+     "ref": "J3",
+     "type": "formula",
+     "value": "=MAX(C3:F3)"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=MAX(C4:F4)"
+    },
+    {
+     "ref": "J5",
+     "type": "formula",
+     "value": "=MAX(C5:F5)"
+    },
+    {
+     "ref": "J6",
+     "type": "formula",
+     "value": "=MAX(C6:F6)"
+    },
+    {
+     "ref": "J7",
+     "type": "formula",
+     "value": "=MAX(C7:F7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "CDN bandwidth cost forecast by region",
+  "model": "qwen2.5:14b",
+  "seed": 15
+ }
+}

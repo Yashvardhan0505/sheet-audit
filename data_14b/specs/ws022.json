@@ -1,0 +1,265 @@
+{
+ "title": "LLM Inference Cost Estimate Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Model Size"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "nano"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "small"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "large"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Inference Cost per 1k Requests"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.10"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.25"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.03"
+    }
+   ]
+  },
+  {
+   "name": "Cost Estimate",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "nano"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "small"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "large"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "6"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B2*(1+Inputs!C2)"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!C2)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!C2)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!C2)"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*(1+Inputs!C2)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*(1+Inputs!C2)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B3*(1+Inputs!C3)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!C3)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!C3)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!C3)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C5*(1+Inputs!C3)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C6*(1+Inputs!C3)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=Inputs!B4*(1+Inputs!C4)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*(1+Inputs!C4)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+Inputs!C4)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4*(1+Inputs!C4)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5*(1+Inputs!C4)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6*(1+Inputs!C4)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B7)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C7)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=AVERAGE(D2:D7)"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=MIN(B2:B7)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=MIN(C2:C7)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=MIN(D2:D7)"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=MAX(B2:B7)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=MAX(C2:C7)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=MAX(D2:D7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "LLM inference cost estimate per 1,000 requests for three model sizes",
+  "model": "qwen2.5:14b",
+  "seed": 22
+ }
+}

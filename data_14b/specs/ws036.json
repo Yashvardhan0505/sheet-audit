@@ -1,0 +1,180 @@
+{
+ "title": "Edge Device Fleet Power and Connectivity Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ";100"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ";0.15"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ";0.20"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ";50"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ";25"
+    }
+   ]
+  },
+  {
+   "name": "Monthly Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Edge Device Fleet Power and Connectivity Costs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Number of Devices"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Power Consumption (kWh) per Device"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Power Cost per kWh"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Monthly Power Cost"
+    },
+    {
+     "ref": "F3",
+     "type": "text",
+     "value": "Connectivity Cost per Device"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Monthly Connectivity Cost"
+    },
+    {
+     "ref": "H3",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "I3",
+     "type": "text",
+     "value": "Total Monthly Power Cost"
+    },
+    {
+     "ref": "J3",
+     "type": "text",
+     "value": "Total Monthly Connectivity Cost"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=B4*$B$2"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4*D4*Inputs!B4"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=B4*F4*Inputs!B6"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=E4+G4"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=SUM(E:E)"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=SUM(G:G)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!B2)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!B2)"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*(1+Inputs!B2)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C5*(1+Inputs!B2)"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "=Inputs!B5"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "edge device fleet power and connectivity cost",
+  "model": "qwen2.5:14b",
+  "seed": 36
+ }
+}

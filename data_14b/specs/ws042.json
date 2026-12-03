@@ -1,0 +1,180 @@
+{
+ "title": "Feature Flag Rollout Plan Spreadsheet Description",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Daily Active Users (DAU)"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Error Rate Threshold"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Total Rollout Duration (Days)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Daily Increase in DAU (Percent)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Feature Flag Rollout",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Day"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "DAU"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Daily Traffic Percentage"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Daily Active Users for Feature"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Daily Feature Usage"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Daily Errors"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Daily Error Rate"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Cumulative Error Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B1*(1+Inputs!$B$4)^(A2-1)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*C2/100"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2*Inputs!$B$2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2/D2"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=IF(A2=2,G2,G2+(H2-1-G2)/A2)"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B1*(1+Inputs!$B$4)^((A3-1)-1)"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3/100"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=D3*Inputs!$B$2"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3/D3"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=IF(A3=3,G3,G3+(H3-1-G3)/A3)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "feature flag rollout plan with traffic percentages and error rates",
+  "model": "qwen2.5:14b",
+  "seed": 42
+ }
+}

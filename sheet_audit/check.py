@@ -27,7 +27,7 @@ from openpyxl import load_workbook
 from openpyxl.formula.translate import Translator
 from openpyxl.utils.cell import column_index_from_string, coordinate_from_string, get_column_letter
 
-from .spec import REF_RE, area_bounds, cells_in, evaluate, failing_formulas, is_ref, snapshot, tokens
+from .spec import CELL_RE, REF_RE, area_bounds, cells_in, evaluate, failing_formulas, is_ref, snapshot, tokens
 
 AGGREGATES = {"SUM", "AVERAGE", "MIN", "MAX", "COUNT", "SUMPRODUCT"}
 
@@ -132,10 +132,104 @@ class Book:
             return self.formula_at(sheet, _offset(coord, dr, dc))
 
         pairs = [("sides", at(-1, 0), at(1, 0)), ("sides", at(0, -1), at(0, 1))]
-        pairs += [("one_side", at(dr, dc), at(2 * dr, 2 * dc)) for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]]
-        for kind, n1, n2 in pairs:
-            if n1 and n2 and _same_pattern(n1[1], n1[0], n2[1], n2[0]):
-                yield kind, n1, n2
+        steps = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+        pairs += [("one_side", at(dr, dc), at(2 * dr, 2 * dc), at(3 * dr, 3 * dc)) for dr, dc in steps]
+        for kind, n1, n2, *rest in pairs:
+            if not (n1 and n2):
+                continue
+            if _same_pattern(n1[1], n1[0], n2[1], n2[0]):
+                expected, strict = _copy(n1[1], n1[0], coord), True
+            elif kind == "one_side":
+                # Written the same way in every row, though not as Excel would copy
+                # it: Inputs!B2 typed without $ in each row, or SUM(C$5:C5), SUM(C$6:C6).
+                # Only between neighbouring cells: rows two apart can line up by
+                # coincidence (B4 = B3*Inputs!$B$3, B6 = B5*Inputs!$B$5).
+                # Three cells in a row must agree, so that one wrong cell next to a
+                # right one cannot pass for a pattern of its own.
+                n3 = rest[0]
+                modes = _written_pattern(n1[1], n1[0], n2[1], n2[0])
+                if not (n3 and modes and _written_pattern(n2[1], n2[0], n3[1], n3[0]) == modes):
+                    continue
+                expected, strict = modes and _apply_written(n1[1], n1[0], coord, modes), False
+            else:
+                continue
+            if expected:
+                yield kind, n1, n2, (expected, strict)
+
+
+# ---- patterns written by hand ----------------------------------------------
+#
+# An Excel copy shifts relative references and keeps $-anchored ones. A model
+# (or a person) often writes each row by hand instead, so the $ signs do not say
+# what stays fixed. Two formulas share a written pattern when they have the same
+# tokens and every reference is either identical in both ("same") or moved by
+# exactly the offset between the two cells ("shift"), whatever its $ signs.
+
+def _clean_tokens(f: str):
+    return [t for t in _tokens(f) if t.type != "WHITE-SPACE"]
+
+
+def _move(ref: str, dr: int, dc: int) -> str | None:
+    """'C$5:C5' moved by (dr, dc) whatever its $ signs, which are kept as written;
+    None if it leaves the sheet."""
+    m = REF_RE.match(ref)
+    parts = []
+    for cell in (m.group("a"), m.group("b")):
+        if cell is None:
+            continue
+        d1, _, d2, _ = CELL_RE.match(cell).groups()
+        r, c = _rc(cell.replace("$", ""))
+        if r + dr < 1 or c + dc < 1:
+            return None
+        parts.append(f"{d1}{get_column_letter(c + dc)}{d2}{r + dr}")
+    return ((m.group("sheet") + "!") if m.group("sheet") else "") + ":".join(parts)
+
+
+def _plain(ref: str) -> str:
+    return ref.replace("$", "").upper()
+
+
+def _anchors(ref: str) -> tuple:
+    """Where the $ signs sit in a reference: ('$', '', '', '') for $C5."""
+    m = REF_RE.match(ref)
+    return tuple(CELL_RE.match(c).group(1, 3) for c in (m.group("a"), m.group("b")) if c)
+
+
+def _written_pattern(f1, c1, f2, c2) -> list | None:
+    t1, t2 = _clean_tokens(f1), _clean_tokens(f2)
+    if not t1 or len(t1) != len(t2):
+        return None
+    (r1, k1), (r2, k2) = _rc(c1), _rc(c2)
+    modes = []
+    for a, b in zip(t1, t2):
+        if is_ref(a) and is_ref(b):
+            if _anchors(a.value) != _anchors(b.value):
+                return None  # written differently ($B$6 in one row, B7 in the next)
+            if _plain(a.value) == _plain(b.value):
+                modes.append("same")
+            elif _plain(_move(a.value, r2 - r1, k2 - k1) or "") == _plain(b.value):
+                modes.append("shift")
+            else:
+                return None
+        elif is_ref(a) or is_ref(b) or a.value.upper() != b.value.upper():
+            return None
+        else:
+            modes.append(None)
+    return modes if "shift" in modes else None  # identical formulas are not a copied block
+
+
+def _apply_written(f, src, dst, modes) -> str | None:
+    (r1, k1), (r2, k2) = _rc(src), _rc(dst)
+    out = []
+    for t, mode in zip(_clean_tokens(f), modes):
+        if mode == "shift":
+            moved = _move(t.value, r2 - r1, k2 - k1)
+            if moved is None:
+                return None
+            out.append(moved)
+        else:
+            out.append(t.value)
+    return "=" + "".join(out)
 
 
 # ---- rules ----------------------------------------------------------------
@@ -197,11 +291,14 @@ def _starts_the_series(sheet, coord, f, n1, expected) -> bool:
     """B6 = B2*(1+B$3) under B7 = B6*(1+B$3): the first formula of a chain reads
     its seed from elsewhere. Exempt only when the one difference is the reference
     the next formula uses to point back at this cell."""
-    got, want, nxt = (_tokens(x) for x in (f, expected, n1[1]))
-    got, want, nxt = ([t for t in x if t.type != "WHITE-SPACE"] for x in (got, want, nxt))
+    got, want, nxt = (_clean_tokens(x) for x in (f, expected, n1[1]))
+    if len(got) != len(want) and _reads_cell(n1[1], n1[0], sheet, coord) and not _reads_cell(f, coord, sheet, None):
+        # A seed of another shape (B2 = Inputs!B3 under B3 = B2*(1+rate)): the
+        # next formula builds on it and it reads nothing on its own row or column chain.
+        return True
     if not len(got) == len(want) == len(nxt):
         return False
-    diff = [i for i, (a, b) in enumerate(zip(got, want)) if a.value.upper() != b.value.upper()]
+    diff = [i for i, (a, b) in enumerate(zip(got, want)) if _plain(a.value) != _plain(b.value)]
     if not diff:
         return False
     for i in diff:
@@ -215,19 +312,33 @@ def _starts_the_series(sheet, coord, f, n1, expected) -> bool:
     return True
 
 
+def _reads_cell(f, at, sheet, target) -> bool:
+    """f (in cell `at`) reads target directly; target None: reads a cell next to `at`."""
+    r, c = _rc(at)
+    for s, a, b, _ in _refs(f, sheet):
+        if b is None and s == sheet:
+            rr, cc = _rc(a.replace("$", ""))
+            if target is None and abs(rr - r) + abs(cc - c) == 1:
+                return True
+            if target is not None and a.replace("$", "") == target:
+                return True
+    return False
+
+
 def inconsistent_formulas(book: Book):
     for sheet, coord, f in book.formulas():
         # Part of a copied block already: an edge row compared across the row
         # with neighbours of another pattern.
         if _matches_an_adjacent_formula(book, sheet, coord, f):
             continue
-        for kind, n1, _ in book.pattern_neighbours(sheet, coord):
+        for kind, n1, _, (expected, strict) in book.pattern_neighbours(sheet, coord):
             # From one side only, compare like with like: a total row under a
             # block of row formulas is a different formula, not a broken copy.
             if kind == "one_side" and _families(n1[1]) != _families(f):
                 continue
-            if not _same_pattern(n1[1], n1[0], f, coord):
-                expected = _copy(n1[1], n1[0], coord)
+            # A hand-written pattern says nothing about $ signs, so compare without them.
+            same = _canon(expected) == _canon(f) if strict else _plain(_canon(expected)) == _plain(_canon(f))
+            if not same:
                 if kind == "one_side" and _starts_the_series(sheet, coord, f, n1, expected):
                     break
                 # A total row under row formulas (F5 = SUM(F3:F4) under F4 = SUM(B4:E4))
@@ -247,13 +358,13 @@ def inconsistent_formulas(book: Book):
 
 def hardcoded_numbers(book: Book):
     for sheet, coord, v in book.numbers():
-        for _, n1, n2 in book.pattern_neighbours(sheet, coord):
+        for _, n1, n2, (expected, _strict) in book.pattern_neighbours(sheet, coord):
             # A starting value that the next formula builds on (B2, C2=B2*1.08...) is fine.
             if any(t == sheet and b is None and a.replace("$", "") == coord for t, a, b, _ in _refs(n1[1], sheet)):
                 break
             yield Finding("hardcoded_number", sheet, coord,
                           f"typed number {v} where {n1[0]} and {n2[0]} hold a copied formula",
-                          f"Replace with the formula: {_copy(n1[1], n1[0], coord)}")
+                          f"Replace with the formula: {expected}")
             break
 
 

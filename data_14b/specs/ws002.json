@@ -1,0 +1,320 @@
+{
+ "title": "Sprint Budget for 6-Person Engineering Team",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Team Size"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "+6"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Daily Hours"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "8"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Sprint Days"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "10"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Overhead Rate"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.2"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Contingency Rate"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.1"
+    }
+   ]
+  },
+  {
+   "name": "Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Sprint"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Direct Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Overhead Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Contingency Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Cost w/ Contingency"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*Inputs!$B$5"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2+C2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2*Inputs!$B$6"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2+E2"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*Inputs!$B$5"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3+C3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3*Inputs!$B$6"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=D3+E3"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*Inputs!$B$5"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4+C4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4*Inputs!$B$6"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=D4+E4"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*Inputs!$B$5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5+C5"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=D5*Inputs!$B$6"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=D5+E5"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=B6*Inputs!$B$5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=B6+C6"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=D6*Inputs!$B$6"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=D6+E6"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=B7*Inputs!$B$5"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=B7+C7"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=D7*Inputs!$B$6"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=D7+E7"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=SUM(B2:B7)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=SUM(C2:C7)"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=SUM(D2:D7)"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=SUM(E2:E7)"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=SUM(F2:F7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "sprint budget for a 6-person engineering team over 6 sprints",
+  "model": "qwen2.5:14b",
+  "seed": 2
+ }
+}

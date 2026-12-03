@@ -1,0 +1,320 @@
+{
+ "title": "Software Licence Renewal Budget Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "License Renewal Rates"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Annual Maintenance Fee % of License Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "0.2"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Growth Rate of License Cost"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Growth Rate of Maintenance Fee"
+    },
+    {
+     "ref": "H2",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "2023"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "2024"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "2025"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "License Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Software Licenses Renewal Budget"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Software"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "2023"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "2024"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "2025"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Software A"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Software B"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Software C"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!C3"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=Inputs!C4"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=Inputs!C5"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*(1+$Inputs!$F$2)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*(1+$Inputs!$F$2)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*(1+$Inputs!$F$2)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*(1+$Inputs!$F$2)^2"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*(1+$Inputs!$F$2)^2"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*(1+$Inputs!$F$2)^2"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=SUM(B3:B5)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=SUM(C3:C5)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    }
+   ]
+  },
+  {
+   "name": "Maintenance Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Annual Maintenance Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Software"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "2023"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "2024"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "2025"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Software A"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Software B"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Software C"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=License Costs!B3*$Inputs!$D$2"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=License Costs!B4*$Inputs!$D$2"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=License Costs!B5*$Inputs!$D$2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=License Costs!C3*$Inputs!$D$2"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=License Costs!C4*$Inputs!$D$2"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=License Costs!C5*$Inputs!$D$2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=License Costs!D3*$Inputs!$D$2"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=License Costs!D4*$Inputs!$D$2"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=License Costs!D5*$Inputs!$D$2"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=SUM(B3:B5)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=SUM(C3:C5)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "software licence renewal budget for an engineering org",
+  "model": "qwen2.5:14b",
+  "seed": 11
+ }
+}

@@ -1,0 +1,250 @@
+{
+ "title": "Database Storage Growth Projection Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ">100000"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Initial Storage GB"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Monthly Growth Rate (%)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "C4",
+     "type": "text",
+     "value": "Cost per GB per Month ($)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "C5",
+     "type": "text",
+     "value": "Inflation Rate (%)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "1.02"
+    },
+    {
+     "ref": "C6",
+     "type": "text",
+     "value": "Adjustment Factor for Inflation"
+    }
+   ]
+  },
+  {
+   "name": "Projection",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Storage GB"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost Per GB"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": ">1"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "100000"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!B2*(1+Inputs!$B$3)^($A2-1)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!B4*Inputs!$B$6^($A2-1)"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!B4*Inputs!$B$6^($A2-1)"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=B2*C2"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=B3*C3"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=SUM(D2:D2)"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=SUM(D3:D3)"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=Inputs!B2*(1+Inputs!$B$3)^($A4-1)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=Inputs!B2*(1+Inputs!$B$3)^($A5-1)"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!B4*Inputs!$B$6^($A4-1)"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!B4*Inputs!$B$6^($A5-1)"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=B4*C4"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=B5*C5"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=SUM(D4:D4)"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=SUM(D5:D5)"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": "=A5+1"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "=A6+1"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=Inputs!B2*(1+Inputs!$B$3)^($A6-1)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=Inputs!B2*(1+Inputs!$B$3)^($A7-1)"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=Inputs!B4*Inputs!$B$6^($A6-1)"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=Inputs!B4*Inputs!$B$6^($A7-1)"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=B6*C6"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=B7*C7"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=SUM(D6:D6)"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=SUM(D7:D7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "database storage growth projection over 24 months",
+  "model": "qwen2.5:14b",
+  "seed": 4
+ }
+}

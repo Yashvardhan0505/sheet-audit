@@ -1,0 +1,545 @@
+{
+ "title": "Release Train Schedule with Feature Freeze and Staffing Hours",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "They will be filled with actual rates"
+    }
+   ]
+  },
+  {
+   "name": "Schedule",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Release Train Schedule"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "Date"
+    },
+    {
+     "ref": "C1",
+     "type": "formula",
+     "value": "Feature"
+    },
+    {
+     "ref": "D1",
+     "type": "formula",
+     "value": "Status"
+    },
+    {
+     "ref": "E1",
+     "type": "formula",
+     "value": "Hours"
+    },
+    {
+     "ref": "F1",
+     "type": "formula",
+     "value": "Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "2023-08-01"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "Feature A"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=50"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=50*$Inputs!$B$3"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "2023-08-02"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "Feature A"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=45"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=45*$Inputs!$B$3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "2023-08-03"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "Feature A"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=40"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=40*$Inputs!$B$3"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "2023-08-04"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "Feature A"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=35"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=35*$Inputs!$B$3"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "2023-08-05"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "Feature B"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=40"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=40*$Inputs!$B$3"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "2023-08-06"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "Feature B"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=45"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=45*$Inputs!$B$3"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "2023-08-07"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "Feature B"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=50"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=50*$Inputs!$B$3"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "2023-08-08"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "Feature B"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "In Progress"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=55"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=55*$Inputs!$B$3"
+    },
+    {
+     "ref": "G1",
+     "type": "formula",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(E2:E9)"
+    },
+    {
+     "ref": "H1",
+     "type": "formula",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=SUM(F2:F9)"
+    }
+   ]
+  },
+  {
+   "name": "Staffing",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Staffing Hours"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "Date"
+    },
+    {
+     "ref": "C1",
+     "type": "formula",
+     "value": "Name"
+    },
+    {
+     "ref": "D1",
+     "type": "formula",
+     "value": "Hours"
+    },
+    {
+     "ref": "E1",
+     "type": "formula",
+     "value": "Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "2023-08-01"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "John Doe"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$4"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "2023-08-02"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "John Doe"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$4"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "2023-08-03"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "John Doe"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "2023-08-04"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "John Doe"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$4"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "2023-08-05"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "Jane Smith"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$5"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "2023-08-06"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "Jane Smith"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$5"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "2023-08-07"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "Jane Smith"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$5"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "2023-08-08"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "Jane Smith"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=8"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=8*$Inputs!$B$5"
+    },
+    {
+     "ref": "G1",
+     "type": "formula",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(D2:D9)"
+    },
+    {
+     "ref": "H1",
+     "type": "formula",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=SUM(E2:E9)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "release-train schedule with feature freeze and staffing hours",
+  "model": "qwen2.5:14b",
+  "seed": 31
+ }
+}

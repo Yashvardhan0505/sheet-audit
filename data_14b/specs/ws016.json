@@ -1,0 +1,165 @@
+{
+ "title": "Mobile App Release Plan with QA Hours",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate per QA Hour"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "People's currency 60"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "People's currency 0.05"
+    }
+   ]
+  },
+  {
+   "name": "Features",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Feature"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Feature Description"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Hours"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Login"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "User authentication system"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "People's currency 20"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=C2*$Inputs!B2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "In-App Purchases"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Payment system integration"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "People's currency 30"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*$Inputs!B2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Push Notifications"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Notification system setup"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "People's currency 15"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4*$Inputs!B2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Profile Management"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "User profile editing and viewing"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "People's currency 25"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=C5*$Inputs!B2"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D2:D5)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6*(1+$Inputs!B3)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "mobile app release plan with QA hours per feature",
+  "model": "qwen2.5:14b",
+  "seed": 16
+ }
+}

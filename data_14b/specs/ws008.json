@@ -1,0 +1,225 @@
+{
+ "title": "Observability Platform Build-vs-Buy Cost Comparison Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ":100000"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.04"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "1500"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "3000"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "5000"
+    }
+   ]
+  },
+  {
+   "name": "Build",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Initial Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Annual Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Ongoing Cost (3 Years)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "Inputs!$B$3"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "Inputs!$B$3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "Inputs!$B$3"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=(B2*Inputs!$B$4)+Inputs!$B$5"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=(B3*Inputs!$B$4)+Inputs!$B$5"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=(B4*Inputs!$B$4)+Inputs!$B$5"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=SUM(C2:C4)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=B2+C2+D2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3+C3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4+C4"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=SUM(E2:E4)"
+    }
+   ]
+  },
+  {
+   "name": "Buy",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Annual Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "Inputs!$B$8"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!$B$7)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!$B$7)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2+B3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3+B4"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=SUM(C2:C4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "build-vs-buy cost comparison for an observability platform over 3 years",
+  "model": "qwen2.5:14b",
+  "seed": 8
+ }
+}

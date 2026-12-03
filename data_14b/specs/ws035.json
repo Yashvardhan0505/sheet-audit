@@ -1,0 +1,210 @@
+{
+ "title": "ML Model Evaluation Results",
+ "sheets": [
+  {
+   "name": "Model_Evaluation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Experiment"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Accuracy"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Precision"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Recall"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "F1_Score"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Averages"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "]=B2"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=B2"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B2"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B2"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B2"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=0.85"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=C2"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=C2"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=C2"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=C2"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=0.75"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=D2"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=D2"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=D2"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=D2"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=2*B2*C2/(2*B2*C2+B2+C2-D2)"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=E2"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=E2"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=E2"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=E2"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B6)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C6)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=AVERAGE(D2:D6)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=AVERAGE(E2:E6)"
+    }
+   ]
+  },
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "]=B2"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=0.85"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=0.75"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "ML model evaluation results across 5 experiments with averages",
+  "model": "qwen2.5:14b",
+  "seed": 35
+ }
+}

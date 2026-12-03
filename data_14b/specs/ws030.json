@@ -1,0 +1,140 @@
+{
+ "title": "Object Storage Tiering Savings Estimate Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Hot Tier Monthly Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "data_cost_hot"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Cool Tier Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "data_cost_cool"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Archive Tier Monthly Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "data_cost_archive"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Data Growth Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "growth_rate"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Initial Data Volume"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "data_volume_initial"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Data Volume at Tier Boundary"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "data_volume_cool_boundary"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Data Volume at Archive Boundary"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "data_volume_archive_boundary"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Data Volume"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost (Hot) - USD"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cost (Cool) - USD"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Cost (Archive) - USD"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Savings"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Savings %"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "{=1}"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "={Inputs!$B$5*(1+Inputs!$B$4)^(A2-1)}"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=MAX($B2*$B$1, $B2*$B$1*$B$6)}, {"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "object storage tiering savings estimate (hot, cool, archive)",
+  "model": "qwen2.5:14b",
+  "seed": 30
+ }
+}

@@ -1,0 +1,60 @@
+{"file": "ws002.xlsx", "sheet": "Budget", "cell": "E2", "label": "false_alarm", "rule": "inconsistent_formula", "note": "contingency is a % of total cost, correct"}
+{"file": "ws002.xlsx", "sheet": "Budget", "cell": "E7", "label": "false_alarm", "rule": "inconsistent_formula", "note": "same as E2, contingency formula is correct"}
+{"file": "ws004.xlsx", "sheet": "Projection", "cell": "E3", "label": "mistake", "rule": "inconsistent_formula", "note": "E3 reads D2 not D3; also B3 and C3 use $A2 so month 2 repeats month 1"}
+{"file": "ws019.xlsx", "sheet": "Comparison", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "Tool C price reads an empty input, shows as $0/month"}
+{"file": "ws021.xlsx", "sheet": "Burndown", "cell": "D3", "label": "mistake", "rule": "inconsistent_formula", "note": "wrong for another reason: $B$5 and $B$7 are sprint numbers, not inputs (ideal = 3x5 = 15)"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B6", "label": "mistake", "rule": "inconsistent_formula", "note": "inputs B2-B5 are empty (labels but no values), so the whole forecast is 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "E2", "label": "mistake", "rule": "inconsistent_formula", "note": "month 1 total uses current credits (B2) not forecast (C2); C2 is never used"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B20", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D5", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D6", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D7", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D8", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D9", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "D10", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws040.xlsx", "sheet": "Cost Estimate", "cell": "F5", "label": "false_alarm", "rule": "inconsistent_formula", "note": "grand total of the monthly totals, correct"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "E3", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "E4", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "B5", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "D5", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws041.xlsx", "sheet": "Payouts", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate reads empty Inputs!D3, all quarters flat (0% growth)"}
+{"file": "ws002.xlsx", "sheet": "Budget", "cell": "B2", "label": "false_alarm", "rule": "ai", "note": "absolute refs to fixed inputs are correct; AI's fix would break the copies"}
+{"file": "ws002.xlsx", "sheet": "Budget", "cell": "F9", "label": "false_alarm", "rule": "ai", "note": "AI contradicts itself: suggests the same formula and says no change needed"}
+{"file": "ws004.xlsx", "sheet": "Projection", "cell": "E5", "label": "false_alarm", "rule": "ai", "note": "E5 equals the month's cost, matching its header; a running total is a guess"}
+{"file": "ws017.xlsx", "sheet": "Metrics", "cell": "D2", "label": "false_alarm", "rule": "ai", "note": "D2 already reads Inputs!C5; AI's fix is the same formula"}
+{"file": "ws017.xlsx", "sheet": "Metrics", "cell": "E2", "label": "false_alarm", "rule": "ai", "note": "E2 already reads Inputs!C6; AI's fix is the same formula"}
+{"file": "ws017.xlsx", "sheet": "Metrics", "cell": "F2", "label": "mistake", "rule": "ai", "note": "$D$3 is Feb's MTTR, not a cost rate; AI right about the problem, its fix ($B$2 = \"Jan\") is wrong"}
+{"file": "ws017.xlsx", "sheet": "Metrics", "cell": "G2", "label": "mistake", "rule": "ai", "note": "$C$3 is Feb's incident count, not a cost rate; AI's fix ($C$2 = Jan incidents) is also wrong"}
+{"file": "ws019.xlsx", "sheet": "Comparison", "cell": "C2", "label": "false_alarm", "rule": "ai", "note": "C2 is already =Inputs!B3; AI misread the computed value as hard-coded"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B6", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "B2", "label": "mistake", "rule": "ref_to_empty", "note": "start value B2 is empty, forecast is all 0"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B6", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B7", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B8", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B9", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B10", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B11", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B12", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B13", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B14", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B15", "label": "mistake", "rule": "ref_to_empty", "note": "growth rate B3 is empty, 10 formulas grow by 0%"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B16", "label": "false_alarm", "rule": "ai", "note": "B6:B15 is all 10 months; AI's fix would include B16 itself (circular reference)"}
+{"file": "ws024.xlsx", "sheet": "Forecast", "cell": "B12", "label": "false_alarm", "rule": "ai", "note": "B12 already covers E2:E11; the real fault is row 11 (month 10) having no formulas"}
+{"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F2", "label": "false_alarm", "rule": "ai", "note": "F2 already reads Inputs!B2; AI's fix is the same formula"}
+{"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F3", "label": "false_alarm", "rule": "ai", "note": "F3 already reads Inputs!B3; AI's fix is the same formula"}
+{"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F4", "label": "false_alarm", "rule": "ai", "note": "F4 already reads Inputs!B4; AI's fix is the same formula"}
+{"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F5", "label": "false_alarm", "rule": "ai", "note": "F5 already reads Inputs!B5; AI's fix is the same formula"}
+{"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F6", "label": "false_alarm", "rule": "ai", "note": "F6 already reads Inputs!B6; AI's fix is the same formula"}
+{"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F7", "label": "false_alarm", "rule": "ai", "note": "F7 already reads Inputs!B7; AI's fix is the same formula"}
+{"file": "ws004.xlsx", "sheet": "Projection", "cell": "E3", "label": "mistake", "rule": "ai", "note": "E3 reads D2 instead of D3; AI found the right cell, its running-total fix is a guess"}
+{"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B20", "label": "mistake", "rule": "ai", "note": "B20 labelled credits but computes cost (B19 x price); Total Cost row 21 is empty. AI's fix (type 1200) is bad"}

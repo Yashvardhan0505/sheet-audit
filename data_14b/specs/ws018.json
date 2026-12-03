@@ -1,0 +1,400 @@
+{
+ "title": "Microservices Migration Plan",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "I8"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Overhead Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "I9"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Dev Effort Factor"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "I10"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Test Effort Factor"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "I11"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Ops Effort Factor"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "I12"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Effort"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Hours"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=SUM(B10:B16)"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Development"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "I13"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Testing"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "I14"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Operations"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "I15"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Overhead"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=$B$4*SUM(B10:B12)"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=SUM(B10:B13)"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=$B$3*B14"
+    },
+    {
+     "ref": "A16",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=B15"
+    }
+   ]
+  },
+  {
+   "name": "Migration Plan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Microservices Migration Plan"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Service"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Current Effort"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Estimated Effort"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Dev Factor"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Dev Effort"
+    },
+    {
+     "ref": "F3",
+     "type": "text",
+     "value": "Test Factor"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Test Effort"
+    },
+    {
+     "ref": "H3",
+     "type": "text",
+     "value": "Ops Factor"
+    },
+    {
+     "ref": "I3",
+     "type": "text",
+     "value": "Ops Effort"
+    },
+    {
+     "ref": "J3",
+     "type": "text",
+     "value": "Total Effort"
+    },
+    {
+     "ref": "K3",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Service A"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$B$5*C4"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=$B$6*C4"
+    },
+    {
+     "ref": "H4",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=$B$7*C4"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=SUM(E4:G4,H4)"
+    },
+    {
+     "ref": "K4",
+     "type": "formula",
+     "value": "=$B$15"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Service B"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$B$5*C5"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=$B$6*C5"
+    },
+    {
+     "ref": "H5",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=$B$7*C5"
+    },
+    {
+     "ref": "J5",
+     "type": "formula",
+     "value": "=SUM(E5:G5,H5)"
+    },
+    {
+     "ref": "K5",
+     "type": "formula",
+     "value": "=$B$15"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Service C"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=$B$5*C6"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=$B$6*C6"
+    },
+    {
+     "ref": "H6",
+     "type": "number",
+     "value": "}, {"
+    },
+    {
+     "ref": "I6",
+     "type": "formula",
+     "value": "=$B$7*C6"
+    },
+    {
+     "ref": "J6",
+     "type": "formula",
+     "value": "=SUM(E6:G6,H6)"
+    },
+    {
+     "ref": "K6",
+     "type": "formula",
+     "value": "=$B$15"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "J7",
+     "type": "formula",
+     "value": "=SUM(J4:J6)"
+    },
+    {
+     "ref": "K7",
+     "type": "formula",
+     "value": "=SUM(K4:K6)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "microservices migration plan with effort estimates per service",
+  "model": "qwen2.5:14b",
+  "seed": 18
+ }
+}

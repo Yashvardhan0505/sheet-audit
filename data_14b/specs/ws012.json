@@ -1,0 +1,225 @@
+{
+ "title": "Load Test Results Summary Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Load Test Assumptions"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "description: Total number of requests"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "description: Total duration of the test in seconds"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "description: Number of endpoints"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "description: 90th percentile load"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "description: 95th percentile load"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "description: 99th percentile load"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "description: Latency threshold for p50 in ms"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "description: Latency threshold for p95 in ms"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "description: Latency threshold for p99 in ms"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Load Test Summary"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Endpoint"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "P50 Latency (ms)"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "P95 Latency (ms)"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "P99 Latency (ms)"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "/api/endpoint1"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=VLOOKUP(A4, Inputs!$A$7:$D$22, 2, FALSE)"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=VLOOKUP(A4, Inputs!$A$7:$D$22, 3, FALSE)"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=VLOOKUP(A4, Inputs!$A$7:$D$22, 4, FALSE)"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "/api/endpoint2"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=VLOOKUP(A5, Inputs!$A$7:$D$22, 2, FALSE)"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=VLOOKUP(A5, Inputs!$A$7:$D$22, 3, FALSE)"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=VLOOKUP(A5, Inputs!$A$7:$D$22, 4, FALSE)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Average Latency"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=AVERAGE(B4:B5)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=AVERAGE(C4:C5)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=AVERAGE(D4:D5)"
+    }
+   ]
+  },
+  {
+   "name": "Details",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Load Test Details"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Endpoint"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Request ID"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Timestamp"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Latency (ms)"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "/api/endpoint1"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "description: Request ID"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "description: Timestamp in milliseconds"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "description: Latency in milliseconds"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "/api/endpoint1"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "description: Request ID"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "description: Timestamp in milliseconds"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "description: Latency in milliseconds"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "load-test results summary with p50/p95/p99 latency per endpoint",
+  "model": "qwen2.5:14b",
+  "seed": 12
+ }
+}

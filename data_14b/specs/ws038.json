@@ -1,0 +1,360 @@
+{
+ "title": "Redis Cache Sizing and Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Redis Instance Cost per GB per Month"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.014"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Redis Instance Hourly Rate"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3/730"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Data Growth Rate Monthly"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Data Growth Rate Daily"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3/30"
+    }
+   ]
+  },
+  {
+   "name": "Environment Overview",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Environment Overview"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Environment"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Initial Data Size (GB)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Estimated Peak Data Size (GB)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Daily Growth Rate"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Estimated Peak Usage Month"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Dev"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*(1+$D$3)^12"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$D$3"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "6"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Test"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "10"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*(1+$D$3)^12"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=$D$3"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "12"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Prod"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*(1+$D$3)^12"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=$D$3"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "24"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Initial Data Size (GB)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B3:B5)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Estimated Peak Data Size (GB)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=SUM(C3:C5)"
+    }
+   ]
+  },
+  {
+   "name": "Cost Analysis",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cost Analysis"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Environment"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Initial Data Size (GB)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Estimated Peak Data Size (GB)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Cost at Initial Data Size ($/Month)"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Cost at Peak Data Size ($/Month)"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Average Monthly Cost ($)"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Monthly Cost Increase (%)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Dev"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "'Environment Overview'!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "'Environment Overview'!C3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$B3*$Inputs!B3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$C3*$Inputs!B3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=(D3+E3)/2"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=((E3-D3)/D3)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Test"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "'Environment Overview'!B4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "'Environment Overview'!C4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=$B4*$Inputs!B3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$C4*$Inputs!B3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=(D4+E4)/2"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=((E4-D4)/D4)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Prod"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "'Environment Overview'!B5"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "'Environment Overview'!C5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=$B5*$Inputs!B3"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$C5*$Inputs!B3"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=(D5+E5)/2"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=((E5-D5)/D5)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Cost at Initial Data Size ($/Month)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Cost at Peak Data Size ($/Month)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=SUM(E3:E5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "Redis cache sizing and cost by environment",
+  "model": "qwen2.5:14b",
+  "seed": 38
+ }
+}

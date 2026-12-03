@@ -1,0 +1,275 @@
+{
+ "title": "Multi-Region Deployment Cost Estimate Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Monthly VM Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Storage Cost per GB"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Network Transfer Cost per GB"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Replication Traffic Cost per GB"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Initial VM Count"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Initial Storage GB"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Initial Network Transfer GB"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Initial Replication Traffic GB"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "200"
+    }
+   ]
+  },
+  {
+   "name": "Cost Estimate",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Multi-Region Deployment Cost Estimate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "VM Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Storage Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Network Transfer Cost"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Replication Traffic Cost"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "VM Count"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Storage GB"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "Network Transfer GB"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "Replication Traffic GB"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B2*Inputs!B7"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B3*Inputs!B8"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!B4*Inputs!B9"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!B5*Inputs!B10"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(B3:E3)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=Inputs!B9"
+    },
+    {
+     "ref": "J3",
+     "type": "formula",
+     "value": "=Inputs!B10"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(B4:E4)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=G3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=H3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=I3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=J3*(1+Inputs!B6)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=SUM(F3:F4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "multi-region deployment cost estimate with replication traffic",
+  "model": "qwen2.5:14b",
+  "seed": 40
+ }
+}

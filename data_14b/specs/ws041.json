@@ -1,0 +1,265 @@
+{
+ "title": "Bug Bounty Program Payouts by Severity per Quarter",
+ "sheets": [
+  {
+   "name": "Payouts",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Quarter"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Critical Bugs"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "High Bugs"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Medium Bugs"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Low Bugs"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Bugs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Q1 2024"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Q2 2024"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Q3 2024"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Q4 2024"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=SUM(B2:E2)"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!D3)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!D3)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*(1+Inputs!D3)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=E2*(1+Inputs!D3)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(B3:E3)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!D3)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!D3)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+Inputs!D3)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*(1+Inputs!D3)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(B4:E4)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!D3)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!D3)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4*(1+Inputs!D3)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4*(1+Inputs!D3)"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=SUM(B5:E5)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total Payouts"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2*Inputs!B7"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3*Inputs!B7"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4*Inputs!B7"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=F5*Inputs!B7"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=SUM(G2:G5)"
+    }
+   ]
+  },
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Critical Bugs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "High Bugs"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Medium Bugs"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Low Bugs"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "200"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "150"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Quarterly Growth Rate"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Average Bug Payout"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "500"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "bug bounty programme payouts by severity per quarter",
+  "model": "qwen2.5:14b",
+  "seed": 41
+ }
+}

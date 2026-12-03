@@ -1,0 +1,220 @@
+{
+ "title": "Vendor Comparison Scorecard for Logging Tools",
+ "sheets": [
+  {
+   "name": "Comparison",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Vendor"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Logging Tool"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Price Per Month ($)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Number of Logs Per Month"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Log Retention (Months)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Scalability Score"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Security Score"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Support Score"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "Total Score"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Tool A"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Tool B"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Tool C"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "500000"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "750000"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "1000000"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "6"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "12"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "18"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "8"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "6"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "7"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "9"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "8"
+    },
+    {
+     "ref": "G4",
+     "type": "number",
+     "value": "6"
+    },
+    {
+     "ref": "H2",
+     "type": "number",
+     "value": "7"
+    },
+    {
+     "ref": "H3",
+     "type": "number",
+     "value": "9"
+    },
+    {
+     "ref": "H4",
+     "type": "number",
+     "value": "8"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=SUM(F2:H2)"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=SUM(F3:H3)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=SUM(F4:H4)"
+    }
+   ]
+  },
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Price Per Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Tool A"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Tool B"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Tool C"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "150"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "200"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "vendor comparison scorecard for three logging tools",
+  "model": "qwen2.5:14b",
+  "seed": 19
+ }
+}

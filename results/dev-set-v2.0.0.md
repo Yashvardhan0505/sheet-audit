@@ -160,3 +160,25 @@ alarms but cost 3 planted catches here (83 → 80: one sign error, two wrong
 functions) though none on the fixtures. GPU inference is not fully repeatable at
 temperature 0 (one 7B answer aborted once and succeeded on rerun). Final numbers
 come from the held-out set.
+
+## Rules, after the dev-set review: formulas written by hand in every row
+
+Reproducing the run from the specs showed where the three catches lost to the
+label fixes went. Two (ws021 E3/E4) had been caught only by the broken
+one-cell-range rule, which flagged every cell of that column, clean or not.
+Nothing else caught them because the model writes some columns by hand,
+the same in every row but not as Excel would copy them (`E4-SUM(C$5:C5)`,
+`E5-SUM(C$6:C6)`, or `Inputs!B2` without `$` in every row of ws004). The
+checker now also treats three neighbouring cells as a pattern when each
+reference is identical in all of them or moves with the row, written with the
+same `$` signs. The seed of such a chain is exempt.
+
+| Rules on the 137 planted errors | Caught | Caught (high) | New alarms | Issues on untouched |
+|---|---|---|---|---|
+| v2.0.0 | 83 (61%) | 64 (47%) | 4 | 18 (10 false alarms) |
+| after the label fixes | 80 (58%) | 62 (45%) | 3 | 8, all real |
+| with hand-written patterns | **88 (64%)** | **66 (48%)** | **2** | 9, all real (new: ws004 B3, C3, the `$A2` slip found by hand) |
+
+On the fixtures over 4 seeds: one more catch on each, no new alarms. The
+AI-reviewer table above was measured with the earlier rules; `hybrid` and
+`union` build on the rules and need a rerun.

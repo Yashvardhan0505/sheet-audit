@@ -1,0 +1,165 @@
+{
+ "title": "Engineering Training Budget Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Training Rate per Hour"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "People are training at a rate of 150 USD per hour. 150"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Duration per Course"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "People are trained in courses that last for 40 hours each. 40"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Training Cost"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B2*Inputs!B3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Training Growth Rate"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Training costs increase by 5% annually. 0.05"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Number of Employees"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "There are 100 employees in the engineering department. 100"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Training Frequency"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "Employees undergo training once a year. 1"
+    }
+   ]
+  },
+  {
+   "name": "Training Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Engineering Training Budget"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Year 2"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Training Cost per Employee"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B4*(1+Inputs!B5)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Total Training Budget"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B6*B2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B6*C2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Growth"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B3-B2"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C3-C2"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Average Training Cost"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B3)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C3)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "engineering training budget per employee and course",
+  "model": "qwen2.5:14b",
+  "seed": 39
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "title": "On-Call Rotation Hours and Compensation Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate per hour"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "Weekday Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ">$200</value> }, { "
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Weekend Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ">$250</value> }, { "
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Hours per week"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ">$10</value> }, { "
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Number of engineers"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ">$4</value> } ] }, { "
+    },
+    {
+     "ref": "name",
+     "type": "text",
+     "value": "Rotation"
+    },
+    {
+     "ref": "cells",
+     "type": "text",
+     "value": "[ { "
+    },
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Engineer"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Weekday Hours"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Weekend Hours"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Compensation"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Engineer 1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Engineer 2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Engineer 3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Engineer 4"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=SUM(B2,C2)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2*IF(WEEKDAY(TODAY())<6,Inputs!B$2,Inputs!B$3)"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*1"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*1"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*1"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=E2*1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*1"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*1"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*1"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*1"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*1"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4*1"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4*1"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B2:B5)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(C2:C5)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=SUM(D2:D5)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(E2:E5)"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Total Compensation"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "=Rotation!E7"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "on-call rotation hours and compensation for a quarter",
+  "model": "qwen2.5:14b",
+  "seed": 6
+ }
+}

@@ -1,0 +1,330 @@
+{
+ "title": "Monthly AWS Cost Estimate for a Three-Tier Web App",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Compute Instance Type"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "t3.small"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Compute Instance Count"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "N"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Compute Instance Monthly Rate"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "math.ceil(7.17/31)"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Storage Type"
+    },
+    {
+     "ref": "C5",
+     "type": "text",
+     "value": "General Purpose SSD (gp2)"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Storage Volume (GB)"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Storage Volume Monthly Rate (per GB)"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "0.1"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Data Transfer Out (GB)"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "B9",
+     "type": "text",
+     "value": "Data Transfer Out Rate (per GB)"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "0.09"
+    },
+    {
+     "ref": "B10",
+     "type": "text",
+     "value": "Growth Rate (%)"
+    },
+    {
+     "ref": "C10",
+     "type": "number",
+     "value": "15"
+    },
+    {
+     "ref": "B11",
+     "type": "text",
+     "value": "Estimated Usage Growth Factor"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=1+(C10/100)"
+    },
+    {
+     "ref": "B12",
+     "type": "text",
+     "value": "Monthly Cost Estimate"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "='Cost Estimate'!C18"
+    }
+   ]
+  },
+  {
+   "name": "Cost Estimate",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cost Estimate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Item"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Monthly Rate"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Quantity"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Compute Instances"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=$C$4"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "='Inputs'!C3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Storage"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=$C$7"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$C$6"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Data Transfer Out"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=$C$9"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=$C$8"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*C5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Forecasted Cost Estimate (Next Month)"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Item"
+    },
+    {
+     "ref": "B13",
+     "type": "text",
+     "value": "Monthly Rate"
+    },
+    {
+     "ref": "C13",
+     "type": "text",
+     "value": "Quantity"
+    },
+    {
+     "ref": "D13",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Compute Instances"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=$C$4"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "='Inputs'!C3*"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=$C$11"
+    },
+    {
+     "ref": "D14",
+     "type": "formula",
+     "value": "=B14*C14"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Storage"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=$C$7"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=$C$6"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=B15*C15"
+    },
+    {
+     "ref": "A16",
+     "type": "text",
+     "value": "Data Transfer Out"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=$C$9"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=$C$8"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=B16*C16"
+    },
+    {
+     "ref": "A18",
+     "type": "text",
+     "value": "Total Forecasted Monthly Cost"
+    },
+    {
+     "ref": "D18",
+     "type": "formula",
+     "value": "=SUM(D14:D16)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "monthly AWS cost estimate for a three-tier web app (compute, storage, data transfer)",
+  "model": "qwen2.5:14b",
+  "seed": 0
+ }
+}

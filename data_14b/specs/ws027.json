@@ -1,0 +1,595 @@
+{
+ "title": "Contractor vs Full-Time Engineer Cost Comparison Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hourly Rate Contractor"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hourly Rate Full-Time Engineer"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Vacation Days Full-Time Engineer"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Benefits Rate"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Healthcare Premium"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Annual Salary Increase Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "80"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ">20 days"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.15"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "group plan"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.03"
+    }
+   ]
+  },
+  {
+   "name": "Cost Comparison",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "6"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "7"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "8"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "9"
+    },
+    {
+     "ref": "K2",
+     "type": "text",
+     "value": "10"
+    },
+    {
+     "ref": "L2",
+     "type": "text",
+     "value": "11"
+    },
+    {
+     "ref": "M2",
+     "type": "text",
+     "value": "12"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Contractor Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Full-Time Engineer Cost"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Contractor Cost"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Full-Time Engineer Cost"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B2*160"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B3*160*(1-Inputs!B5)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B3+B4"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C3+C4"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D3+D4"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E3+E4"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=F3+F4"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=G3+G4"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=H3+H4"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=I3+I4"
+    },
+    {
+     "ref": "J3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "J5",
+     "type": "formula",
+     "value": "=J3+J4"
+    },
+    {
+     "ref": "K3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "K4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "K5",
+     "type": "formula",
+     "value": "=K3+K4"
+    },
+    {
+     "ref": "L3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "L4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "L5",
+     "type": "formula",
+     "value": "=L3+L4"
+    },
+    {
+     "ref": "M3",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "M4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "M5",
+     "type": "formula",
+     "value": "=M3+M4"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=SUM(B3:M3)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B4:M4)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=SUM(B5:M5)"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Year 2"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=Inputs!B2*160*(1+Inputs!B7)"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=Inputs!B3*160*(1+Inputs!B7)*(1-Inputs!B5)"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=B10+B11"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=C10+C11"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=D10+D11"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=E10+E11"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "F12",
+     "type": "formula",
+     "value": "=F10+F11"
+    },
+    {
+     "ref": "G10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "G11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "G12",
+     "type": "formula",
+     "value": "=G10+G11"
+    },
+    {
+     "ref": "H10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "H11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "H12",
+     "type": "formula",
+     "value": "=H10+H11"
+    },
+    {
+     "ref": "I10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "I11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "I12",
+     "type": "formula",
+     "value": "=I10+I11"
+    },
+    {
+     "ref": "J10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "J11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "J12",
+     "type": "formula",
+     "value": "=J10+J11"
+    },
+    {
+     "ref": "K10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "K11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "K12",
+     "type": "formula",
+     "value": "=K10+K11"
+    },
+    {
+     "ref": "L10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "L11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "L12",
+     "type": "formula",
+     "value": "=L10+L11"
+    },
+    {
+     "ref": "M10",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "M11",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "M12",
+     "type": "formula",
+     "value": "=M10+M11"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=SUM(B10:M10)"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=SUM(B11:M11)"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=SUM(B12:M12)"
+    }
+   ]
+  },
+  {
+   "name": "Totals",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Total Cost Over Two Years"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "=SUM(Cost Comparison!B8, Cost Comparison!B15)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "contractor vs full-time engineer cost comparison over two years",
+  "model": "qwen2.5:14b",
+  "seed": 27
+ }
+}

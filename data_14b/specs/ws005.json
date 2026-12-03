@@ -1,0 +1,245 @@
+{
+ "title": "CI/CD Pipeline Cost Comparison Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Provider A Cost Rates"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "x"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "y"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Provider B Cost Rates"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "z"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "w"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Growth Rates"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "0.07"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Expected Usage"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": "120"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Yearly Growth"
+    },
+    {
+     "ref": "B14",
+     "type": "number",
+     "value": "0.04"
+    },
+    {
+     "ref": "C14",
+     "type": "number",
+     "value": "0.06"
+    }
+   ]
+  },
+  {
+   "name": "Cost Comparison",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Line Item"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Year 2"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Year 3"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Basic CI/CD Costs"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B2*Inputs!B11"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!B14)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!B14)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!C2*Inputs!C11"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!C14)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!C14)"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Advanced Features Costs"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!B2*Inputs!B11*0.3"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*(1+Inputs!B14)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7*(1+Inputs!B14)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!C2*Inputs!C11*0.3"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C6*(1+Inputs!C14)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=C7*(1+Inputs!C14)"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Total Costs"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=SUM(B2:B8)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=SUM(C2:C8)"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Average Costs"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B8)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C8)"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Maximum Costs"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=MAX(B2:B8)"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=MAX(C2:C8)"
+    },
+    {
+     "ref": "A16",
+     "type": "text",
+     "value": "Minimum Costs"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=MIN(B2:B8)"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=MIN(C2:C8)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "CI/CD pipeline cost comparison between two providers",
+  "model": "qwen2.5:14b",
+  "seed": 5
+ }
+}

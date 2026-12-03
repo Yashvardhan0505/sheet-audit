@@ -1,0 +1,330 @@
+{
+ "title": "SaaS Unit Economics - Infrastructure Cost Per Active User by Month",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.005"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.002"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "1.02"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "1.03"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.015"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Cost per GB of Storage"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Cost per API Request"
+    },
+    {
+     "ref": "C4",
+     "type": "text",
+     "value": "Cost per Compute Hour"
+    },
+    {
+     "ref": "C5",
+     "type": "text",
+     "value": "Monthly Growth Rate of Users"
+    },
+    {
+     "ref": "C6",
+     "type": "text",
+     "value": "Monthly Growth Rate of API Requests"
+    },
+    {
+     "ref": "C7",
+     "type": "text",
+     "value": "Average API Requests Per User"
+    }
+   ]
+  },
+  {
+   "name": "Infrastructure Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Active Users"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Total Storage GB"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total API Requests"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Compute Hours"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Infrastructure Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Infrastructure Cost Per User"
+    },
+    {
+     "ref": "A2",
+     "type": "formula",
+     "value": "=\"January\""
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=50000"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*10"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*$Inputs!$B$7"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=B2*10"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=C2*$Inputs!$B$2 + D2*$Inputs!$B$3 + E2*$Inputs!$B$4"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2/B2"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2&TEXT(INT(MONTH(A2)+1),\" mmm \")"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*$Inputs!$B$5"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*10"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*$Inputs!$B$7"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3*10"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=C3*$Inputs!$B$2 + D3*$Inputs!$B$3 + E3*$Inputs!$B$4"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3/B3"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3&TEXT(INT(MONTH(A3)+1),\" mmm \")"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*$Inputs!$B$5"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*10"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*$Inputs!$B$7"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4*10"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=C4*$Inputs!$B$2 + D4*$Inputs!$B$3 + E4*$Inputs!$B$4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4/B4"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4&TEXT(INT(MONTH(A4)+1),\" mmm \")"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*$Inputs!$B$5"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*10"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*$Inputs!$B$7"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=B5*10"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=C5*$Inputs!$B$2 + D5*$Inputs!$B$3 + E5*$Inputs!$B$4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=F5/B5"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5&TEXT(INT(MONTH(A5)+1),\" mmm \")"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*$Inputs!$B$5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=B6*10"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=B6*$Inputs!$B$7"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=B6*10"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=C6*$Inputs!$B$2 + D6*$Inputs!$B$3 + E6*$Inputs!$B$4"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=F6/B6"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6&TEXT(INT(MONTH(A6)+1),\" mmm \")"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*$Inputs!$B$5"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=B7*10"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=B7*$Inputs!$B$7"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=B7*10"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=C7*$Inputs!$B$2 + D7*$Inputs!$B$3 + E7*$Inputs!$B$4"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=F7/B7"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "SaaS unit economics: infra cost per active user by month",
+  "model": "qwen2.5:14b",
+  "seed": 28
+ }
+}

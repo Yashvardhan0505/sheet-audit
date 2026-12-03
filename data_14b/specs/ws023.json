@@ -1,0 +1,345 @@
+{
+ "title": "Disaster Recovery Cost Comparison",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Weekly Backup Storage Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "$5"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "Monthly Monitoring Cost"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "$100"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "Hourly VM Cost"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "$0.50"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "Monthly Network Cost"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "$10"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "Initial Setup Cost"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "$1000"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "H2",
+     "type": "number",
+     "value": "Recovery Time Objective (RTO)"
+    },
+    {
+     "ref": "H3",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "I2",
+     "type": "number",
+     "value": "Recovery Point Objective (RPO)"
+    },
+    {
+     "ref": "I3",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "J2",
+     "type": "number",
+     "value": "Daily Operational Cost"
+    },
+    {
+     "ref": "J3",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "K2",
+     "type": "number",
+     "value": "Warm Standby VM Count"
+    },
+    {
+     "ref": "K3",
+     "type": "number",
+     "value": "10"
+    },
+    {
+     "ref": "L2",
+     "type": "number",
+     "value": "Pilot Light VM Count"
+    },
+    {
+     "ref": "L3",
+     "type": "number",
+     "value": "2"
+    }
+   ]
+  },
+  {
+   "name": "Warm Standby",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Disaster Recovery Cost Comparison"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Cost Component"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Backup Storage"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!$B$3*4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Monitoring"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!$C$3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "VM Cost"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!$D$3*Inputs!$K$3*24*30"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Network"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!$E$3"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Initial Setup"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Inputs!$F$3"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Operational Cost"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=Inputs!$J$3*Inputs!$K$3*24"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=SUM(B4:B9)"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "RTO Cost"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=Inputs!$H$3*Inputs!$J$3*Inputs!$K$3"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Total Recovery Cost"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=B11+B13"
+    }
+   ]
+  },
+  {
+   "name": "Pilot Light",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Disaster Recovery Cost Comparison"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Cost Component"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Backup Storage"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!$B$3*4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Monitoring"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!$C$3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "VM Cost"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!$D$3*Inputs!$L$3*24*30"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Network"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!$E$3"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Initial Setup"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Inputs!$F$3"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Operational Cost"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=Inputs!$J$3*Inputs!$L$3*24"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=SUM(B4:B9)"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "RTO Cost"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=Inputs!$H$3*Inputs!$J$3*Inputs!$L$3"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Total Recovery Cost"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=B11+B13"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "disaster recovery cost comparison: warm standby vs pilot light",
+  "model": "qwen2.5:14b",
+  "seed": 23
+ }
+}

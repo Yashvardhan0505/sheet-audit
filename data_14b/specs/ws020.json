@@ -1,0 +1,510 @@
+{
+ "title": "Server Hardware Refresh Plan with Depreciation",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Input Variables"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Current Year"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Current Server Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Depreciation Rate"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Server Life"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Initial Number of Servers"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Now"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "description: Current server cost; example: 10000"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "description: Annual growth rate in server cost; example: 0.05"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "description: Annual depreciation rate; example: 0.25"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "description: Number of years a server is expected to be used before replacement; example: 3"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "description: Initial number of servers; example: 50"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Server Hardware Refresh Plan Summary"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Initial Number of Servers"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Servers to be Replaced"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Servers to be Added"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Total Servers"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Server Cost"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Total Server Cost"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Depreciation"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "Total Depreciation"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "Net Cost"
+    },
+    {
+     "ref": "K2",
+     "type": "text",
+     "value": "Cumulative Cost"
+    },
+    {
+     "ref": "L2",
+     "type": "text",
+     "value": "Cumulative Depreciation"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "6"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=$Inputs!B7"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=$Inputs!B7"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=$Inputs!B7"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=$Inputs!B7"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=$Inputs!B7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=$Inputs!B7"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=$B3/3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$B4/3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=$B5/3"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=$B6/3"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=$B7/3"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=$B8/3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=(1+$Inputs!B4)*$C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=(1+$Inputs!B4)*$C4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=(1+$Inputs!B4)*$C5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=(1+$Inputs!B4)*$C6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=(1+$Inputs!B4)*$C7"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=(1+$Inputs!B4)*$C8"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$B3+$D3-$C3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$B4+$D4-$C4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$B5+$D5-$C5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=$B6+$D6-$C6"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=$B7+$D7-$C7"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=$B8+$D8-$C8"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=$Inputs!B3*(1+$Inputs!B4)^2"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=$Inputs!B3*(1+$Inputs!B4)^3"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=$Inputs!B3*(1+$Inputs!B4)^4"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=$Inputs!B3*(1+$Inputs!B4)^5"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=$Inputs!B3*(1+$Inputs!B4)^6"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=$Inputs!B3*(1+$Inputs!B4)^7"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=$E3*$F3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=$E4*$F4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=$E5*$F5"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=$E6*$F6"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=$E7*$F7"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=$E8*$F8"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=$G3*$Inputs!B5"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=$G4*$Inputs!B5"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=$G5*$Inputs!B5"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=$G6*$Inputs!B5"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=$G7*$Inputs!B5"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=$G8*$Inputs!B5"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=$H3"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=$H4"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=$H5"
+    },
+    {
+     "ref": "I6",
+     "type": "formula",
+     "value": "=$H6"
+    },
+    {
+     "ref": "I7",
+     "type": "formula",
+     "value": "=$H7"
+    },
+    {
+     "ref": "I8",
+     "type": "formula",
+     "value": "=$H8"
+    },
+    {
+     "ref": "J3",
+     "type": "formula",
+     "value": "=$G3-$H3"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=$G4-$H4"
+    },
+    {
+     "ref": "J5",
+     "type": "formula",
+     "value": "=$G5-$H5"
+    },
+    {
+     "ref": "J6",
+     "type": "formula",
+     "value": "=$G6-$H6"
+    },
+    {
+     "ref": "J7",
+     "type": "formula",
+     "value": "=$G7-$H7"
+    },
+    {
+     "ref": "J8",
+     "type": "formula",
+     "value": "=$G8-$H8"
+    },
+    {
+     "ref": "K3",
+     "type": "formula",
+     "value": "=$J3"
+    },
+    {
+     "ref": "K4",
+     "type": "formula",
+     "value": "=$K3+$J4"
+    },
+    {
+     "ref": "K5",
+     "type": "formula",
+     "value": "=$K4+$J5"
+    },
+    {
+     "ref": "K6",
+     "type": "formula",
+     "value": "=$K5+$J6"
+    },
+    {
+     "ref": "K7",
+     "type": "formula",
+     "value": "=$K6+$J7"
+    },
+    {
+     "ref": "K8",
+     "type": "formula",
+     "value": "=$K7+$J8"
+    },
+    {
+     "ref": "L3",
+     "type": "formula",
+     "value": "=$I3"
+    },
+    {
+     "ref": "L4",
+     "type": "formula",
+     "value": "=$L3+$I4"
+    },
+    {
+     "ref": "L5",
+     "type": "formula",
+     "value": "=$L4+$I5"
+    },
+    {
+     "ref": "L6",
+     "type": "formula",
+     "value": "=$L5+$I6"
+    },
+    {
+     "ref": "L7",
+     "type": "formula",
+     "value": "=$L6+$I7"
+    },
+    {
+     "ref": "L8",
+     "type": "formula",
+     "value": "=$L7+$I8"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "server hardware refresh plan with depreciation",
+  "model": "qwen2.5:14b",
+  "seed": 20
+ }
+}

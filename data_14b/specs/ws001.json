@@ -1,0 +1,155 @@
+{
+ "title": "Kubernetes Cluster Capacity Plan",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Monthly Cost per Node"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Initial Nodes"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ".05"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "$100"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Our Current Nodes"
+    }
+   ]
+  },
+  {
+   "name": "Capacity Plan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Kubernetes Cluster Capacity Plan"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Quarter"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Nodes"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Q1"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Q2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Q3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Q4"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=$Inputs!B4 * (1 + $Inputs!B$2)^0"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=$B$3 * (1 + $Inputs!B$2)^1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=$B$4 * (1 + $Inputs!B$2)^1"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=$B$5 * (1 + $Inputs!B$2)^1"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3 * $Inputs!B$3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4 * $Inputs!B$3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5 * $Inputs!B$3"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=B6 * $Inputs!B$3"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Nodes"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B3:B6)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=SUM(C3:C6)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "Kubernetes cluster capacity plan for the next four quarters",
+  "model": "qwen2.5:14b",
+  "seed": 1
+ }
+}

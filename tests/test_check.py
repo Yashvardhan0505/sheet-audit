@@ -207,3 +207,54 @@ def test_off_by_one_row_is_still_caught_at_a_series_start(tmp_path):
     cells = {f"D{r}": r * 10 for r in range(2, 7)} | {f"E{r}": f"=SUM(D{r}:D{r})" for r in range(4, 7)}
     cells["E3"] = "=SUM(D2:D2)"
     assert ("E3", "inconsistent_formula") in found(sheet(tmp_path, cells))
+
+
+# ---- formulas written by hand in every row, not copied by Excel ---------------
+
+def test_hand_written_rows_are_a_pattern(tmp_path):
+    # ws004: Inputs!B2 typed without $ in every row; row 3 uses month 1's index.
+    cells = {f"A{r}": r - 1 for r in range(2, 9)} | {"B2": 100}
+    cells |= {f"B{r}": f"=Inputs!B2*(1+Inputs!$B$3)^($A{r}-1)" for r in range(3, 9)}
+    cells["B3"] = "=Inputs!B2*(1+Inputs!$B$3)^($A2-1)"
+    path = tmp_path / "w.xlsx"
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "S"
+    for ref, v in cells.items():
+        ws[ref] = v
+    wb.create_sheet("Inputs")
+    wb["Inputs"]["B2"], wb["Inputs"]["B3"] = 100, 0.05
+    wb.save(path)
+    f = found(path)[("B3", "inconsistent_formula")]
+    assert f.confidence == "high" and f.suggestion.endswith("=Inputs!B2*(1+Inputs!$B$3)^($A3-1)")
+
+
+def test_hand_written_running_balance_catches_a_flipped_sign(tmp_path):
+    # ws021: E4 = E3-SUM(C$4:C4), E5 = E4-SUM(C$5:C5), ... is not an Excel copy.
+    cells = {f"C{r}": 30 for r in range(3, 12)} | {"E3": 100}
+    cells |= {f"E{r}": f"=E{r - 1}-SUM(C${r}:C{r})" for r in range(4, 12)}
+    cells["E6"] = "=E5+SUM(C$6:C6)"
+    assert found(sheet(tmp_path, cells))[("E6", "inconsistent_formula")].confidence == "medium"
+
+
+def test_seed_of_a_hand_written_chain_is_not_inconsistent(tmp_path):
+    # ws041: B2 = Inputs!B3 starts B3 = B2*(1+Inputs!D3), B4 = B3*(1+Inputs!D3), ...
+    cells = {"B2": "=Inputs!B3"} | {f"B{r}": f"=B{r - 1}*(1+Inputs!D3)" for r in range(3, 7)}
+    path = tmp_path / "w.xlsx"
+    wb = Workbook()
+    wb.active.title = "S"
+    for ref, v in cells.items():
+        wb.active[ref] = v
+    wb.create_sheet("Inputs")
+    wb["Inputs"]["B3"], wb["Inputs"]["D3"] = 150, 0.1
+    wb.save(path)
+    assert [f for f in check(path) if f.rule == "inconsistent_formula"] == []
+
+
+def test_one_wrong_cell_beside_a_right_one_is_not_a_hand_written_pattern(tmp_path):
+    # A planted =C3*$B$2 above =C4*$B$3 looks like a two-row pattern; it must not
+    # make the correct cell next to it an alarm.
+    cells = {"B2": 0.1, "B3": 0.2} | {f"C{r}": 10 for r in range(2, 7)}
+    cells |= {f"F{r}": f"=C{r}*$B$3" for r in range(2, 7)}
+    cells["F3"] = "=C3*$B$2"
+    assert {c for c, rule in found(sheet(tmp_path, cells)) if rule == "inconsistent_formula"} == {"F3"}

@@ -1,0 +1,175 @@
+{
+ "title": "Data Pipeline Cost Analysis Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "data_ingestion_cost_per_gb"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "data_storage_cost_per_gb_per_month"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "data_processing_cost_per_gb"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "data_delivery_cost_per_gb"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "monthly_data_growth_percentage"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "average_monthly_days"
+    }
+   ]
+  },
+  {
+   "name": "Cost_Analysis",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Stage"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Data Volume (TB)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost per GB"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Ingestion"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Storage"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Processing"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Delivery"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Average Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "10"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B2*Inputs!$B$7/30"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B4*Inputs!$B$7/30"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B5"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!$B$6"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*C2*1024"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3*1024"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C4*1024"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*C5*1024"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D2:D5)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=AVERAGE(D2:D5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "data pipeline cost per TB processed across 4 stages",
+  "model": "qwen2.5:14b",
+  "seed": 14
+ }
+}

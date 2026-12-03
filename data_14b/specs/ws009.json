@@ -1,0 +1,425 @@
+{
+ "title": "Cloud GPU Training Cost Estimate",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "GPU Type"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Storage Cost Per GB Per Month"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Data Transfer Cost Per GB"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Training Time In Days"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "P3"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Do not fill"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Do not fill"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Do not fill"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Do not fill"
+    }
+   ]
+  },
+  {
+   "name": "Cost Estimate",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cloud GPU Training Cost Estimate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Model Size"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Training Time (days)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Training Hours"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B3*24"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total Training Cost"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B4*B5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Storage Cost Per GB"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Data Transfer Cost Per GB"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total Model Size (GB)"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "Do not fill"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Storage Cost"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "=B7*B9"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Data Transfer Cost"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "=B8*B9"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "=B6+B10+B11"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Model 1"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "10"
+    },
+    {
+     "ref": "C13",
+     "type": "number",
+     "value": "=B3"
+    },
+    {
+     "ref": "D13",
+     "type": "number",
+     "value": "=B4"
+    },
+    {
+     "ref": "E13",
+     "type": "number",
+     "value": "=B5"
+    },
+    {
+     "ref": "F13",
+     "type": "number",
+     "value": "=B6"
+    },
+    {
+     "ref": "G13",
+     "type": "number",
+     "value": "=B7"
+    },
+    {
+     "ref": "H13",
+     "type": "number",
+     "value": "=B8"
+    },
+    {
+     "ref": "I13",
+     "type": "number",
+     "value": "=B9"
+    },
+    {
+     "ref": "J13",
+     "type": "number",
+     "value": "=B10"
+    },
+    {
+     "ref": "K13",
+     "type": "number",
+     "value": "=B11"
+    },
+    {
+     "ref": "L13",
+     "type": "number",
+     "value": "=B12"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Model 2"
+    },
+    {
+     "ref": "B14",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "C14",
+     "type": "number",
+     "value": "=C13"
+    },
+    {
+     "ref": "D14",
+     "type": "number",
+     "value": "=D13"
+    },
+    {
+     "ref": "E14",
+     "type": "number",
+     "value": "=E13"
+    },
+    {
+     "ref": "F14",
+     "type": "number",
+     "value": "=F13"
+    },
+    {
+     "ref": "G14",
+     "type": "number",
+     "value": "=G13"
+    },
+    {
+     "ref": "H14",
+     "type": "number",
+     "value": "=H13"
+    },
+    {
+     "ref": "I14",
+     "type": "number",
+     "value": "=I13"
+    },
+    {
+     "ref": "J14",
+     "type": "number",
+     "value": "=J13"
+    },
+    {
+     "ref": "K14",
+     "type": "number",
+     "value": "=K13"
+    },
+    {
+     "ref": "L14",
+     "type": "number",
+     "value": "=L13"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Model 3"
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": "30"
+    },
+    {
+     "ref": "C15",
+     "type": "number",
+     "value": "=C13"
+    },
+    {
+     "ref": "D15",
+     "type": "number",
+     "value": "=D13"
+    },
+    {
+     "ref": "E15",
+     "type": "number",
+     "value": "=E13"
+    },
+    {
+     "ref": "F15",
+     "type": "number",
+     "value": "=F13"
+    },
+    {
+     "ref": "G15",
+     "type": "number",
+     "value": "=G13"
+    },
+    {
+     "ref": "H15",
+     "type": "number",
+     "value": "=H13"
+    },
+    {
+     "ref": "I15",
+     "type": "number",
+     "value": "=I13"
+    },
+    {
+     "ref": "J15",
+     "type": "number",
+     "value": "=J13"
+    },
+    {
+     "ref": "K15",
+     "type": "number",
+     "value": "=K13"
+    },
+    {
+     "ref": "L15",
+     "type": "number",
+     "value": "=L13"
+    },
+    {
+     "ref": "A16",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B16",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "C16",
+     "type": "number",
+     "value": "=SUM(C13:C15)"
+    },
+    {
+     "ref": "D16",
+     "type": "number",
+     "value": "=D13"
+    },
+    {
+     "ref": "E16",
+     "type": "number",
+     "value": "=SUM(E13:E15)"
+    },
+    {
+     "ref": "F16",
+     "type": "number",
+     "value": "=SUM(F13:F15)"
+    },
+    {
+     "ref": "G16",
+     "type": "number",
+     "value": "=G13"
+    },
+    {
+     "ref": "H16",
+     "type": "number",
+     "value": "=H13"
+    },
+    {
+     "ref": "I16",
+     "type": "number",
+     "value": "=SUM(I13:I15)"
+    },
+    {
+     "ref": "J16",
+     "type": "number",
+     "value": "=SUM(J13:J15)"
+    },
+    {
+     "ref": "K16",
+     "type": "number",
+     "value": "=SUM(K13:K15)"
+    },
+    {
+     "ref": "L16",
+     "type": "number",
+     "value": "=SUM(L13:L15)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "cloud GPU training cost estimate for several model sizes",
+  "model": "qwen2.5:14b",
+  "seed": 9
+ }
+}
