@@ -109,3 +109,54 @@ the AI's findings to the rules'.
 Mistakes no reviewer flagged, found while labelling: ws024 row 11 (month 10
 has no formulas, so the 10-month total covers 9); ws041 E2 (a 5% rate summed
 with bug counts).
+
+## Full development run: five reviewers, 137 planted errors
+
+11 workbooks, 137 planted errors, labels on the 11 untouched workbooks.
+AI answers: 431 model calls, 0 unusable. Times on a laptop RTX 5050 (8 GB):
+the 7B reviews a workbook in about 3.6 s; the 14B hybrid needs a call only
+for workbooks with medium findings.
+
+| Reviewer | Caught | Caught (high only) | New alarms | Issues on untouched | Precision (labels) |
+|---|---|---|---|---|---|
+| rules | 80 (58%) | 62 (45%) | 3 | 8 | 8/8 |
+| **hybrid, qwen2.5:14b judges medium findings** | 70 (51%) | **70 (51%)** | 4 | 7 | 7/7 |
+| union, rules + qwen2.5:7b | **89 (65%)** | 71 (52%) | 77 | 15 | 10/15 (67%) |
+| ai alone, qwen2.5:7b | 40 (29%) | 40 (29%) | 96 | 9 | 4/9 (44%) |
+| judge-all, qwen2.5:7b judges every finding | 32 (23%) | 28 (20%) | 59 | 5 | 5/5 |
+
+Per error type, caught (high only):
+
+| Error type | Planted | rules | hybrid 14B | union | ai 7B | judge-all 7B |
+|---|---|---|---|---|---|---|
+| absolute_ref_lost | 10 | 9 (8) | 8 (8) | 9 (8) | 3 (3) | 2 (2) |
+| circular_ref | 8 | 8 (8) | 8 (8) | 8 (8) | 4 (4) | 8 (8) |
+| hardcoded_value | 22 | 13 (13) | 13 (13) | 14 (14) | 4 (4) | 6 (6) |
+| range_off_by_one | 19 | 14 (14) | 14 (14) | 15 (15) | 6 (6) | 4 (4) |
+| sign_error | 18 | 11 (4) | 10 (10) | 13 (6) | 9 (9) | 3 (2) |
+| unit_mismatch | 20 | 3 (3) | 3 (3) | 4 (4) | 2 (2) | 0 (0) |
+| wrong_cross_sheet_ref | 20 | 12 (12) | 12 (12) | 13 (13) | 3 (3) | 6 (6) |
+| wrong_function | 20 | 10 (0) | 2 (2) | 13 (3) | 9 (9) | 3 (0) |
+
+Findings:
+
+1. **The 14B hybrid is the most trustworthy reviewer.** Everything it keeps is
+   high confidence, with 4 new alarms and no labelled false alarms. It confirmed
+   sign errors the rules rated medium (high-confidence sign catches 4 → 10), but
+   called 8 of 10 wrong-function catches intended: MAX next to SUM reads as a choice.
+2. **Model size decides whether the AI can judge.** The 7B called 80% of rule
+   findings intended and flipped verdicts between near-identical workbooks
+   (59 new alarms); the 14B, given only medium findings, did neither.
+3. **The 7B alone is a noisy finder** (96 new alarms for 40 catches), but it finds
+   sign and function errors without any rules, and the ws017 rate mistake no rule sees.
+4. **Union finds the most** (65%) at 77 new alarms. Choosing between union and the
+   14B hybrid is a recall-versus-reviewer-time decision.
+5. **Suggested fixes from the 7B were wrong in nearly every labelled case**, twice
+   in a way that would add a planted error type (lost `$`, a circular range).
+
+Caveats: this is the development set, used to tune the rules and the no-change
+filter. The three rule fixes made after hand labelling removed all labelled false
+alarms but cost 3 planted catches here (83 → 80: one sign error, two wrong
+functions) though none on the fixtures. GPU inference is not fully repeatable at
+temperature 0 (one 7B answer aborted once and succeeded on rerun). Final numbers
+come from the held-out set.

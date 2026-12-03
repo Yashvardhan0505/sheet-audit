@@ -15,7 +15,7 @@ catches.
 |---|---|---|
 | 1 | Generate spreadsheets, plant errors with ground truth | **done** |
 | 2 | Rules-based checker and scoring | **done**; first real numbers in [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md) |
-| 3 | AI reviewer, hybrid reviewer, hand labels | **built**; runs in progress |
+| 3 | AI reviewer, hybrid reviewer, hand labels | **done** on the development set: [results](results/dev-set-v2.0.0.md) |
 | 4 | Evaluation, results site | |
 
 ## How it works
@@ -90,7 +90,24 @@ is what the AI reviewer (week 3) will be tested on.
 These numbers are optimistic: the same person wrote the fixtures and the
 rules. The real measurement is on the generated corpus.
 
-## Three reviewers
+## Results so far (development set)
+
+137 planted errors in 11 AI-generated workbooks; precision from hand labels of
+what each reviewer flags on the untouched workbooks.
+
+| Reviewer | Caught | Caught (high only) | New alarms | Precision |
+|---|---|---|---|---|
+| rules | 58% | 45% | 3 | 8/8 |
+| **hybrid (qwen2.5:14b judges medium findings)** | 51% | **51%** | 4 | 7/7 |
+| union (rules + qwen2.5:7b) | **65%** | 52% | 77 | 67% |
+| ai alone (qwen2.5:7b) | 29% | 29% | 96 | 44% |
+
+At least 6 of the 11 workbooks whose formulas all compute give wrong numbers
+anyway (an empty growth rate, a forecast that is all zeros, a vendor priced at
+$0). Details and caveats: [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md).
+Final numbers will come from a held-out set.
+
+## Reviewers
 
 | Reviewer | How it works | Cost |
 |---|---|---|
