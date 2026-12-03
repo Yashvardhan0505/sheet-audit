@@ -1,0 +1,15 @@
+[project]
+name = "sheet-audit"
+version = "0.1.0"
+description = "Rules-based and AI review of AI-generated spreadsheets"
+readme = "README.md"
+license = "MIT"
+# pycel uses ast.Str, which Python 3.14 removed
+requires-python = ">=3.10,<3.14"
+dependencies = ["openpyxl>=3.1", "pycel>=1.0b30", "anthropic>=2.16"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+filterwarnings = ["ignore::DeprecationWarning"]

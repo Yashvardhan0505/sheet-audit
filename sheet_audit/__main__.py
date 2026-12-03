@@ -1,0 +1,27 @@
+import argparse
+from pathlib import Path
+
+from .generate import build_all, generate
+from .inject import inject_dir
+
+p = argparse.ArgumentParser(prog="sheet_audit")
+p.add_argument("--data", type=Path, default=Path("data"))
+sub = p.add_subparsers(dest="cmd", required=True)
+g = sub.add_parser("generate", help="ask Claude for spreadsheet specs, then build them")
+g.add_argument("--limit", type=int, help="only the first N topics")
+sub.add_parser("build", help="rebuild data/clean/*.xlsx from data/specs/*.json")
+i = sub.add_parser("inject", help="plant errors into data/clean, write data/injected")
+i.add_argument("--per-type", type=int, default=2)
+i.add_argument("--seed", type=int, default=0)
+args = p.parse_args()
+
+if args.cmd == "generate":
+    generate(args.data, args.limit)
+elif args.cmd == "build":
+    build_all(args.data / "specs", args.data / "clean")
+elif args.cmd == "inject":
+    recs = inject_dir(args.data / "clean", args.data / "injected", args.per_type, args.seed)
+    by_type = {}
+    for r in recs:
+        by_type[r["type"]] = by_type.get(r["type"], 0) + 1
+    print(f"{len(recs)} injected errors: {by_type}")

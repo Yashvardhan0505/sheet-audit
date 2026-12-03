@@ -1,0 +1,6 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# rebuilt from data/specs by `python -m sheet_audit build` / `inject`
+data/clean/*.xlsx
+data/injected/

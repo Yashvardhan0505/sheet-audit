@@ -1,0 +1,340 @@
+{
+ "title": "Monthly cloud cost estimate (hand-written test fixture)",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumption"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "vCPU hourly rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.048"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Storage per GB-month"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.023"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Hours per month"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "730"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Committed-use discount"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.1"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Egress per GB"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.09"
+    }
+   ]
+  },
+  {
+   "name": "Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Service"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "vCPUs"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Storage GB"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Egress GB"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Compute"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Storage"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Egress"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "web"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "8"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "200"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "1500"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=B2*Inputs!$B$2*Inputs!$B$4"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=C2*Inputs!$B$3"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=D2*Inputs!B6"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=E2+F2+G2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "api"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "16"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "800"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3*Inputs!$B$2*Inputs!$B$4"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=C3*Inputs!$B$3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=D3*Inputs!B6"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=E3+F3+G3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "worker"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "32"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4*Inputs!$B$2*Inputs!$B$4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=C4*Inputs!$B$3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=D4*Inputs!B6"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=E4+F4+G4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "database"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "16"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "2000"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=B5*Inputs!$B$2*Inputs!$B$4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=C5*Inputs!$B$3"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=D5*Inputs!B6"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=E5+F5+G5"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(E2:E5)"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(F2:F5)"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=SUM(G2:G5)"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=SUM(H2:H5)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Discount"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=H6*Inputs!B5"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Net monthly total"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=H6-H7"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Average per service"
+    },
+    {
+     "ref": "H9",
+     "type": "formula",
+     "value": "=AVERAGE(H2:H5)"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Most expensive service"
+    },
+    {
+     "ref": "H10",
+     "type": "formula",
+     "value": "=MAX(H2:H5)"
+    }
+   ]
+  }
+ ]
+}
