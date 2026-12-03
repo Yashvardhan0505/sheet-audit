@@ -25,7 +25,7 @@ from openpyxl import load_workbook
 
 from openpyxl.utils.cell import column_index_from_string, coordinate_from_string
 
-from .check import Finding, check, grouped
+from .check import Finding, _canon, check, grouped
 from .spec import evaluate, snapshot
 
 DEFAULT_REVIEW_MODEL = "qwen2.5:7b"
@@ -212,6 +212,18 @@ def _parse_cell(text, sheets: list[str], grid_cells: set) -> tuple[str, str] | N
     return None  # a cell that does not exist cannot hold the mistake
 
 
+def _fix_is_no_change(fix, current) -> bool:
+    """The model flagged a cell, then proposed the formula already in it (a small
+    model's most common false alarm on the development set: 10 of 16 issues)."""
+    if not isinstance(fix, str) or not isinstance(current, str) or not current.startswith("="):
+        return False
+    m = re.search(r"=\s*[^=\s].*", fix)
+    if not m:
+        return False
+    proposed = m.group(0).strip().rstrip(".").strip("`'\" ")
+    return _canon(proposed) == _canon(current)
+
+
 def _items(answer, key: str) -> list[dict]:
     """answer[key] as a list of dicts, whatever shape the model actually returned."""
     items = answer.get(key) if isinstance(answer, dict) else None
@@ -228,9 +240,10 @@ def ai_review(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | 
     wb = load_workbook(path)
     cells = set(snapshot(wb))
     out, seen = [], set()
+    grid = snapshot(wb)
     for item in _items(answer, "findings"):
         where = _parse_cell(item.get("cell"), wb.sheetnames, cells)
-        if where is None or where in seen:
+        if where is None or where in seen or _fix_is_no_change(item.get("fix"), grid.get(where)):
             continue
         seen.add(where)
         out.append(Finding("ai", *where, str(item.get("problem", "")), str(item.get("fix", "")),

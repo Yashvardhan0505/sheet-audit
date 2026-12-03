@@ -66,7 +66,7 @@ def run(data: Path, reviewer, ask=input, show=print) -> int:
         show(context(path, f.sheet, f.cell))
         while True:
             try:
-                answer = ask("> ").strip()
+                answer = ask("> ").strip().lstrip("> ").strip()  # a pasted prompt marker
             except (EOFError, KeyboardInterrupt):
                 answer = "q"
             key, _, note = answer.partition(" ")

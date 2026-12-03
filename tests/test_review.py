@@ -251,3 +251,21 @@ def test_union_adds_ai_findings_on_cells_the_rules_missed(book, monkeypatch):
         {"cell": "Inputs!B5", "problem": "10% looks high", "fix": "", "confidence": "medium"}]}))
     found = [(f.cell, f.rule) for f in rv.union(book, "m")]
     assert found == [("E4", "hardcoded_number"), ("B5", "ai")]
+
+
+def test_a_fix_that_repeats_the_formula_is_not_a_finding(book, monkeypatch):
+    monkeypatch.setattr(rv.ollama, "chat", FakeOllama({"findings": [
+        {"cell": "Costs!F2", "problem": "should reference the input", "fix": "Change to =C2*Inputs!$B$3", "confidence": "high"},
+        {"cell": "Costs!H9", "problem": "p", "fix": "=average(H2:H5).", "confidence": "high"},
+        {"cell": "Costs!H6", "problem": "misses a row", "fix": "=SUM(H2:H6)", "confidence": "high"},
+        {"cell": "Costs!B2", "problem": "typed", "fix": "=B3", "confidence": "high"},
+    ]}))
+    # F2 and H9 already hold the 'fix'; H6 is a real proposal; B2 holds a number
+    assert [f.cell for f in rv.ai_review(book, "m")] == ["H6", "B2"]
+
+
+def test_label_ignores_a_pasted_prompt_marker(book, tmp_path):
+    _planted(tmp_path, book)
+    flagged = [Finding("ai", "Costs", "H9", "average misses a row")]
+    label_run(tmp_path, lambda p: flagged, ask=lambda _: "> f fine", show=lambda _: None)
+    assert load_labels(tmp_path / "labels.jsonl")[("cloud.xlsx", "Costs", "H9", "ai")] == "false_alarm"

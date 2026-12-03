@@ -89,3 +89,23 @@ A series' first formula reading its seed from elsewhere (ws024) is also exempt n
 Changed after this trial: the hybrid now asks the model only about medium
 findings (`judge-all` keeps the first design for comparison), and `union` adds
 the AI's findings to the rules'.
+
+## Hand labels of the AI's findings (qwen2.5:7b, untouched workbooks in the trial)
+
+16 issues the AI raised on cells the rules did not flag:
+
+| Verdict | Count | Examples |
+|---|---|---|
+| Real mistake | 2 | ws017 F2, G2: "costs" multiply by `$D$3` / `$C$3`, February's MTTR and incident count, as if they were hourly rates. The rules miss this: every row is wrong the same way |
+| False alarm: the "fix" is the formula already there | 10 | ws025 F2–F7, ws017 D2/E2, ws019 C2, ws002 F9 |
+| False alarm: the fix would add an error | 2 | remove `$` from fixed inputs (ws002 B2); `AVERAGE(B6:B16)` in B16, a circular reference (ws024) |
+| False alarm / judgement call | 2 | ws004 E5 (assumes a running total), ws024 B12 |
+
+- Precision of the AI's own findings: 2 of 16 (13%).
+- Where it was right, its fixes were wrong too (`$B$2` is the text "Jan").
+- Changed after labelling: a finding whose proposed fix equals the current
+  formula is dropped (removes 10 of the 14 false alarms, no real ones).
+
+Mistakes no reviewer flagged, found while labelling: ws024 row 11 (month 10
+has no formulas, so the 10-month total covers 9); ws041 E2 (a 5% rate summed
+with bug counts).
