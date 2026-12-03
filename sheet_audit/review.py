@@ -3,9 +3,11 @@
 - ai_review:  the model reads the whole workbook (formulas and computed values)
               and lists the cells it thinks are wrong. No rules involved.
 - hybrid:     the rules find candidates; the model reads the workbook and judges
-              each one a mistake or intended. Facts (a cycle, a formula that does
-              not compute) skip the model. Mistakes become high confidence,
-              intended ones are dropped.
+              the medium-confidence ones a mistake or intended. Mistakes become
+              high confidence, intended ones are dropped. High-confidence findings
+              and facts (a cycle, a formula that does not compute) skip the model.
+- judge-all:  the first hybrid: the model judges every rule finding.
+- union:      rules plus AI findings on cells the rules did not flag.
 
 Model answers are cached in <data>/reviews/<model>/<mode>/, keyed by a hash of
 the workbook, so an interrupted run resumes and `score` can be rerun for free.
@@ -236,10 +238,19 @@ def ai_review(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | 
     return out
 
 
-def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None) -> list[Finding]:
-    """Rule findings, each confirmed or dropped by the model."""
+def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None,
+           judge: str = "medium") -> list[Finding]:
+    """Rule findings, confirmed or dropped by the model.
+
+    judge="medium": the model judges only the medium-confidence findings; high
+    ones are kept as they are. judge="all": it judges every finding (version 1;
+    on the development set a 7B model called 80% of them intended, real ones
+    included, so this lost half of what the rules caught)."""
     findings = check(path)
     issues = _merge_by_cell(grouped([f for f in findings if f.rule not in FACT_RULES]))
+    if judge == "medium":
+        issues = [g for g in issues if all(f.confidence == "medium" for f in g)]
+    judged = {id(f) for g in issues for f in g}
     if not issues:
         return findings
     lines = []
@@ -249,7 +260,7 @@ def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | Non
         lines.append(f"{i}. {where}: " + "; ".join(dict.fromkeys(f.message for f in g)))
     candidates = "\n".join(lines)
     text = render_workbook(path)
-    answer = Cache(cache_root, model, "hybrid").get(
+    answer = Cache(cache_root, model, "hybrid" if judge == "all" else "hybrid-medium").get(
         path, _key(path, model, VERDICT_PROMPT, candidates),
         lambda: _ask(model, VERDICT_PROMPT.format(workbook=text, candidates=candidates), VERDICT_SCHEMA))
     verdicts = {}
@@ -261,7 +272,7 @@ def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | Non
         verdict = str(v.get("verdict", "")).strip().lower()
         if verdict in {"mistake", "intended"}:
             verdicts.setdefault(i, {"verdict": verdict, "reason": str(v.get("reason", ""))})
-    out = [f for f in findings if f.rule in FACT_RULES]
+    out = [f for f in findings if id(f) not in judged]
     for i, g in enumerate(issues):
         v = verdicts.get(i)
         for f in g:
@@ -288,7 +299,14 @@ def _merge_by_cell(groups: list[list[Finding]]) -> list[list[Finding]]:
     return merged
 
 
-REVIEWERS = ("rules", "ai", "hybrid")
+def union(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None) -> list[Finding]:
+    """Everything the rules find, plus what the AI finds on cells the rules did not flag."""
+    findings = check(path)
+    flagged = {(f.sheet, f.cell) for f in findings}
+    return findings + [f for f in ai_review(path, model, cache_root) if (f.sheet, f.cell) not in flagged]
+
+
+REVIEWERS = ("rules", "ai", "hybrid", "judge-all", "union")
 
 
 def make_reviewer(name: str, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None):
@@ -297,5 +315,9 @@ def make_reviewer(name: str, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path
     if name == "ai":
         return lambda p: ai_review(p, model, cache_root)
     if name == "hybrid":
-        return lambda p: hybrid(p, model, cache_root)
+        return lambda p: hybrid(p, model, cache_root, judge="medium")
+    if name == "judge-all":
+        return lambda p: hybrid(p, model, cache_root, judge="all")
+    if name == "union":
+        return lambda p: union(p, model, cache_root)
     raise ValueError(f"unknown reviewer {name!r}; choose from {REVIEWERS}")

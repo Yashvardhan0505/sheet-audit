@@ -81,11 +81,11 @@ def test_hybrid_confirms_or_drops_rule_findings(book, monkeypatch, tmp_path):
         {"id": 1, "reason": "first three only on purpose", "verdict": "intended"},
     ]})
     monkeypatch.setattr(rv.ollama, "chat", fake)
-    found = {(f.cell, f.rule): f.confidence for f in rv.hybrid(book, "m", tmp_path / "reviews")}
+    found = {(f.cell, f.rule): f.confidence for f in rv.hybrid(book, "m", tmp_path / "reviews", judge="all")}
     assert found == {("H11", "circular_ref"): "high", ("E4", "hardcoded_number"): "high",
                      ("H9", "range_omits_cell"): "low"}
     assert "H11" not in fake.prompts[0].split("flagged these cells:")[1]
-    text = report(book, rv.hybrid(book, "m", tmp_path / "reviews"))
+    text = report(book, rv.hybrid(book, "m", tmp_path / "reviews", judge="all"))
     assert "judged intended and dropped: Costs!H9" in text and "2 issue(s) found" in text
 
 
@@ -95,7 +95,7 @@ def test_hybrid_judges_a_cell_flagged_by_two_rules_once(book, monkeypatch):
     wb.save(book)
     fake = FakeOllama({"verdicts": [{"id": 0, "reason": "misses E5", "verdict": "mistake"}]})
     monkeypatch.setattr(rv.ollama, "chat", fake)
-    found = rv.hybrid(book, "m")
+    found = rv.hybrid(book, "m", judge="all")
     assert {f.rule for f in found} == {"range_omits_cell", "inconsistent_formula"}
     assert {f.confidence for f in found} == {"high"}
     assert "\n0. Costs!E6: " in fake.prompts[0] and "\n1. " not in fake.prompts[0]
@@ -140,7 +140,7 @@ def test_score_ignores_findings_judged_intended(book, tmp_path):
     result = score(clean, injected, reviewer, progress=seen.append)
     assert result["by_type"]["t0"]["caught"] == 1 and result["by_type"]["t0"]["n"] == 2
     assert len(seen) == 5 and seen[0] == "[1/5] cloud.xlsx"
-    labels = {("cloud.xlsx", "Costs", "A2"): "mistake"}
+    labels = {("cloud.xlsx", "Costs", "A2", "x"): "mistake"}
     assert precision(result["clean_findings"], labels) == {"mistake": 1, "false_alarm": 0, None: 0}
     text = format_score(result, labels)
     assert "2 finding(s), 1 issue(s)" in text and "1 real mistake(s), 0 false alarm(s)" in text
@@ -157,11 +157,12 @@ def test_label_writes_one_line_per_cell_and_resumes(book, tmp_path):
     assert label_run(tmp_path, lambda p: flagged, ask=lambda _: next(answers), show=shown.append) == 1
     assert any('E2: =B2*Inputs!$B$2*Inputs!$B$4 -> 280.32' in s for s in shown)
     labels = load_labels(tmp_path / "labels.jsonl")
-    assert labels == {("cloud.xlsx", "Costs", "E2"): "mistake", ("cloud.xlsx", "Costs", "E3"): "mistake"}
+    assert labels == {("cloud.xlsx", "Costs", "E2", "ref_to_empty"): "mistake",
+                      ("cloud.xlsx", "Costs", "E3", "ref_to_empty"): "mistake"}
     # next time only the skipped issue is asked about
     answers = iter(["f"])
     label_run(tmp_path, lambda p: flagged, ask=lambda _: next(answers), show=shown.append)
-    assert load_labels(tmp_path / "labels.jsonl")[("cloud.xlsx", "Costs", "H9")] == "false_alarm"
+    assert load_labels(tmp_path / "labels.jsonl")[("cloud.xlsx", "Costs", "H9", "ai")] == "false_alarm"
     assert label_run(tmp_path, lambda p: flagged, ask=lambda _: "q", show=shown.append) == 0
 
 
@@ -196,7 +197,7 @@ def test_verdicts_are_read_leniently_and_unknown_ones_keep_the_rule_finding(book
 
     def run(verdicts):
         monkeypatch.setattr(rv.ollama, "chat", FakeOllama({"verdicts": verdicts}))
-        return {f.cell: f.confidence for f in rv.hybrid(book, "m")}
+        return {f.cell: f.confidence for f in rv.hybrid(book, "m", judge="all")}
 
     # "Mistake" with a capital once counted as intended and dropped a real finding
     assert run([{"id": "0", "reason": "", "verdict": "Mistake"}, {"id": 1.0, "reason": "", "verdict": "INTENDED"}]) \
@@ -213,3 +214,40 @@ def test_unusable_answers_are_counted(book, monkeypatch, tmp_path):
         book.write_bytes(book.read_bytes())
         (tmp_path / "m" / "ai" / "cloud.json").rename(tmp_path / "m" / "ai" / f"answer{len(content)}.json")
     assert rv.unusable_answers(tmp_path, "m", "ai") == (1, 2)
+
+
+def test_one_cell_can_be_a_mistake_for_one_check_and_a_false_alarm_for_another(book, tmp_path):
+    clean, _ = _planted(tmp_path, book)
+    flagged = [Finding("inconsistent_formula", "Inputs", "B6", "differs from the pattern"),
+               Finding("ref_to_empty", "Inputs", "B6", "reads B2", group="Inputs!B2")]
+    answers = iter(["f series start", "m start value missing"])
+    label_run(tmp_path, lambda p: flagged, ask=lambda _: next(answers), show=lambda _: None)
+    labels = load_labels(tmp_path / "labels.jsonl")
+    assert labels[("cloud.xlsx", "Inputs", "B6", "inconsistent_formula")] == "false_alarm"
+    assert labels[("cloud.xlsx", "Inputs", "B6", "ref_to_empty")] == "mistake"
+    assert precision({"cloud.xlsx": flagged}, labels) == {"mistake": 1, "false_alarm": 1, None: 0}
+
+
+def test_hybrid_asks_only_about_medium_findings(book, monkeypatch):
+    wb = load_workbook(book)
+    wb["Costs"]["E4"] = 1121.28            # hardcoded_number: high, kept without asking
+    wb["Costs"]["H3"] = "=E3+F3-G3"        # sign flip: inconsistent, medium -> asked
+    wb.save(book)
+    fake = FakeOllama({"verdicts": [{"id": 0, "reason": "", "verdict": "intended"}]})
+    monkeypatch.setattr(rv.ollama, "chat", fake)
+    found = {(f.cell, f.rule): f.confidence for f in rv.hybrid(book, "m")}
+    assert found[("E4", "hardcoded_number")] == "high"
+    assert found[("H3", "inconsistent_formula")] == "low"
+    asked = fake.prompts[0].split("flagged these cells:")[1]
+    assert "H3" in asked and "E4" not in asked
+
+
+def test_union_adds_ai_findings_on_cells_the_rules_missed(book, monkeypatch):
+    wb = load_workbook(book)
+    wb["Costs"]["E4"] = 1121.28
+    wb.save(book)
+    monkeypatch.setattr(rv.ollama, "chat", FakeOllama({"findings": [
+        {"cell": "Costs!E4", "problem": "typed", "fix": "", "confidence": "high"},
+        {"cell": "Inputs!B5", "problem": "10% looks high", "fix": "", "confidence": "medium"}]}))
+    found = [(f.cell, f.rule) for f in rv.union(book, "m")]
+    assert found == [("E4", "hardcoded_number"), ("B5", "ai")]

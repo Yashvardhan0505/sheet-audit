@@ -81,7 +81,8 @@ else:
             print(format_score(result, load_labels(args.data / "labels.jsonl")))
             if slow:
                 from .review import unusable_answers
-                bad, n = unusable_answers(args.data / "reviews", args.model, args.reviewer)
+                mode = {"judge-all": "hybrid", "hybrid": "hybrid-medium", "union": "ai"}.get(args.reviewer, args.reviewer)
+                bad, n = unusable_answers(args.data / "reviews", args.model, mode)
                 print(f"Model answers that could not be used (cut off, invalid JSON, wrong shape): {bad} of {n}"
                       + (" - those workbooks count as 'nothing found'" if bad else ""))
             if args.misses:

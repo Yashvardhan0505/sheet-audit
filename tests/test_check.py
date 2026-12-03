@@ -166,3 +166,44 @@ def test_report_groups_one_empty_input_read_by_many_formulas(tmp_path):
     text = report(path, findings)
     assert "1 issue(s) found, in 4 cell(s)." in text
     assert "S!D1 is empty but 4 formulas read it" in text
+
+
+# ---- false alarms found by hand-labelling the development set ---------------
+
+def test_edge_row_matching_its_column_is_not_inconsistent(tmp_path):
+    # ws002: D = B+C, E = D*rate, F = D+E. E2 (first row) was compared with its
+    # left/right neighbours, which share a pattern of their own, and flagged.
+    cells = {"A1": 0.1}
+    for r in range(2, 8):
+        cells.update({f"B{r}": 100, f"C{r}": 20, f"D{r}": f"=B{r}+C{r}", f"E{r}": f"=D{r}*$A$1", f"F{r}": f"=D{r}+E{r}"})
+    assert [f for f in check(sheet(tmp_path, cells)) if f.rule == "inconsistent_formula"] == []
+
+
+def test_edge_row_that_breaks_its_column_is_still_inconsistent(tmp_path):
+    cells = {"A1": 0.1}
+    for r in range(2, 8):
+        cells.update({f"B{r}": 100, f"C{r}": 20, f"D{r}": f"=B{r}+C{r}", f"E{r}": f"=D{r}*$A$1", f"F{r}": f"=D{r}+E{r}"})
+    cells["E7"] = "=D6*$A$1"  # last row reads the row above: a real slip
+    assert ("E7", "inconsistent_formula") in found(sheet(tmp_path, cells))
+
+
+def test_first_formula_of_a_series_is_not_inconsistent(tmp_path):
+    # ws024: B6 = B2*(1+B$3) starts the series; B7 = B6*(1+B$3) builds on it.
+    cells = {"B2": 100, "B3": 0.05, "B6": "=B2*(1+B$3)", "B7": "=B6*(1+B$3)", "B8": "=B7*(1+B$3)", "B9": "=B8*(1+B$3)"}
+    assert [f for f in check(sheet(tmp_path, cells)) if f.rule == "inconsistent_formula"] == []
+
+
+def test_total_of_the_column_above_is_not_inconsistent(tmp_path):
+    # ws040: F3 = SUM(B3:E3), F4 = SUM(B4:E4), then the Total row F5 = SUM(F3:F4).
+    cells = {"A5": "Total"}
+    for r in (3, 4):
+        cells.update({f"{c}{r}": 10 for c in "BCDE"} | {f"F{r}": f"=SUM(B{r}:E{r})"})
+    cells["F5"] = "=SUM(F3:F4)"
+    assert [f for f in check(sheet(tmp_path, cells)) if f.rule == "inconsistent_formula"] == []
+
+
+def test_off_by_one_row_is_still_caught_at_a_series_start(tmp_path):
+    # ws004: E3 = SUM(D2:D2) among E4 = SUM(D4:D4), E5 = SUM(D5:D5): a real slip.
+    cells = {f"D{r}": r * 10 for r in range(2, 7)} | {f"E{r}": f"=SUM(D{r}:D{r})" for r in range(4, 7)}
+    cells["E3"] = "=SUM(D2:D2)"
+    assert ("E3", "inconsistent_formula") in found(sheet(tmp_path, cells))

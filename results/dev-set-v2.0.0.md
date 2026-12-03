@@ -46,3 +46,46 @@ So at least 3 of the 11 workbooks with no visible formula errors compute wrong n
 - `unit_mismatch` (3/20): inputs used by a single formula; nothing structural looks wrong.
 - Summary cells on another sheet (`=AVERAGE(OKRs!G2:G7)` → `G6`, `MAX` → `MIN`).
 - One-off formulas replaced by a number (`=B11+B13` → `1850.56`).
+
+## Hand labels (development set, rules v2.0.0 + one-cell range fix)
+
+12 issues on the untouched workbooks, labelled by hand: 8 real mistakes the
+generating model made, 3 false alarms, 1 a judgement call. The checker was right
+for the wrong reason twice (it flagged a pattern break; the real fault was
+elsewhere in the same formula).
+
+Real mistakes, all in workbooks where every formula computes:
+
+| Workbook | Mistake | Effect |
+|---|---|---|
+| ws004 | month 2 uses month 1's index (`$A2` in row 3), total reads the wrong row | month 2 repeats month 1; projection off by a month |
+| ws019 | Tool C's price reads an empty input | Tool C looks free in a vendor comparison |
+| ws021 | "inputs" `$B$5`, `$B$7`, `$B$9` point at the Sprint column | ideal burndown = 3 × 5; backlog starts at −23 |
+| ws024 | assumptions labelled but never filled in | the whole credit forecast is 0 |
+| ws024 | month 1 total uses current credits, not the forecast | month 1 computed unlike the rest |
+| ws041 | growth rate reads an empty input; a 5% rate counted as "Low Bugs" | 0% growth; a rate added to bug counts |
+
+False alarms, each fixed after labelling (rules unchanged on 455 planted errors
+over 4 seeds): an edge row compared across the row instead of down its column
+(ws002 ×2), and a Total row compared with the row formulas above it (ws040).
+A series' first formula reading its seed from elsewhere (ws024) is also exempt now.
+
+## AI reviewers, first trial (qwen2.5:7b, 16 planted errors, fixed sample)
+
+| Reviewer | Caught | Caught (high) | New alarms | Issues on untouched | Precision (labels) |
+|---|---|---|---|---|---|
+| rules | 6 (38%) | 3 (19%) | 0 | 11 | 73% |
+| judge-all hybrid | 3 (19%) | 2 (12%) | 12 | 10 | 70% |
+| ai alone | 3 (19%) | 3 (19%) | 16 | 18 | mostly unlabelled |
+
+- The model judged 40 of 50 rule findings "intended", real ones included, so the
+  judge-all hybrid lost half of what the rules caught.
+- Its verdicts were unstable: the 12 cells reading the empty growth rate in ws041
+  were "intended" in the original and "mistake" in a copy with one unrelated change.
+- 0 of 41 model answers were unusable (structured output held).
+- The AI alone caught 2 sign errors and 1 typed number, which the rules miss or
+  rate medium, at the cost of 16 alarms on other cells.
+
+Changed after this trial: the hybrid now asks the model only about medium
+findings (`judge-all` keeps the first design for comparison), and `union` adds
+the AI's findings to the rules'.

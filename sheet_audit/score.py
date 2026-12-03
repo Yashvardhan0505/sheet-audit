@@ -35,19 +35,21 @@ def load_records(injected_dir: Path, limit: int | None = None) -> list[dict]:
 
 
 def load_labels(path: Path) -> dict:
-    """(file, sheet, cell) -> "mistake" | "false_alarm"; later lines win."""
+    """(file, sheet, cell, check) -> "mistake" | "false_alarm"; later lines win.
+    Keyed by the check as well as the cell: one cell can hold a real mistake
+    for one check (it reads an empty input) and a false alarm for another."""
     labels = {}
     if path.exists():
         for line in path.read_text().splitlines():
             if line.strip():
                 x = json.loads(line)
-                labels[(x["file"], x["sheet"], x["cell"])] = x["label"]
+                labels[(x["file"], x["sheet"], x["cell"], x["rule"])] = x["label"]
     return labels
 
 
 def issue_label(source: str, group, labels: dict) -> str | None:
     """One mistake copied to several cells is one issue: real if any cell is."""
-    got = {labels.get((source, f.sheet, f.cell)) for f in group} - {None}
+    got = {labels.get((source, f.sheet, f.cell, f.rule)) for f in group} - {None}
     if "mistake" in got:
         return "mistake"
     return "false_alarm" if got else None

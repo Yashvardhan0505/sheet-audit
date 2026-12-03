@@ -5,7 +5,8 @@ how errors are planted, so its results on planted errors are a fair test:
 
 - circular_ref         a formula depends on itself, directly or through other cells
 - eval_error           a formula fails to compute (root causes only, not knock-on failures)
-- inconsistent_formula a formula breaks the pattern its neighbours share when copied
+- inconsistent_formula a formula breaks the pattern its neighbours share when copied (not a
+                       series' first formula, nor a total of the column above it)
 - hardcoded_number     a typed number sits where its neighbours have a copied formula
 - range_omits_cell     SUM/AVERAGE/... stops one short of a value next to its range
 - ref_to_empty         a formula reads an empty cell, which silently counts as 0
@@ -173,8 +174,53 @@ def eval_errors(book: Book, wb, skip):
                           "Check the cells it reads: " + "; ".join(x["details"]) if x["details"] else "")
 
 
+def _matches_an_adjacent_formula(book: Book, sheet, coord, f) -> bool:
+    """The cell is a copy of the formula above, below, left or right of it."""
+    for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+        n = book.formula_at(sheet, _offset(coord, dr, dc))
+        if n and _same_pattern(n[1], n[0], f, coord):
+            return True
+    return False
+
+
+def _total_of_column_above(sheet, coord, f) -> bool:
+    """=SUM(F3:F4) in F5: an aggregate of the block directly above it."""
+    refs = list(_refs(f, sheet))
+    if len(refs) != 1 or refs[0][2] is None or refs[0][0] != sheet or "AGG" not in _families(f):
+        return False
+    c1, r1, c2, r2 = area_bounds(refs[0][1], refs[0][2])
+    here_r, here_c = _rc(coord)
+    return c1 == c2 == here_c and r1 < r2 == here_r - 1
+
+
+def _starts_the_series(sheet, coord, f, n1, expected) -> bool:
+    """B6 = B2*(1+B$3) under B7 = B6*(1+B$3): the first formula of a chain reads
+    its seed from elsewhere. Exempt only when the one difference is the reference
+    the next formula uses to point back at this cell."""
+    got, want, nxt = (_tokens(x) for x in (f, expected, n1[1]))
+    got, want, nxt = ([t for t in x if t.type != "WHITE-SPACE"] for x in (got, want, nxt))
+    if not len(got) == len(want) == len(nxt):
+        return False
+    diff = [i for i, (a, b) in enumerate(zip(got, want)) if a.value.upper() != b.value.upper()]
+    if not diff:
+        return False
+    for i in diff:
+        t = nxt[i]
+        if not is_ref(t):
+            return False
+        m = REF_RE.match(t.value)
+        target = (m.group("sheet") or sheet).strip("'")
+        if m.group("b") or target != sheet or m.group("a").replace("$", "") != coord:
+            return False
+    return True
+
+
 def inconsistent_formulas(book: Book):
     for sheet, coord, f in book.formulas():
+        # Part of a copied block already: an edge row compared across the row
+        # with neighbours of another pattern.
+        if _matches_an_adjacent_formula(book, sheet, coord, f):
+            continue
         for kind, n1, _ in book.pattern_neighbours(sheet, coord):
             # From one side only, compare like with like: a total row under a
             # block of row formulas is a different formula, not a broken copy.
@@ -182,6 +228,13 @@ def inconsistent_formulas(book: Book):
                 continue
             if not _same_pattern(n1[1], n1[0], f, coord):
                 expected = _copy(n1[1], n1[0], coord)
+                if kind == "one_side" and _starts_the_series(sheet, coord, f, n1, expected):
+                    break
+                # A total row under row formulas (F5 = SUM(F3:F4) under F4 = SUM(B4:E4))
+                # is a different formula. Compared with the totals beside it, it is not.
+                if (kind == "one_side" and _rc(n1[0])[1] == _rc(coord)[1]
+                        and _total_of_column_above(sheet, coord, f)):
+                    break
                 # Only references differ: almost always a slip. A different function
                 # or operator may be intended (MAX for a peak next to SUM for a cost).
                 refs_only = _shape(expected) == _shape(f)

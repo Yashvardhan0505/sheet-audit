@@ -96,9 +96,11 @@ rules. The real measurement is on the generated corpus.
 |---|---|---|
 | `rules` | the checks above | instant |
 | `ai` | a local model reads the whole workbook (each row as `REF: value`, formulas with the value they compute) and lists the cells it thinks are wrong | one model call per workbook |
-| `hybrid` | the rules find candidates; the model reads the workbook and judges each one **mistake** or **intended**. Mistakes become high confidence, intended ones are dropped. A cycle or a formula that fails to compute is a fact and skips the model | one shorter call per workbook with findings |
+| `hybrid` | the rules find candidates. High-confidence ones are kept; the model reads the workbook and judges each **medium** one a mistake (kept, raised to high) or intended (dropped). A cycle or a formula that fails to compute is a fact and skips the model | one shorter call per workbook with medium findings |
+| `judge-all` | the first hybrid: the model judges every rule finding. Kept for comparison: a 7B model called 80% of findings intended, real ones included | one call per workbook with findings |
+| `union` | the rules, plus what the AI flags on cells the rules did not | reuses the `ai` answers |
 
-All three are scored the same way, on the same planted errors. Model answers
+All are scored the same way, on the same planted errors. Model answers
 are cached in `data/reviews/<model>/<reviewer>/`, keyed by a hash of the
 workbook and the prompt, so an interrupted run resumes and rescoring is free.
 The model runs at temperature 0 with a fixed seed.
@@ -108,8 +110,10 @@ The model runs at temperature 0 with a fixed seed.
 A finding on a workbook nobody planted an error in is either a false alarm or
 a mistake the generating model made by itself. `label` shows each one with the
 rows around it and asks: **m** real mistake, **f** false alarm, **s** skip,
-**q** quit. Labels are saved per cell in `data/labels.jsonl`, so the rules and
-the AI share them, and `score` then reports each reviewer's precision.
+**q** quit. The question is whether the formula *in that cell* is wrong: a correct
+formula that shows 0 because an input is empty is a false alarm for that cell;
+the empty input is the mistake, and it counts once. Labels are saved per issue
+(cell and check) in `data/labels.jsonl`, and `score` then reports precision.
 
 ## Run it
 
