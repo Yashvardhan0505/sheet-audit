@@ -63,6 +63,14 @@ def _to_number(text: str):
     return int(v) if v.is_integer() else v
 
 
+def _looks_like_formula(formula: str) -> bool:
+    try:
+        items = tokens(formula)
+    except Exception:
+        return False
+    return any(is_ref(t) or t.type == "FUNC" for t in items)
+
+
 def build_workbook(spec: dict, issues: list[str] | None = None) -> Workbook:
     """Build the workbook, tolerating what small models get wrong. Each repair is
     appended to `issues`, since those slips are errors the model made itself."""
@@ -77,12 +85,20 @@ def build_workbook(spec: dict, issues: list[str] | None = None) -> Workbook:
             if value.strip() == "":
                 issues.append(f"{where}: empty {kind} cell skipped")
                 continue
+            if value.startswith(">"):
+                # qwen2.5:7b under schema-constrained output prefixes values with '>'
+                issues.append(f"{where}: stray '>' prefix removed from {value!r}")
+                value = value[1:]
             if kind == "number":
-                num = _to_number(value)
-                if num is None:
-                    issues.append(f"{where}: number cell holds {value!r}, kept as text")
-                else:
+                num = _to_number(value.removeprefix("="))
+                formula = value if value.startswith("=") else "=" + value
+                if num is not None:
                     value = num
+                elif _looks_like_formula(formula):
+                    issues.append(f"{where}: number cell holds formula {formula!r}, kept as formula")
+                    value = formula
+                else:
+                    issues.append(f"{where}: number cell holds {value!r}, kept as text")
             elif kind == "formula" and not value.startswith("="):
                 value = "=" + value
             try:

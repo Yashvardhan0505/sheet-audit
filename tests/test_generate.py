@@ -41,13 +41,21 @@ def test_build_repairs_small_model_slips_and_records_them(tmp_path):
         {"ref": "A4", "type": "number", "value": ""},
         {"ref": "B", "type": "number", "value": "3"},
         {"ref": "A5", "type": "formula", "value": "SUM(A1:A2)"},
+        {"ref": "A6", "type": "number", "value": ">=0.0125"},
+        {"ref": "A7", "type": "number", "value": ">$A$2*1.05"},
+        {"ref": "A8", "type": "number", "value": ">6"},
+        {"ref": "A9", "type": "number", "value": "see notes"},
     ]}]}
     (specs / "messy.json").write_text(json.dumps(messy))
     gen.build_all(specs, tmp_path / "clean")
     index = {e["id"]: e for e in json.loads((tmp_path / "clean" / "index.json").read_text())}
     assert index["good"]["spec_issues"] == [] and index["good"]["eval_problems"] == []
-    assert len(index["messy"]["spec_issues"]) == 3  # A3 kept as text, A4 empty, B invalid ref
+    # A3 '>'+formula (2 repairs), A4 empty, B invalid ref, A6-A8 '>' (3), A7 formula, A9 text
+    assert len(index["messy"]["spec_issues"]) == 9
     ws = load_workbook(tmp_path / "clean" / "messy.xlsx")["S"]
     assert ws["A1"].value == 0.15 and ws["A2"].value == 1200
-    assert ws["A3"].value == ">$B$2*1.05"
+    assert ws["A3"].value == "=$B$2*1.05"
+    assert ws["A6"].value == 0.0125 and ws["A8"].value == 6
+    assert ws["A7"].value == "=$A$2*1.05"
+    assert ws["A9"].value == "see notes"
     assert ws["A5"].value == "=SUM(A1:A2)"
