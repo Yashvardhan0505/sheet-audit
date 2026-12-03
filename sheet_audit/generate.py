@@ -1,4 +1,5 @@
-"""Ask Claude to build realistic engineering spreadsheets, as JSON specs.
+"""Ask a local open-weight model (via Ollama) to build realistic engineering
+spreadsheets, as JSON specs.
 
 Each spec is saved to data/specs/<id>.json (the source of truth, diffable in
 git) and built into data/clean/<id>.xlsx. Re-running skips ids that exist.
@@ -9,11 +10,11 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import anthropic
+import ollama
 
 from .spec import SPEC_SCHEMA, build_workbook, evaluate, problems
 
-MODEL = "claude-opus-5-5"
+DEFAULT_MODEL = "qwen2.5:7b"
 
 TOPICS = [
     "monthly AWS cost estimate for a three-tier web app (compute, storage, data transfer)",
@@ -80,35 +81,37 @@ Requirements:
 Build it the way you normally would; do not add deliberate mistakes."""
 
 
-def generate_one(client: anthropic.Anthropic, topic: str) -> dict | None:
-    response = client.beta.messages.create(
-        model=MODEL,
-        max_tokens=16000,
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
-        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SPEC_SCHEMA}},
+def generate_one(model: str, topic: str, seed: int) -> dict | None:
+    response = ollama.chat(
+        model=model,
         messages=[{"role": "user", "content": PROMPT.format(topic=topic)}],
+        format=SPEC_SCHEMA,
+        # Ollama's default context is too small for a whole workbook as JSON.
+        # The seed makes a rerun of the same topic give the same workbook.
+        options={"num_ctx": 16384, "seed": seed},
     )
-    if response.stop_reason in ("refusal", "max_tokens"):
-        print(f"  skipped: stop_reason={response.stop_reason}")
+    if response.done_reason == "length":
+        print("  skipped: output was cut off")
         return None
-    text = next(b.text for b in response.content if b.type == "text")
-    spec = json.loads(text)
-    spec["_meta"] = {"topic": topic, "model": response.model}
+    try:
+        spec = json.loads(response.message.content)
+    except json.JSONDecodeError as e:
+        print(f"  skipped: invalid JSON ({e})")
+        return None
+    spec["_meta"] = {"topic": topic, "model": model, "seed": seed}
     return spec
 
 
-def generate(data_dir: Path, limit: int | None = None) -> None:
+def generate(data_dir: Path, model: str, limit: int | None = None) -> None:
     specs_dir, clean_dir = data_dir / "specs", data_dir / "clean"
     specs_dir.mkdir(parents=True, exist_ok=True)
-    client = anthropic.Anthropic()
     for i, topic in enumerate(TOPICS[:limit]):
         sid = f"ws{i:03d}"
         spec_path = specs_dir / f"{sid}.json"
         if spec_path.exists():
             continue
         print(f"[{sid}] {topic}")
-        spec = generate_one(client, topic)
+        spec = generate_one(model, topic, seed=i)
         if spec is not None:
             spec_path.write_text(json.dumps(spec, indent=1))
     build_all(specs_dir, clean_dir)
@@ -123,8 +126,13 @@ def build_all(specs_dir: Path, clean_dir: Path) -> None:
     for spec_path in sorted(specs_dir.glob("*.json")):
         spec = json.loads(spec_path.read_text())
         out = clean_dir / f"{spec_path.stem}.xlsx"
-        build_workbook(spec).save(out)
-        probs = problems(evaluate(out))
+        try:
+            build_workbook(spec).save(out)
+            probs = problems(evaluate(out))
+        except Exception as e:  # e.g. the model wrote an invalid cell reference
+            print(f"  {spec_path.stem}: could not build ({e})")
+            index.append({"id": spec_path.stem, "title": spec.get("title"), "build_error": str(e)})
+            continue
         index.append({"id": spec_path.stem, "title": spec["title"],
                       "topic": spec.get("_meta", {}).get("topic"), "eval_problems": probs})
         if probs:

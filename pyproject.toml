@@ -6,7 +6,7 @@ readme = "README.md"
 license = "MIT"
 # pycel uses ast.Str, which Python 3.14 removed
 requires-python = ">=3.10,<3.14"
-dependencies = ["openpyxl>=3.1", "pycel>=1.0b30", "anthropic>=2.16"]
+dependencies = ["openpyxl>=3.1", "pycel>=1.0b30", "ollama>=0.6"]
 
 [project.optional-dependencies]
 dev = ["pytest"]

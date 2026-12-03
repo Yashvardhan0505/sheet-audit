@@ -18,9 +18,11 @@ catches.
 
 ## How it works
 
-1. **Generate** (`sheet_audit/generate.py`). Claude gets one of 50 engineering
-   topics (cloud cost estimate, capacity plan, hiring budget...) and returns
-   the workbook as JSON (structured output): every cell is `{ref, type, value}`.
+1. **Generate** (`sheet_audit/generate.py`). A local open-weight model, run
+   with [Ollama](https://ollama.com), gets one of 50 engineering topics (cloud
+   cost estimate, capacity plan, hiring budget...) and returns the workbook as
+   JSON constrained to a schema: every cell is `{ref, type, value}`. No paid
+   API is needed, and a fixed seed per topic makes reruns reproducible.
    The JSON spec is saved in `data/specs/` and is the source of truth; the
    `.xlsx` is built from it. Every formula is then computed with
    [pycel](https://github.com/dgorissen/pycel), and formulas that don't
@@ -53,14 +55,18 @@ pip install -e ".[dev]"
 python -m pytest
 ```
 
-Generating needs Claude API credentials (`ant auth login`, or set
-`ANTHROPIC_API_KEY`):
+Generating needs [Ollama](https://ollama.com) installed and running, plus a model:
 
 ```bash
+ollama pull qwen2.5:7b
 python -m sheet_audit generate --limit 3   # try a few first
 python -m sheet_audit generate             # all 50 topics; resumes where it stopped
 python -m sheet_audit inject --per-type 2
 ```
+
+Use another model with `--model`, e.g. `--model llama3.1:8b`. Specs that
+can't be built (invalid cell references, units inside number cells) are
+recorded in `data/clean/index.json` with a `build_error`.
 
 ## Tests
 
@@ -68,12 +74,16 @@ python -m sheet_audit inject --per-type 2
 - Injected formulas still parse.
 - A planted circular reference really fails to evaluate.
 - Injection is deterministic for a given seed.
+- Generation parses model output and skips cut-off or invalid JSON (Ollama is mocked).
 
 ## Known limitations
+
+- Spreadsheets come from a small (7–8B) local model, so they are simpler than
+  what a frontier model would build and may contain more errors of their own.
 
 - The generation prompt asks for an inputs sheet, cross-sheet references and
   absolute references, so injectors have somewhere to act. That makes the
   corpus more structured than typical spreadsheets.
 - One planted error per file. Real spreadsheets can have several interacting errors.
 - `unit_mismatch` only models a ×1000 slip.
-- `tests/fixtures/cloud_cost.json` is hand-written, so the tests don't depend on the API.
+- `tests/fixtures/cloud_cost.json` is hand-written, so the tests don't need a model.
