@@ -7,16 +7,18 @@ planted error:
               raise on the untouched source workbook (knock-on effects of the
               planted error, or noise)
 Findings on the untouched source workbooks are reported separately: they are
-false alarms, or errors the generating model made itself.
+false alarms, or errors the generating model made itself. Hand labels
+(labels.jsonl, written by `label`) say which, and give the reviewer's precision.
 """
 
 from __future__ import annotations
 
 import json
+import random
 from collections import defaultdict
 from pathlib import Path
 
-from .check import check
+from .check import check, grouped
 
 
 def _keys(findings, min_conf="medium"):
@@ -24,15 +26,52 @@ def _keys(findings, min_conf="medium"):
     return {(f.sheet, f.cell) for f in findings if f.confidence in keep}
 
 
-def score(clean_dir: Path, injected_dir: Path, reviewer=check) -> dict:
+def load_records(injected_dir: Path, limit: int | None = None) -> list[dict]:
     records = [json.loads(l) for l in (injected_dir / "ground_truth.jsonl").read_text().splitlines()]
-    sources = sorted({r["source"] for r in records})
-    on_clean = {s: reviewer(clean_dir / s) for s in sources}
+    if limit and limit < len(records):
+        # a fixed random sample, so a quick trial run covers every error type
+        records = sorted(random.Random(0).sample(records, limit), key=lambda r: r["file"])
+    return records
 
+
+def load_labels(path: Path) -> dict:
+    """(file, sheet, cell) -> "mistake" | "false_alarm"; later lines win."""
+    labels = {}
+    if path.exists():
+        for line in path.read_text().splitlines():
+            if line.strip():
+                x = json.loads(line)
+                labels[(x["file"], x["sheet"], x["cell"])] = x["label"]
+    return labels
+
+
+def issue_label(source: str, group, labels: dict) -> str | None:
+    """One mistake copied to several cells is one issue: real if any cell is."""
+    got = {labels.get((source, f.sheet, f.cell)) for f in group} - {None}
+    if "mistake" in got:
+        return "mistake"
+    return "false_alarm" if got else None
+
+
+def score(clean_dir: Path, injected_dir: Path, reviewer=check, limit: int | None = None,
+          progress=None) -> dict:
+    records = load_records(injected_dir, limit)
+    sources = sorted({r["source"] for r in records})
+    todo = len(sources) + len(records)
+    step = 0
+
+    def review(path):
+        nonlocal step
+        step += 1
+        if progress:
+            progress(f"[{step}/{todo}] {path.name}")
+        return reviewer(path)
+
+    on_clean = {s: review(clean_dir / s) for s in sources}
     rows = defaultdict(lambda: {"n": 0, "caught": 0, "caught_high": 0, "new_alarms": 0})
     misses = []
     for r in records:
-        found = reviewer(injected_dir / r["file"])
+        found = review(injected_dir / r["file"])
         target = (r["sheet"], r["cell"])
         row = rows[r["type"]]
         row["n"] += 1
@@ -43,12 +82,21 @@ def score(clean_dir: Path, injected_dir: Path, reviewer=check) -> dict:
             misses.append(r)
     return {
         "by_type": dict(rows),
-        "clean_findings": {s: len(f) for s, f in on_clean.items()},
+        "clean_findings": {s: [f for f in fs if f.confidence != "low"] for s, fs in on_clean.items()},
         "misses": misses,
     }
 
 
-def format_score(result: dict) -> str:
+def precision(clean_findings: dict, labels: dict) -> dict:
+    """Issues raised on the untouched workbooks, by hand label."""
+    counts = {"mistake": 0, "false_alarm": 0, None: 0}
+    for source, findings in clean_findings.items():
+        for group in grouped(findings):
+            counts[issue_label(source, group, labels)] += 1
+    return counts
+
+
+def format_score(result: dict, labels: dict | None = None) -> str:
     lines = ["| Error type | Planted | Caught | Caught (high only) | New alarms elsewhere |",
              "|---|---|---|---|---|"]
     tot = defaultdict(int)
@@ -61,6 +109,15 @@ def format_score(result: dict) -> str:
         lines.append(f"| **all** | {tot['n']} | {tot['caught']} ({tot['caught'] / tot['n']:.0%}) | "
                      f"{tot['caught_high']} ({tot['caught_high'] / tot['n']:.0%}) | {tot['new_alarms']} |")
     clean = result["clean_findings"]
-    lines += ["", f"Findings on the {len(clean)} untouched source workbook(s): {sum(clean.values())} "
-                  "(false alarms, or errors the generating model made itself)"]
+    n_find = sum(len(f) for f in clean.values())
+    n_issues = sum(len(grouped(f)) for f in clean.values())
+    lines += ["", f"On the {len(clean)} untouched source workbook(s): {n_find} finding(s), "
+                  f"{n_issues} issue(s) once copies of one mistake are grouped"]
+    if labels is not None and n_issues:
+        c = precision(clean, labels)
+        judged = c["mistake"] + c["false_alarm"]
+        prec = f"precision {c['mistake'] / judged:.0%}" if judged else "precision n/a"
+        lines.append(f"Hand labels: {c['mistake']} real mistake(s), {c['false_alarm']} false alarm(s), "
+                     f"{c[None]} not labelled yet -> {prec}"
+                     + (" (run `label` to finish)" if c[None] else ""))
     return "\n".join(lines)

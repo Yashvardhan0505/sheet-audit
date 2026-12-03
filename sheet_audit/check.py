@@ -318,8 +318,13 @@ def grouped(findings: list[Finding]) -> list[list[Finding]]:
 def report(path: Path, findings: list[Finding]) -> str:
     """Markdown report: what is wrong, where, and what to do about it."""
     lines = [f"# Review of {Path(path).name}", ""]
+    dropped = [f for f in findings if f.confidence == "low"]  # judged intended by the AI
+    findings = [f for f in findings if f.confidence != "low"]
+    if dropped:
+        lines += [f"({len(grouped(dropped))} flagged issue(s) judged intended and dropped: "
+                  + "; ".join(f"{g[0].sheet}!{g[0].cell} {g[0].suggestion}" for g in grouped(dropped)) + ")", ""]
     if not findings:
-        return "\n".join(lines + ["No issues found by the rules-based checks."])
+        return "\n".join(lines + ["No issues found."])
     issues = grouped(findings)
     lines += [f"{len(issues)} issue(s) found, in {len({(f.sheet, f.cell) for f in findings})} cell(s).", "",
               "| Cell | Check | Confidence | Problem | Suggested fix |", "|---|---|---|---|---|"]

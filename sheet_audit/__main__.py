@@ -3,6 +3,7 @@ from pathlib import Path
 
 from .generate import DEFAULT_MODEL, build_all, generate
 from .inject import inject_dir
+from .review import DEFAULT_REVIEW_MODEL, REVIEWERS
 
 p = argparse.ArgumentParser(prog="sheet_audit")
 p.add_argument("--data", type=Path, default=Path("data"))
@@ -16,8 +17,16 @@ i.add_argument("--per-type", type=int, default=2)
 i.add_argument("--seed", type=int, default=0)
 c = sub.add_parser("check", help="run the rules-based checker on one .xlsx and print a review")
 c.add_argument("file", type=Path)
-sc = sub.add_parser("score", help="measure the checker on data/injected against the planted errors")
+r = sub.add_parser("review", help="review one .xlsx with the AI or the hybrid reviewer")
+r.add_argument("file", type=Path)
+sc = sub.add_parser("score", help="measure a reviewer on data/injected against the planted errors")
 sc.add_argument("--misses", action="store_true", help="also list the planted errors it missed")
+sc.add_argument("--limit", type=int, help="score a fixed random sample of N planted errors (a quick trial)")
+lb = sub.add_parser("label", help="hand-label what a reviewer flags on the untouched workbooks")
+for sp, default in ((r, "ai"), (sc, "rules"), (lb, "rules")):
+    sp.add_argument("--reviewer", choices=REVIEWERS, default=default)
+    sp.add_argument("--model", default=DEFAULT_REVIEW_MODEL,
+                    help=f"Ollama model for the ai/hybrid reviewers (default {DEFAULT_REVIEW_MODEL})")
 e = sub.add_parser("explain", help="show failing formulas and what the cells they read hold")
 e.add_argument("ids", nargs="*", help="workbook ids, e.g. ws001 (default: all)")
 args = p.parse_args()
@@ -44,11 +53,32 @@ elif args.cmd == "explain":
 elif args.cmd == "check":
     from .check import check, report
     print(report(args.file, check(args.file)))
-elif args.cmd == "score":
-    from .score import format_score, score
-    result = score(args.data / "clean", args.data / "injected")
-    print(format_score(result))
-    if args.misses:
-        print("\nMissed:")
-        for r in result["misses"]:
-            print(f"  {r['file']}: {r['sheet']}!{r['cell']}  {r['before']} -> {r['after']}")
+else:
+    import sys
+
+    import httpx
+    import ollama
+
+    from .review import make_reviewer
+    reviewer = make_reviewer(args.reviewer, args.model, args.data / "reviews")
+    try:
+        if args.cmd == "review":
+            from .check import report
+            print(report(args.file, reviewer(args.file)))
+        elif args.cmd == "label":
+            from .label import run
+            run(args.data, reviewer)
+        elif args.cmd == "score":
+            from .score import format_score, load_labels, score
+            slow = args.reviewer != "rules"
+            result = score(args.data / "clean", args.data / "injected", reviewer, args.limit,
+                           progress=(lambda m: print(m, file=sys.stderr, flush=True)) if slow else None)
+            print(f"Reviewer: {args.reviewer}" + (f" ({args.model})" if slow else ""))
+            print(format_score(result, load_labels(args.data / "labels.jsonl")))
+            if args.misses:
+                print("\nMissed:")
+                for m in result["misses"]:
+                    print(f"  {m['file']}: {m['sheet']}!{m['cell']}  {m['before']} -> {m['after']}")
+    except (ConnectionError, httpx.HTTPError, ollama.ResponseError) as e:
+        sys.exit(f"Ollama error: {e}\nIs Ollama running, and is the model pulled (ollama pull {args.model})? "
+                 "Answers so far are saved; rerun to continue.")

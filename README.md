@@ -14,8 +14,8 @@ catches.
 | Week | Stage | State |
 |---|---|---|
 | 1 | Generate spreadsheets, plant errors with ground truth | **done** |
-| 2 | Rules-based checker and scoring | **done** (tested on hand-written fixtures; generated corpus next) |
-| 3 | AI reviewer + human review of 30 sheets | |
+| 2 | Rules-based checker and scoring | **done**; first real numbers in [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md) |
+| 3 | AI reviewer, hybrid reviewer, hand labels | **built**; runs in progress |
 | 4 | Evaluation, results site | |
 
 ## How it works
@@ -90,6 +90,27 @@ is what the AI reviewer (week 3) will be tested on.
 These numbers are optimistic: the same person wrote the fixtures and the
 rules. The real measurement is on the generated corpus.
 
+## Three reviewers
+
+| Reviewer | How it works | Cost |
+|---|---|---|
+| `rules` | the checks above | instant |
+| `ai` | a local model reads the whole workbook (each row as `REF: value`, formulas with the value they compute) and lists the cells it thinks are wrong | one model call per workbook |
+| `hybrid` | the rules find candidates; the model reads the workbook and judges each one **mistake** or **intended**. Mistakes become high confidence, intended ones are dropped. A cycle or a formula that fails to compute is a fact and skips the model | one shorter call per workbook with findings |
+
+All three are scored the same way, on the same planted errors. Model answers
+are cached in `data/reviews/<model>/<reviewer>/`, keyed by a hash of the
+workbook and the prompt, so an interrupted run resumes and rescoring is free.
+The model runs at temperature 0 with a fixed seed.
+
+### Hand labels
+
+A finding on a workbook nobody planted an error in is either a false alarm or
+a mistake the generating model made by itself. `label` shows each one with the
+rows around it and asks: **m** real mistake, **f** false alarm, **s** skip,
+**q** quit. Labels are saved per cell in `data/labels.jsonl`, so the rules and
+the AI share them, and `score` then reports each reviewer's precision.
+
 ## Run it
 
 Python 3.10–3.13.
@@ -120,6 +141,16 @@ python -m sheet_audit inject --per-type 2
 python -m sheet_audit score
 ```
 
+Review with the AI and the hybrid:
+
+```bash
+python -m sheet_audit review data/clean/ws002.xlsx                     # one workbook, AI reviewer
+python -m sheet_audit score --reviewer hybrid --limit 16               # quick trial on 16 planted errors
+python -m sheet_audit score --reviewer ai                              # everything; resumes if stopped
+python -m sheet_audit label                                            # hand-label what the rules flag
+python -m sheet_audit label --reviewer ai                              # then what the AI flags
+```
+
 Use another model with `--model`, e.g. `--model llama3.1:8b`. Small models slip
 (a `%` inside a number cell, an empty value, an invalid cell reference). The
 build repairs what Excel would accept on typing, keeps the rest as text or
@@ -138,6 +169,11 @@ skips it, and records every repair under `spec_issues` in
 - Malformed model output (Python in a formula, `$` before a sheet name, a reference
   to XFD1048576, an unclosed bracket) is reported, never crashes or hangs the checker.
 - End to end: build, plant, check and score the fixtures; at least 75% caught, no new alarms.
+- AI and hybrid reviewers (Ollama is mocked): cells the model names are matched to real cells
+  once each; a model answer is reused until the workbook changes; the hybrid keeps or drops
+  each rule finding by verdict, judges a cell flagged by two rules once, and never sends facts
+  (cycles, failing formulas) to the model.
+- Labelling writes one line per cell, resumes where it stopped, and gives precision per issue.
 
 ## Known limitations
 

@@ -1,0 +1,165 @@
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from openpyxl import load_workbook
+
+from sheet_audit import review as rv
+from sheet_audit.check import Finding, report
+from sheet_audit.label import run as label_run
+from sheet_audit.score import format_score, load_labels, load_records, precision, score
+from sheet_audit.spec import build_workbook
+
+FIXTURE = Path(__file__).parent / "fixtures" / "cloud_cost.json"
+
+
+class FakeOllama:
+    """Stands in for ollama.chat: returns canned answers and records the prompts."""
+
+    def __init__(self, *answers):
+        self.answers, self.prompts = list(answers), []
+
+    def __call__(self, **kw):
+        assert kw["options"]["temperature"] == 0 and kw["options"]["num_predict"] > 0
+        self.prompts.append(kw["messages"][0]["content"])
+        return SimpleNamespace(done_reason="stop", message=SimpleNamespace(content=json.dumps(self.answers.pop(0))))
+
+
+@pytest.fixture
+def book(tmp_path):
+    path = tmp_path / "cloud.xlsx"
+    build_workbook(json.loads(FIXTURE.read_text())).save(path)
+    return path
+
+
+def test_render_shows_formulas_with_their_values(book):
+    text = rv.render_workbook(book)
+    assert "## Sheet: Costs" in text
+    assert "E2: =B2*Inputs!$B$2*Inputs!$B$4 -> 280.32" in text
+    assert 'A2: "web" | B2: 8 |' in text
+    part = rv.render_workbook(book, rows=(5, 6), sheet="Costs")
+    assert part.splitlines()[1].startswith('A5: "database"') and "## Sheet: Inputs" not in part and len(part.splitlines()) == 3
+
+
+def test_ai_review_keeps_only_real_cells_once(book, monkeypatch, tmp_path):
+    fake = FakeOllama({"findings": [
+        {"cell": "Costs!$H$9", "problem": "p", "fix": "x", "confidence": "high"},
+        {"cell": "'costs'!H9", "problem": "dup", "fix": "x", "confidence": "medium"},
+        {"cell": "Costs!Z99", "problem": "empty cell", "fix": "x", "confidence": "high"},
+        {"cell": "Nope!A1", "problem": "no such sheet", "fix": "x", "confidence": "high"},
+        {"cell": "H8", "problem": "no sheet, two sheets", "fix": "x", "confidence": "high"},
+        {"cell": "Inputs!B5", "problem": "q", "fix": "y", "confidence": "medium"},
+    ]})
+    monkeypatch.setattr(rv.ollama, "chat", fake)
+    found = rv.ai_review(book, "m", tmp_path / "reviews")
+    assert [(f.sheet, f.cell, f.confidence) for f in found] == [("Costs", "H9", "high"), ("Inputs", "B5", "medium")]
+    assert "H9: =AVERAGE(H2:H5) -> 701.945" in fake.prompts[0]
+    # cached: a second run asks the model nothing
+    assert rv.ai_review(book, "m", tmp_path / "reviews") == found and len(fake.prompts) == 1
+
+
+def test_cache_is_invalidated_when_the_workbook_changes(book, monkeypatch, tmp_path):
+    fake = FakeOllama({"findings": []}, {"findings": []})
+    monkeypatch.setattr(rv.ollama, "chat", fake)
+    rv.ai_review(book, "m", tmp_path / "reviews")
+    wb = load_workbook(book)
+    wb["Costs"]["H9"] = "=AVERAGE(H2:H4)"
+    wb.save(book)
+    rv.ai_review(book, "m", tmp_path / "reviews")
+    assert len(fake.prompts) == 2
+
+
+def test_hybrid_confirms_or_drops_rule_findings(book, monkeypatch, tmp_path):
+    wb = load_workbook(book)
+    wb["Costs"]["E4"] = 1121.28        # hardcoded where a copied formula belongs
+    wb["Costs"]["H9"] = "=AVERAGE(H2:H4)"  # range stops one short
+    wb["Costs"]["H11"] = "=H11+1"     # cycle: a fact, never sent to the model
+    wb.save(book)
+    fake = FakeOllama({"verdicts": [
+        {"id": 0, "reason": "should be the formula", "verdict": "mistake"},
+        {"id": 1, "reason": "first three only on purpose", "verdict": "intended"},
+    ]})
+    monkeypatch.setattr(rv.ollama, "chat", fake)
+    found = {(f.cell, f.rule): f.confidence for f in rv.hybrid(book, "m", tmp_path / "reviews")}
+    assert found == {("H11", "circular_ref"): "high", ("E4", "hardcoded_number"): "high",
+                     ("H9", "range_omits_cell"): "low"}
+    assert "H11" not in fake.prompts[0].split("flagged these cells:")[1]
+    text = report(book, rv.hybrid(book, "m", tmp_path / "reviews"))
+    assert "judged intended and dropped: Costs!H9" in text and "2 issue(s) found" in text
+
+
+def test_hybrid_judges_a_cell_flagged_by_two_rules_once(book, monkeypatch):
+    wb = load_workbook(book)
+    wb["Costs"]["E6"] = "=SUM(E2:E4)"  # both range_omits_cell and inconsistent_formula
+    wb.save(book)
+    fake = FakeOllama({"verdicts": [{"id": 0, "reason": "misses E5", "verdict": "mistake"}]})
+    monkeypatch.setattr(rv.ollama, "chat", fake)
+    found = rv.hybrid(book, "m")
+    assert {f.rule for f in found} == {"range_omits_cell", "inconsistent_formula"}
+    assert {f.confidence for f in found} == {"high"}
+    assert "\n0. Costs!E6: " in fake.prompts[0] and "\n1. " not in fake.prompts[0]
+
+
+def test_hybrid_without_candidates_does_not_call_the_model(book, monkeypatch):
+    monkeypatch.setattr(rv.ollama, "chat", FakeOllama())
+    assert rv.hybrid(book, "m") == []
+
+
+def test_cut_off_answer_counts_as_no_findings(book, monkeypatch):
+    monkeypatch.setattr(rv.ollama, "chat", lambda **kw: SimpleNamespace(
+        done_reason="length", message=SimpleNamespace(content='{"findings": [')))
+    assert rv.ai_review(book, "m") == []
+
+
+def _planted(tmp_path, book):
+    clean, injected = tmp_path / "clean", tmp_path / "injected"
+    clean.mkdir()
+    injected.mkdir()
+    book.rename(clean / "cloud.xlsx")
+    recs = []
+    for k, cell in enumerate(["H9", "H10", "E3", "F4"]):
+        name = f"cloud__t{k % 2}__{k}.xlsx"
+        (injected / name).write_bytes((clean / "cloud.xlsx").read_bytes())
+        recs.append({"file": name, "source": "cloud.xlsx", "type": f"t{k % 2}", "sheet": "Costs",
+                     "cell": cell, "before": "a", "after": "b"})
+    (injected / "ground_truth.jsonl").write_text("\n".join(json.dumps(r) for r in recs))
+    return clean, injected
+
+
+def test_score_ignores_findings_judged_intended(book, tmp_path):
+    clean, injected = _planted(tmp_path, book)
+
+    def reviewer(path):
+        if path.parent.name == "clean":
+            return [Finding("x", "Costs", "A1", "m", group="g"), Finding("x", "Costs", "A2", "m", group="g"),
+                    Finding("y", "Costs", "B1", "m", confidence="low")]
+        return [Finding("x", "Costs", "H9", "m"), Finding("x", "Costs", "E3", "m", confidence="low")]
+
+    seen = []
+    result = score(clean, injected, reviewer, progress=seen.append)
+    assert result["by_type"]["t0"]["caught"] == 1 and result["by_type"]["t0"]["n"] == 2
+    assert len(seen) == 5 and seen[0] == "[1/5] cloud.xlsx"
+    labels = {("cloud.xlsx", "Costs", "A2"): "mistake"}
+    assert precision(result["clean_findings"], labels) == {"mistake": 1, "false_alarm": 0, None: 0}
+    text = format_score(result, labels)
+    assert "2 finding(s), 1 issue(s)" in text and "1 real mistake(s), 0 false alarm(s)" in text
+    assert len(load_records(injected, limit=2)) == 2 and load_records(injected, 2) == load_records(injected, 2)
+
+
+def test_label_writes_one_line_per_cell_and_resumes(book, tmp_path):
+    clean, _ = _planted(tmp_path, book)
+    flagged = [Finding("ref_to_empty", "Costs", "E2", "reads Inputs!B9", group="Inputs!B9"),
+               Finding("ref_to_empty", "Costs", "E3", "reads Inputs!B9", group="Inputs!B9"),
+               Finding("ai", "Costs", "H9", "average misses a row"),
+               Finding("ai", "Costs", "H10", "dropped", confidence="low")]
+    answers, shown = iter(["x", "m growth is zero", "s"]), []
+    assert label_run(tmp_path, lambda p: flagged, ask=lambda _: next(answers), show=shown.append) == 1
+    assert any('E2: =B2*Inputs!$B$2*Inputs!$B$4 -> 280.32' in s for s in shown)
+    labels = load_labels(tmp_path / "labels.jsonl")
+    assert labels == {("cloud.xlsx", "Costs", "E2"): "mistake", ("cloud.xlsx", "Costs", "E3"): "mistake"}
+    # next time only the skipped issue is asked about
+    answers = iter(["f"])
+    label_run(tmp_path, lambda p: flagged, ask=lambda _: next(answers), show=shown.append)
+    assert load_labels(tmp_path / "labels.jsonl")[("cloud.xlsx", "Costs", "H9")] == "false_alarm"
+    assert label_run(tmp_path, lambda p: flagged, ask=lambda _: "q", show=shown.append) == 0

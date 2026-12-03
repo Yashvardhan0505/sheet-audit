@@ -1,0 +1,275 @@
+"""AI reviewers, run on a local open-weight model through Ollama.
+
+- ai_review:  the model reads the whole workbook (formulas and computed values)
+              and lists the cells it thinks are wrong. No rules involved.
+- hybrid:     the rules find candidates; the model reads the workbook and judges
+              each one a mistake or intended. Facts (a cycle, a formula that does
+              not compute) skip the model. Mistakes become high confidence,
+              intended ones are dropped.
+
+Model answers are cached in <data>/reviews/<model>/<mode>/, keyed by a hash of
+the workbook, so an interrupted run resumes and `score` can be rerun for free.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import ollama
+from openpyxl import load_workbook
+
+from openpyxl.utils.cell import column_index_from_string, coordinate_from_string
+
+from .check import Finding, check, grouped
+from .spec import evaluate, snapshot
+
+DEFAULT_REVIEW_MODEL = "qwen2.5:7b"
+
+REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "findings": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "cell": {"type": "string"},
+                    "problem": {"type": "string"},
+                    "fix": {"type": "string"},
+                    "confidence": {"type": "string", "enum": ["high", "medium"]},
+                },
+                "required": ["cell", "problem", "fix", "confidence"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["findings"],
+    "additionalProperties": False,
+}
+
+VERDICT_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "verdicts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {"type": "integer"},
+                    "reason": {"type": "string"},
+                    "verdict": {"type": "string", "enum": ["mistake", "intended"]},
+                },
+                "required": ["id", "reason", "verdict"],
+                "additionalProperties": False,
+            },
+        },
+    },
+    "required": ["verdicts"],
+    "additionalProperties": False,
+}
+
+REVIEW_PROMPT = """You are an experienced software engineer reviewing a spreadsheet that an AI assistant built. Each line below is one row: cells as REF: value. Formulas are followed by -> and the value they compute.
+
+{workbook}
+
+Find cells that are wrong. Typical mistakes: a typed number where the neighbouring cells use a copied formula; a SUM/AVERAGE range that misses a row; a reference that should be absolute ($B$2) but shifts when copied; the wrong function (MIN instead of MAX); a sign error (+ instead of -); an input in the wrong unit (thousands vs units, 15 instead of 0.15); a reference to the wrong cell or sheet; a formula that depends on itself; a formula that reads an empty cell.
+
+Rules:
+- "cell" is one cell as Sheet!A1, using a sheet name from above.
+- Report only cells you believe are actually wrong, each once. If nothing is wrong, return an empty list.
+- "confidence" is high when you are sure, medium when it could be intended."""
+
+VERDICT_PROMPT = """You are an experienced software engineer reviewing a spreadsheet that an AI assistant built. Each line below is one row: cells as REF: value. Formulas are followed by -> and the value they compute.
+
+{workbook}
+
+An automated checker flagged these cells:
+{candidates}
+
+For each id, decide whether the flagged cell is a real mistake that would give a wrong number, or intended (the spreadsheet is fine as it is there). Give a short reason first, then the verdict. Answer every id once."""
+
+# eval_error and circular_ref are facts about the workbook, not judgements.
+FACT_RULES = {"eval_error", "circular_ref"}
+
+
+# ---- rendering ------------------------------------------------------------
+
+def _fmt(v) -> str:
+    if isinstance(v, float):
+        return f"{v:.6g}"
+    if isinstance(v, str) and not v.startswith("="):
+        return json.dumps(v)
+    return str(v)
+
+
+def render_workbook(path: Path, values: dict | None = None, rows: tuple[int, int] | None = None,
+                    sheet: str | None = None) -> str:
+    """The workbook as text, one line per row, formulas with their computed value."""
+    wb = load_workbook(path)
+    values = evaluate(path) if values is None else values
+    by_row: dict = {}
+    for (s, coord), v in snapshot(wb).items():
+        col, row = coordinate_from_string(coord)
+        if sheet and s != sheet or rows and not rows[0] <= row <= rows[1]:
+            continue
+        by_row.setdefault(s, {}).setdefault(row, []).append((column_index_from_string(col), coord, v))
+    out = []
+    for s in wb.sheetnames:
+        if s not in by_row:
+            continue
+        out.append(f"## Sheet: {s}")
+        for row in sorted(by_row[s]):
+            cells = []
+            for _, coord, v in sorted(by_row[s][row]):
+                text = f"{coord}: {_fmt(v)}"
+                if isinstance(v, str) and v.startswith("="):
+                    text += f" -> {_fmt(values.get((s, coord)))}"
+                cells.append(text)
+            out.append(" | ".join(cells))
+        out.append("")
+    return "\n".join(out).strip()
+
+
+# ---- the model call, cached ----------------------------------------------
+
+def _ask(model: str, prompt: str, schema: dict) -> dict:
+    response = ollama.chat(
+        model=model,
+        messages=[{"role": "user", "content": prompt}],
+        format=schema,
+        # temperature 0 + a fixed seed: the same workbook gets the same review.
+        options={"num_ctx": 16384, "temperature": 0, "seed": 0, "num_predict": 4000},
+    )
+    if response.done_reason == "length":
+        return {"error": "output cut off"}
+    try:
+        return json.loads(response.message.content)
+    except json.JSONDecodeError as e:
+        return {"error": f"invalid JSON ({e})"}
+
+
+class Cache:
+    """Model answers on disk: <root>/<model>/<mode>/<file>.json"""
+
+    def __init__(self, root: Path | None, model: str, mode: str):
+        self.dir = root / re.sub(r"[^A-Za-z0-9_.-]", "_", model) / mode if root else None
+
+    def get(self, path: Path, key: str, compute):
+        if self.dir is None:
+            return compute()
+        f = self.dir / f"{Path(path).stem}.json"
+        if f.exists():
+            saved = json.loads(f.read_text())
+            if saved.get("key") == key:
+                return saved["answer"]
+        answer = compute()
+        self.dir.mkdir(parents=True, exist_ok=True)
+        f.write_text(json.dumps({"key": key, "answer": answer}, indent=1))
+        return answer
+
+
+def _key(path: Path, *parts: str) -> str:
+    h = hashlib.sha256(Path(path).read_bytes())
+    for p in parts:
+        h.update(p.encode())
+    return h.hexdigest()[:16]
+
+
+# ---- reviewers ------------------------------------------------------------
+
+def _parse_cell(text: str, sheets: list[str], grid_cells: set) -> tuple[str, str] | None:
+    """'Costs!$C$5', "'Cost Plan'!C5" or 'C5' (only if one sheet) -> (sheet, 'C5')."""
+    text = text.strip().replace("$", "")
+    sheet, _, cell = text.rpartition("!")
+    sheet = sheet.strip("'\" ")
+    cell = cell.strip().upper()
+    if not re.fullmatch(r"[A-Z]{1,3}\d+", cell):
+        return None
+    if not sheet:
+        if len(sheets) != 1:
+            return None
+        sheet = sheets[0]
+    match = [s for s in sheets if s.lower() == sheet.lower()]
+    if not match or (match[0], cell) not in grid_cells:
+        return None  # a cell that does not exist cannot hold the mistake
+    return match[0], cell
+
+
+def ai_review(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None) -> list[Finding]:
+    """The model reviews the whole workbook on its own."""
+    values = evaluate(path)
+    text = render_workbook(path, values)
+    answer = Cache(cache_root, model, "ai").get(
+        path, _key(path, model, REVIEW_PROMPT),
+        lambda: _ask(model, REVIEW_PROMPT.format(workbook=text), REVIEW_SCHEMA))
+    wb = load_workbook(path)
+    cells = set(snapshot(wb))
+    out, seen = [], set()
+    for item in answer.get("findings", []):
+        where = _parse_cell(item.get("cell", ""), wb.sheetnames, cells)
+        if where is None or where in seen:
+            continue
+        seen.add(where)
+        out.append(Finding("ai", *where, item.get("problem", ""), item.get("fix", ""),
+                           "high" if item.get("confidence") == "high" else "medium"))
+    return out
+
+
+def hybrid(path: Path, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None) -> list[Finding]:
+    """Rule findings, each confirmed or dropped by the model."""
+    findings = check(path)
+    issues = _merge_by_cell(grouped([f for f in findings if f.rule not in FACT_RULES]))
+    if not issues:
+        return findings
+    lines = []
+    for i, g in enumerate(issues):
+        cells = list(dict.fromkeys(f"{f.sheet}!{f.cell}" for f in g))
+        where = ", ".join(cells[:5]) + (f" (+{len(cells) - 5} more)" if len(cells) > 5 else "")
+        lines.append(f"{i}. {where}: " + "; ".join(dict.fromkeys(f.message for f in g)))
+    candidates = "\n".join(lines)
+    text = render_workbook(path)
+    answer = Cache(cache_root, model, "hybrid").get(
+        path, _key(path, model, VERDICT_PROMPT, candidates),
+        lambda: _ask(model, VERDICT_PROMPT.format(workbook=text, candidates=candidates), VERDICT_SCHEMA))
+    verdicts = {v.get("id"): v for v in answer.get("verdicts", [])}
+    out = [f for f in findings if f.rule in FACT_RULES]
+    for i, g in enumerate(issues):
+        v = verdicts.get(i)
+        for f in g:
+            if v is None:
+                out.append(f)  # no verdict: keep what the rules said
+            elif v.get("verdict") == "mistake":
+                out.append(Finding(f.rule, f.sheet, f.cell, f.message, f.suggestion, "high", f.group))
+            else:  # judged intended: dropped from scoring, kept for inspection
+                out.append(Finding(f.rule, f.sheet, f.cell, f.message,
+                                   f"AI: intended ({v.get('reason', '')})", "low", f.group))
+    return out
+
+
+def _merge_by_cell(groups: list[list[Finding]]) -> list[list[Finding]]:
+    """Two rules flagging the same cell describe one candidate: the model judges it once."""
+    merged: list[list[Finding]] = []
+    for g in groups:
+        cells = {(f.sheet, f.cell) for f in g}
+        hit = [m for m in merged if cells & {(f.sheet, f.cell) for f in m}]
+        for m in hit:
+            merged.remove(m)
+            g = m + g
+        merged.append(g)
+    return merged
+
+
+REVIEWERS = ("rules", "ai", "hybrid")
+
+
+def make_reviewer(name: str, model: str = DEFAULT_REVIEW_MODEL, cache_root: Path | None = None):
+    if name == "rules":
+        return check
+    if name == "ai":
+        return lambda p: ai_review(p, model, cache_root)
+    if name == "hybrid":
+        return lambda p: hybrid(p, model, cache_root)
+    raise ValueError(f"unknown reviewer {name!r}; choose from {REVIEWERS}")

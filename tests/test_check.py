@@ -101,7 +101,7 @@ def test_report_is_a_markdown_table(tmp_path):
     path = sheet(tmp_path, {"A1": 5, "B1": "=A1*C9"})
     text = report(path, check(path))
     assert "| S!B1 | ref_to_empty | high |" in text
-    assert report(path, []).endswith("No issues found by the rules-based checks.")
+    assert report(path, []).endswith("No issues found.")
 
 
 def test_score_on_fixtures(tmp_path):
