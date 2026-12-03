@@ -14,7 +14,7 @@ from pathlib import Path
 from openpyxl import load_workbook
 from openpyxl.utils.cell import range_boundaries, get_column_letter
 
-from .spec import CELL_RE, REF_RE, evaluate, formula_cells, is_ref, render, shift_cell, tokens
+from .spec import CELL_RE, REF_RE, evaluate, formula_cells, is_ref, problems, render, shift_cell, tokens
 
 AGGREGATES = {"SUM", "AVERAGE", "MIN", "MAX", "COUNT", "SUMPRODUCT"}
 SWAPS = {"SUM": "AVERAGE", "AVERAGE": "SUM", "MAX": "MIN", "MIN": "MAX"}
@@ -211,12 +211,18 @@ INJECTORS = {f.__name__: f for f in [
 
 
 def inject_dir(clean_dir: Path, out_dir: Path, per_type: int, seed: int) -> list[dict]:
-    """For every clean workbook, make up to `per_type` variants of each error type,
-    each holding exactly one planted error. Writes ground_truth.jsonl."""
+    """For every clean workbook whose formulas all evaluate, make up to `per_type`
+    variants of each error type, each holding exactly one planted error.
+    Writes ground_truth.jsonl."""
     out_dir.mkdir(parents=True, exist_ok=True)
     records = []
     for path in sorted(clean_dir.glob("*.xlsx")):
         values = evaluate(path)
+        if problems(values):
+            # A workbook that is already broken can't serve as a clean baseline:
+            # a reviewer's findings there would mix the model's own errors with ours.
+            print(f"  {path.stem}: skipped, {len(problems(values))} formula(s) already fail")
+            continue
         for type_, fn in INJECTORS.items():
             seen = set()
             for k in range(per_type):

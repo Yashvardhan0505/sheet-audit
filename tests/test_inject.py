@@ -71,3 +71,14 @@ def test_inject_dir_is_deterministic(clean, tmp_path):
     lines = (tmp_path / "a" / "ground_truth.jsonl").read_text().splitlines()
     assert len(lines) == len(a)
     assert all((tmp_path / "a" / r["file"]).exists() for r in a)
+
+
+def test_inject_dir_skips_workbooks_that_already_fail(clean, tmp_path):
+    from openpyxl import Workbook
+    d = tmp_path / "clean"
+    d.mkdir()
+    wb = Workbook()
+    wb.active["A1"] = "Q1"
+    wb.active["A2"] = "=A1/100"  # text divided by a number: #VALUE!
+    wb.save(d / "broken.xlsx")
+    assert inject_dir(d, tmp_path / "out", per_type=1, seed=0) == []

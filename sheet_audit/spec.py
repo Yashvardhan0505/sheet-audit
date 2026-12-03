@@ -3,12 +3,16 @@ turn it into an .xlsx file and compute its values."""
 
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.formula import Tokenizer
 from pycel import ExcelCompiler
+
+# pycel logs every failing formula; we collect failures in problems() instead.
+logging.getLogger("pycel").setLevel(logging.CRITICAL)
 
 # JSON schema used for structured output. Every cell is a string plus a type so
 # the model can't blur "a number" and "a formula that looks like a number".
