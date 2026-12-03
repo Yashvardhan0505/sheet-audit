@@ -1,0 +1,12 @@
+{
+ "key": "c0044072dd79f239",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in B6 is different because it's calculating the cost for a different scenario, likely a special case or a mistake in the pattern. The formula in B6 uses Inputs!$B$2 twice, which is not consistent with the pattern in other rows.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

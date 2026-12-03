@@ -1,0 +1,115 @@
+{
+ "key": "ec35a7b013c948dc",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Cost Estimate!E2",
+    "problem": "The formula should be calculating the average of the 'nano' column (B2:B7), not the average of the 'nano', 'small', and 'large' columns (B2:C7).",
+    "fix": "=AVERAGE(B2:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F2",
+    "problem": "The MIN function should be applied to the 'nano' column (B2:B7), not the 'small' column (C2:C7).",
+    "fix": "=MIN(B2:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G2",
+    "problem": "The MAX function should be applied to the 'nano' column (B2:B7), not the 'small' column (C2:C7).",
+    "fix": "=MAX(B2:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!E3",
+    "problem": "The formula should be calculating the average of the 'nano' column (B3:B7), not the average of the 'small' column (C3:C7).",
+    "fix": "=AVERAGE(B3:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F3",
+    "problem": "The MIN function should be applied to the 'nano' column (B3:B7), not the 'small' column (C3:C7).",
+    "fix": "=MIN(B3:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G3",
+    "problem": "The MAX function should be applied to the 'nano' column (B3:B7), not the 'small' column (C3:C7).",
+    "fix": "=MAX(B3:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!E4",
+    "problem": "The formula should be calculating the average of the 'nano' column (B4:B7), not the average of the 'large' column (D4:D7).",
+    "fix": "=AVERAGE(B4:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F4",
+    "problem": "The MIN function should be applied to the 'nano' column (B4:B7), not the 'large' column (D4:D7).",
+    "fix": "=MIN(B4:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G4",
+    "problem": "The MAX function should be applied to the 'nano' column (B4:B7), not the 'large' column (D4:D7).",
+    "fix": "=MAX(B4:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!E5",
+    "problem": "The formula should be calculating the average of the 'nano' column (B5:B7), not the average of the 'large' column (D5:D7).",
+    "fix": "=AVERAGE(B5:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F5",
+    "problem": "The MIN function should be applied to the 'nano' column (B5:B7), not the 'large' column (D5:D7).",
+    "fix": "=MIN(B5:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G5",
+    "problem": "The MAX function should be applied to the 'nano' column (B5:B7), not the 'large' column (D5:D7).",
+    "fix": "=MAX(B5:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!E6",
+    "problem": "The formula should be calculating the average of the 'nano' column (B6:B7), not the average of the 'large' column (D6:D7).",
+    "fix": "=AVERAGE(B6:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F6",
+    "problem": "The MIN function should be applied to the 'nano' column (B6:B7), not the 'large' column (D6:D7).",
+    "fix": "=MIN(B6:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G6",
+    "problem": "The MAX function should be applied to the 'nano' column (B6:B7), not the 'large' column (D6:D7).",
+    "fix": "=MAX(B6:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!E7",
+    "problem": "The formula should be calculating the average of the 'nano' column (B7:B7), not the average of the 'large' column (D7:D7).",
+    "fix": "=AVERAGE(B7:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F7",
+    "problem": "The MIN function should be applied to the 'nano' column (B7:B7), not the 'large' column (D7:D7).",
+    "fix": "=MIN(B7:B7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G7",
+    "problem": "The MAX function should be applied to the 'nano' column (B7:B7), not the 'large' column (D7:D7).",
+    "fix": "=MAX(B7:B7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

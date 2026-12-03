@@ -1,0 +1,31 @@
+{
+ "key": "2dfbc2ece9b64cf2",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet:Comparison!C2",
+    "problem": "The value 150 is hard-coded instead of being a formula referencing Inputs!B3.",
+    "fix": "Change to =Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:Comparison!C4",
+    "problem": "The value 0 is hard-coded instead of being a formula referencing Inputs!B5.",
+    "fix": "Change to =Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:Comparison!I3",
+    "problem": "The formula should reference the correct cells for the SUM function.",
+    "fix": "Change to =SUM(F3:H3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:Comparison!I4",
+    "problem": "The formula should reference the correct cells for the SUM function.",
+    "fix": "Change to =SUM(F4:H4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

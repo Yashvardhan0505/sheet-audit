@@ -1,0 +1,13 @@
+{
+ "key": "4d9e0c6fa77cfd8a",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Comparison!I4",
+    "problem": "The formula in I4 should be =SUM(F4:H4) - C4, as the price per month should be subtracted from the total score.",
+    "fix": "=SUM(F4:H4) - C4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "key": "48e51a8601ded3d9",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 2,
+    "reason": "The formula in B2 is correctly set to reference Inputs!B3, which is 150. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "The formula in C2 is correctly set to reference Inputs!B4, which is 100000. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "The formula in D2 is correctly set to reference Inputs!B5, which is 50. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "The formula in E2 is correctly set to reference Inputs!B6, which is 0.05. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "The formula in F2 is correctly set to sum the values in B2:E2. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 7,
+    "reason": "The formula in G2 is correctly set to multiply the value in F2 by Inputs!B7, which is 500. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 8,
+    "reason": "The formula in B3 is correctly set to reference Inputs!B3, which is 150. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 9,
+    "reason": "The formula in C3 is correctly set to reference Inputs!B4, which is 100000. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 10,
+    "reason": "The formula in D3 is correctly set to reference Inputs!B5, which is 50. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 11,
+    "reason": "The formula in E3 is correctly set to reference Inputs!B6, which is 0.05. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 12,
+    "reason": "The formula in F3 is correctly set to sum the values in B3:E3. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 13,
+    "reason": "The formula in G3 is correctly set to multiply the value in F3 by Inputs!B7, which is 500. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 14,
+    "reason": "The formula in B4 is correctly set to reference Inputs!B3, which is 150. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 15,
+    "reason": "The formula in C4 is correctly set to reference Inputs!B4, which is 100000. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 16,
+    "reason": "The formula in D4 is correctly set to reference Inputs!B5, which is 50. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 17,
+    "reason": "The formula in E4 is correctly set to reference Inputs!B6, which is 0.05. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 18,
+    "reason": "The formula in F4 is correctly set to sum the values in B4:E4. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 19,
+    "reason": "The formula in G4 is correctly set to multiply the value in F4 by Inputs!B7, which is 500. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 20,
+    "reason": "The formula in B5 is correctly set to reference Inputs!B3, which is 150. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 21,
+    "reason": "The formula in C5 is correctly set to reference Inputs!B4, which is 100000. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 22,
+    "reason": "The formula in D5 is correctly set to reference Inputs!B5, which is 50. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 23,
+    "reason": "The formula in E5 is correctly set to reference Inputs!B6, which is 0.05. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 24,
+    "reason": "The formula in F5 is correctly set to sum the values in B5:E5. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   },
+   {
+    "id": 25,
+    "reason": "The formula in G5 is correctly set to multiply the value in F5 by Inputs!B7, which is 500. Inputs!D3 is not used in this formula, so it being empty does not affect the calculation.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

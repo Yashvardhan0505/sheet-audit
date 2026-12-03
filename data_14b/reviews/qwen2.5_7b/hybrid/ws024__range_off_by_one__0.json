@@ -1,0 +1,22 @@
+{
+ "key": "c021579a3943632e",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 is different from the pattern in E3, but the pattern in E3 is not followed in the rest of the sheet. The formula in E2 is correct for the context of the first month.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formulas in B6 to B15 are incorrect as they read B2, which is empty, and B$3, which is also empty. This will always result in 0, which is not the intended behavior.",
+    "verdict": "mistake"
+   },
+   {
+    "id": 2,
+    "reason": "The formulas in B20, Forecast!D2, Forecast!D3, etc., read B$5, which is empty, and 'Inputs'!B5, which is also empty. This will always result in 0, which is not the intended behavior.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

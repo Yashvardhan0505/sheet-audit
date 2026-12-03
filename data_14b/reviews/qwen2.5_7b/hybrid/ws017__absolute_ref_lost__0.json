@@ -1,0 +1,12 @@
+{
+ "key": "aeec5872d85708b8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F5 uses a different approach to calculate the cost of MTTR, which might be intended to reflect a different method or a specific scenario where the number of incidents in the current month (C5) is multiplied by the previous month's MTTR (D4) and the rate per hour for incident resolution (D5). This could be a custom calculation to account for a varying MTTR over months.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

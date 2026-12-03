@@ -1,0 +1,19 @@
+{
+ "key": "11c63b0727652475",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Comparison!C2",
+    "problem": "The value 150 is hard-coded instead of being a formula referencing Inputs!B3.",
+    "fix": "Change to =Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Comparison!C4",
+    "problem": "The value 0 is hard-coded instead of being a formula referencing Inputs!B4.",
+    "fix": "Change to =Inputs!B4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

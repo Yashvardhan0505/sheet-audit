@@ -1,0 +1,25 @@
+{
+ "key": "f7952ffc5d3a7433",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!C6",
+    "problem": "Formula should be =Inputs!B4*Inputs!$B$6^($A6-1)",
+    "fix": "=Inputs!B4*Inputs!$B$6^($A6-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!D6",
+    "problem": "Formula should be =B6*C6",
+    "fix": "=B6*C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "Formula should be =SUM(D2:D6)",
+    "fix": "=SUM(D2:D6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

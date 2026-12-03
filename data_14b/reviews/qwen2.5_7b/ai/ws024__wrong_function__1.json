@@ -1,0 +1,31 @@
+{
+ "key": "0497d128fe96edaf",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6: =B2*(1+B$3) -> 0",
+    "problem": "The formula should start with the value from B2, not B6. The formula should be =B2*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B12: =AVERAGE(E2:E11) -> 0",
+    "problem": "The range should include the last month, which is month 10. The formula should be =AVERAGE(E2:E10).",
+    "fix": "=AVERAGE(E2:E10)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!A11: \"10\"",
+    "problem": "This should be a formula referencing the number of forecast months, which is 10.",
+    "fix": "=AVERAGE(Inputs!A4:A4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12: =AVERAGE(E2:E11) -> 0",
+    "problem": "The formula should calculate the total cost, not the average cost. The formula should be =SUM(E2:E10).",
+    "fix": "=SUM(E2:E10)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

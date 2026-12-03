@@ -1,0 +1,12 @@
+{
+ "key": "9a6ec6bf8b770d01",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in H6 is incorrect as it subtracts G6 from F6 instead of adding them, which does not follow the pattern established in previous rows.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

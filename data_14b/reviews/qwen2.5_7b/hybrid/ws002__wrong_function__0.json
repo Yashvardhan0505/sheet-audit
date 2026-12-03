@@ -1,0 +1,12 @@
+{
+ "key": "8fd495e4769ca219",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D9 calculates the average of the total costs for each sprint, while C9 sums up the overhead costs. These are different calculations and the formulas are serving distinct purposes.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

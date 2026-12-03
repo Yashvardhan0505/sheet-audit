@@ -1,0 +1,12 @@
+{
+ "key": "1823840214b77a9f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in H6 is different because the total cost for May is calculated as the sum of the cost of MTTR and MTTD, but in May, the cost of MTTD is negative, which means the total cost should be the difference between the two costs.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

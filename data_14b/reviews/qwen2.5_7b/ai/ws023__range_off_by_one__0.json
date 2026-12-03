@@ -1,0 +1,31 @@
+{
+ "key": "18031e6eef004bf2",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Warm Standby!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$K$3*24*30*12 to calculate the annual cost of VMs, not the monthly cost.",
+    "fix": "=Inputs!$D$3*Inputs!$K$3*24*30*12",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$L$3*24*30*12 to calculate the annual cost of VMs, not the monthly cost.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30*12",
+    "confidence": "high"
+   },
+   {
+    "cell": "Warm Standby!B14",
+    "problem": "The formula should be =B11+B13 to calculate the total recovery cost, but it is correct.",
+    "fix": "none",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Pilot Light!B14",
+    "problem": "The formula should be =B11+B13 to calculate the total recovery cost, but it is correct.",
+    "fix": "none",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

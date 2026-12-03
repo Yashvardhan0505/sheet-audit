@@ -1,0 +1,19 @@
+{
+ "key": "63881868cb1e6c33",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!D4",
+    "problem": "The formula should be =D3*(1+Inputs!C4) instead of =D2*(1+Inputs!C4)",
+    "fix": "=D3*(1+Inputs!C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!C4",
+    "problem": "The formula should be =C3*(1+Inputs!C3) instead of =C3*(1+Inputs!C3)",
+    "fix": "=C3*(1+Inputs!C3)",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

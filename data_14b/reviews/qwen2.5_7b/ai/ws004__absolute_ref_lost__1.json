@@ -1,0 +1,49 @@
+{
+ "key": "08313078616dd00f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!B3",
+    "problem": "Formula should reference the correct cell for monthly growth rate and initial storage.",
+    "fix": "=Inputs!B2*(1+Inputs!$B$3)^($A3-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!C3",
+    "problem": "Formula should reference the correct cell for cost per GB and inflation adjustment factor.",
+    "fix": "=Inputs!B4*Inputs!$B$6^($A3-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!D3",
+    "problem": "Formula should reference the correct cells for storage and cost per GB.",
+    "fix": "=B3*C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E3",
+    "problem": "Formula should reference the correct cell for total monthly cost.",
+    "fix": "=D3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "Formula should reference the correct cell for total monthly cost.",
+    "fix": "=D5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "Formula should reference the correct cell for total monthly cost.",
+    "fix": "=D6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E7",
+    "problem": "Formula should reference the correct cell for total monthly cost.",
+    "fix": "=D7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

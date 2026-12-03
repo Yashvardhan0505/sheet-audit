@@ -1,0 +1,17 @@
+{
+ "key": "f12d1f123243c0cb",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in I3 sums up the correct range of scores, but the pattern of I2 suggests it should sum up a different range. However, the range in I3 is correct for the scores provided.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The value in Inputs!B5 is 0, which is correctly interpreted as the price for Tool C. The formula in C4 is intended to read this value.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

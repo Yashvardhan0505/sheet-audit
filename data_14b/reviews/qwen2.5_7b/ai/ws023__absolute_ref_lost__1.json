@@ -1,0 +1,19 @@
+{
+ "key": "ec364e7293b4f6ab",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$L$3*24*30 to match the calculation in the Warm Standby sheet.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B13",
+    "problem": "The formula should be =Inputs!$H$3*Inputs!$J$3*Inputs!$L$3 to match the calculation in the Warm Standby sheet.",
+    "fix": "=Inputs!$H$3*Inputs!$J$3*Inputs!$L$3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

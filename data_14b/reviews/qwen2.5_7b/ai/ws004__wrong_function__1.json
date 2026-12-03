@@ -1,0 +1,19 @@
+{
+ "key": "6cfd0c1925cc052c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!E3",
+    "problem": "AVERAGE should be SUM",
+    "fix": "Replace =AVERAGE(D2:D2) with =SUM(D2:D2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "SUM range is missing the current row",
+    "fix": "Replace =SUM(D5:D5) with =SUM(D2:D6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

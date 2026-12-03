@@ -1,0 +1,25 @@
+{
+ "key": "bd73d7f2598bf989",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B5",
+    "problem": "The formula should be a formula referencing Inputs!$B$3*4, not a hardcoded value.",
+    "fix": "=Inputs!$B$3*4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be a formula referencing Inputs!$D$3*Inputs!$L$3*24*30, not a hardcoded value.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B9",
+    "problem": "The formula should be a formula referencing Inputs!$J$3*Inputs!$L$3*24, not a hardcoded value.",
+    "fix": "=Inputs!$J$3*Inputs!$L$3*24",
+    "confidence": "high"
+   }
+  ]
+ }
+}

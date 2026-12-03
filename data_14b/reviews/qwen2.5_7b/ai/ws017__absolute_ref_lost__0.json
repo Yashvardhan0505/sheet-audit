@@ -1,0 +1,91 @@
+{
+ "key": "876f70a373fe5384",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!D2",
+    "problem": "Formula should reference Inputs!C5, not Inputs!C3",
+    "fix": "Change to =Inputs!C5 -> 4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!E2",
+    "problem": "Formula should reference Inputs!C6, not Inputs!C3",
+    "fix": "Change to =Inputs!C6 -> 2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F2",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C2*$D$3*D2 -> 320",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G2",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C2*$C$3*E2 -> 880",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F3",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C3*$D$3*D3 -> 352",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G3",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C3*$C$3*E3 -> 968",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F4",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C4*$D$3*D4 -> 400",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G4",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C4*$C$3*E4 -> 1100",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F5",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C5*$D$3*D5 -> 448",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G5",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C5*$C$3*E5 -> 1232",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F6",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C6*$D$3*D6 -> 480",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G6",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C6*$C$3*E6 -> 1320",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F7",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C7*$D$3*D7 -> 512",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G7",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C7*$C$3*E7 -> 1408",
+    "confidence": "high"
+   }
+  ]
+ }
+}

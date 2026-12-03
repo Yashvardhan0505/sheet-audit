@@ -1,0 +1,12 @@
+{
+ "key": "21dcd68b631d1fd8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The value 0 in C4 is not a result of a formula but a direct input, which might be intended to represent a scenario where Tool C is free or not applicable. The flagged cell is not a mistake that would give a wrong number.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

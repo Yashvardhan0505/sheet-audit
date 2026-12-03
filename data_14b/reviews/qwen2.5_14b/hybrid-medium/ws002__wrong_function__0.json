@@ -1,0 +1,12 @@
+{
+ "key": "ca83f3a4e9fedbbf",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D9 uses AVERAGE instead of SUM, which calculates the average of the total costs for each sprint rather than the total sum. This is likely not intended as it does not align with the pattern of summing costs in other cells.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

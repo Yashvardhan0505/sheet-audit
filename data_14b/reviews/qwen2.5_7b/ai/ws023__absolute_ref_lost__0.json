@@ -1,0 +1,19 @@
+{
+ "key": "427a9a826bab7cb4",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B9",
+    "problem": "The formula should be =Inputs!$J$3*Inputs!$L$3*24, but it is using J4 which is not defined in the Inputs sheet.",
+    "fix": "Replace J4 with J3 in the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Warm Standby!B13",
+    "problem": "The formula should be =Inputs!$H$3*Inputs!$J$3*Inputs!$K$3, but it is using H3, J3, and K3 which are already correct.",
+    "fix": "No change needed, this is likely intended.",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

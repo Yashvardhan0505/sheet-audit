@@ -1,0 +1,79 @@
+{
+ "key": "03bd0babd5c3caa8",
+ "answer": {
+  "findings": [
+   {
+    "cell": "B3!Burndown!B3",
+    "problem": "The value 1000 is hardcoded, while the formula should be a formula to calculate the actual story points for the first sprint based on the initial backlog and velocity.",
+    "fix": "Use a formula like `=$B$9/$B$2/$B$5` to calculate the actual story points for the first sprint.",
+    "confidence": "high"
+   },
+   {
+    "cell": "D3!Burndown!D3",
+    "problem": "The formula references itself incorrectly. It should reference the previous row's ideal story points, not itself.",
+    "fix": "Change the formula to `=D$2+$B$5*$B$7`",
+    "confidence": "high"
+   },
+   {
+    "cell": "E3!Burndown!E3",
+    "problem": "The formula references the remaining backlog incorrectly. It should subtract the actual story points from the remaining backlog of the previous row.",
+    "fix": "Change the formula to `=E$2-C3`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3!Burndown!F3",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C3)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4!Burndown!F4",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C4)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5!Burndown!F5",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C5)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6!Burndown!F6",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C6)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7!Burndown!F7",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C7)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8!Burndown!F8",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C8)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9!Burndown!F9",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C9)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10!Burndown!F10",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C10)`",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11!Burndown!F11",
+    "problem": "The formula references the actual story points incorrectly. It should sum the actual story points up to the current row.",
+    "fix": "Change the formula to `=SUM(C$3:C11)`",
+    "confidence": "high"
+   }
+  ]
+ }
+}

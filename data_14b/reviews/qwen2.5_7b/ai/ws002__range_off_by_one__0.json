@@ -1,0 +1,13 @@
+{
+ "key": "5b93db99d414e3ed",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Budget!E9",
+    "problem": "The formula should be =SUM(E2:E7) instead of =SUM(E2:E6) to include the total contingency cost for the 6th sprint.",
+    "fix": "=SUM(E2:E7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

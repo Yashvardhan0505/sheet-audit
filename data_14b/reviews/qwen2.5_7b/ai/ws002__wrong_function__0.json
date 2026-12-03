@@ -1,0 +1,13 @@
+{
+ "key": "87d7573b73fed7de",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!D9",
+    "problem": "AVERAGE should be SUM",
+    "fix": "Replace =AVERAGE(D2:D7) with =SUM(D2:D7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

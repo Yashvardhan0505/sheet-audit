@@ -1,0 +1,12 @@
+{
+ "key": "1056e35866c9c1b0",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The value in D3 is correctly calculated as the ideal story points for Sprint 1 based on the given inputs. The formula in D4 correctly adds the ideal story points for the next sprint, maintaining the pattern.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

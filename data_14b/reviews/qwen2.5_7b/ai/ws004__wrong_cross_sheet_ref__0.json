@@ -1,0 +1,37 @@
+{
+ "key": "4ee2601f7153f3cd",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!C3",
+    "problem": "Formula should reference Inputs!B5 for Inflation Rate, not Inputs!$B$6.",
+    "fix": "Change formula to =Inputs!B5*Inputs!$B$6^($A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!D3",
+    "problem": "Incorrect reference to D2 in SUM formula.",
+    "fix": "Change formula to =SUM(D2:D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "Incorrect formula, should be a SUM of the Total Monthly Cost column.",
+    "fix": "Change formula to =D5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "Incorrect formula, should be a SUM of the Total Monthly Cost column.",
+    "fix": "Change formula to =D6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E7",
+    "problem": "Incorrect formula, should be a SUM of the Total Monthly Cost column.",
+    "fix": "Change formula to =D7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

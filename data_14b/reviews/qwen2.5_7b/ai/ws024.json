@@ -1,0 +1,31 @@
+{
+ "key": "93a33174a4a4053c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6: =B2*(1+B$3) -> 0",
+    "problem": "The formula should start with the value from B2, not B6. The formula should be =B2*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B16: =AVERAGE(B6:B15) -> 0",
+    "problem": "The formula should be =AVERAGE(B6:B16) to include the 10th month.",
+    "fix": "=AVERAGE(B6:B16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B20: =B19*B$5 -> 0",
+    "problem": "The formula should be =B19*B$5, but B19 is 0, which will result in 0. The value in B20 should be the total forecasted credits, not the total cost.",
+    "fix": "Remove the formula and enter the value directly: 1200",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12: =SUM(E2:E11) -> 0",
+    "problem": "The formula should be =SUM(E2:E10) to include the 10th month.",
+    "fix": "=SUM(E2:E10)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

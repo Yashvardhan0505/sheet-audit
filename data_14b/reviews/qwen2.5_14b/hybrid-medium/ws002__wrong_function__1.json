@@ -1,0 +1,12 @@
+{
+ "key": "2343765963080c40",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "F9 uses AVERAGE instead of SUM, which does not match the pattern of E9. However, F9 is calculating the average of the contingency total costs for each sprint, not the sum, which could be intentional for a different kind of analysis.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

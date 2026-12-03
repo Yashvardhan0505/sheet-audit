@@ -1,0 +1,25 @@
+{
+ "key": "4acb0e0bfe75ff91",
+ "answer": {
+  "findings": [
+   {
+    "cell": "OKRs!F2",
+    "problem": "The formula should reference Inputs!B2, not Inputs!B3.",
+    "fix": "Change the formula to =Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!G3",
+    "problem": "The formula should be (D3-E3)*F3*C3, but it is missing the multiplication operator.",
+    "fix": "Change the formula to =(D3-E3)*F3*C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!G7",
+    "problem": "The formula should be (D7-E7)*F7*C7, but it is missing the multiplication operator.",
+    "fix": "Change the formula to =(D7-E7)*F7*C7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

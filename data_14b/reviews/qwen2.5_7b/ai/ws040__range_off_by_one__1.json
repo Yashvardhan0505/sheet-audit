@@ -1,0 +1,37 @@
+{
+ "key": "568baab408fedec0",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!B3",
+    "problem": "The formula should be =Inputs!B2*Inputs!B7, but it is missing the multiplication operator.",
+    "fix": "=Inputs!B2*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!C3",
+    "problem": "The formula should be =Inputs!B3*Inputs!B8, but it is missing the multiplication operator.",
+    "fix": "=Inputs!B3*Inputs!B8",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!D3",
+    "problem": "The formula should be =Inputs!B4*Inputs!B9, but it is missing the multiplication operator.",
+    "fix": "=Inputs!B4*Inputs!B9",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!E3",
+    "problem": "The formula should be =Inputs!B5*Inputs!B10, but it is missing the multiplication operator.",
+    "fix": "=Inputs!B5*Inputs!B10",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!F5",
+    "problem": "The formula should be =SUM(F3:F4), but it is missing the closing parenthesis.",
+    "fix": "=SUM(F3:F4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

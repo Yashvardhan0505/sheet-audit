@@ -1,0 +1,250 @@
+{
+ "title": "AWS Cost Estimate for Three-Tier Web App",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Monthly Base Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "EC2 Compute (Hourly Rate)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ">=0.0125"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "EBS Storage (GB per month)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ">=0.025"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Data Transfer Out (GB per month)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ">=0.000125"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Growth Rate (%)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Instance Count (Compute)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ">=1"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Storage Capacity (GB)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ">=100000"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Data Transfer (GB)"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": ">=1000000"
+    }
+   ]
+  },
+  {
+   "name": "Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Monthly AWS Cost Estimate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Compute Costs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Storage Costs"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Data Transfer Costs"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Month 1"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Month 2"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Month 3"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Month 4"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Month 5"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Month 6"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=B6*B2*$B$2"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B6*B2*$B$2"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B6*B2*$B$2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=B6*B2*$B$2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=B6*B2*$B$2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=B6*B2*$B$2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B7*$B$3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B7*$B$3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B7*$B$3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B7*$B$3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=B7*$B$3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=B7*$B$3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B8*$B$4*(1+$B$5)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B8*$B$4*(1+$B$5)^2"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B8*$B$4*(1+$B$5)^3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B8*$B$4*(1+$B$5)^4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=B8*$B$4*(1+$B$5)^5"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=B8*$B$4*(1+$B$5)^6"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=SUM(B2:G2, B3:G3, B4:G4)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "monthly AWS cost estimate for a three-tier web app (compute, storage, data transfer)",
+  "model": "qwen2.5:7b",
+  "seed": 0
+ }
+}

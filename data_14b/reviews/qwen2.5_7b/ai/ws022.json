@@ -1,0 +1,25 @@
+{
+ "key": "2acd3e7882ddd770",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Cost Estimate!E2",
+    "problem": "The formula should be =AVERAGE(B2:D2) instead of =AVERAGE(B2:B7) to correctly average the values for the first month.",
+    "fix": "=AVERAGE(B2:D2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G2",
+    "problem": "The formula should be =MAX(B2:D2) instead of =MAX(B2:B7) to correctly find the maximum value for the first month.",
+    "fix": "=MAX(B2:D2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F2",
+    "problem": "The formula should be =MIN(B2:D2) instead of =MIN(B2:B7) to correctly find the minimum value for the first month.",
+    "fix": "=MIN(B2:D2)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

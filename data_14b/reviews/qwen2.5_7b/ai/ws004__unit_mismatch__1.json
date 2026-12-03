@@ -1,0 +1,37 @@
+{
+ "key": "899053a6274ef8ed",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!D2",
+    "problem": "The formula in D2 should reference the correct cell from the Inputs sheet, which is Inputs!B2, not Inputs!B4.",
+    "fix": "Change the formula to =Inputs!B2*(1+Inputs!$B$3)^($A2-1)*Inputs!$B$6^($A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E3",
+    "problem": "The formula in E3 is incorrect. It should be a SUM of the total monthly costs, but it references the wrong cell.",
+    "fix": "Change the formula to =SUM(D2:D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E4",
+    "problem": "The formula in E4 is incorrect. It should be a SUM of the total monthly costs, but it references the wrong cell.",
+    "fix": "Change the formula to =SUM(D2:D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "The formula in E5 is incorrect. It should be a SUM of the total monthly costs, but it references the wrong cell.",
+    "fix": "Change the formula to =SUM(D2:D5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "The formula in E6 is incorrect. It should be a SUM of the total monthly costs, but it references the wrong cell.",
+    "fix": "Change the formula to =SUM(D2:D6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

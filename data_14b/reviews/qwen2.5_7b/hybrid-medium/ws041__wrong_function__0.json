@@ -1,0 +1,12 @@
+{
+ "key": "317c080186e009fb",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F2 calculates the average of the bugs, which is different from the sum of the bugs in the subsequent rows. This is intentional as it follows the pattern set in the first row.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

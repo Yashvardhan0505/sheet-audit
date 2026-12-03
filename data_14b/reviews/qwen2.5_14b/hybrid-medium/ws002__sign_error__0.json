@@ -1,0 +1,12 @@
+{
+ "key": "8b9e737e24bbd2f4",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F4 should follow the same pattern as F3, which is adding the contingency cost to the total cost. Subtracting the contingency cost in F4 is incorrect.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

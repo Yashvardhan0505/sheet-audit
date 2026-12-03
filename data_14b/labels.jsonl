@@ -58,3 +58,5 @@
 {"file": "ws025.xlsx", "sheet": "OKRs", "cell": "F7", "label": "false_alarm", "rule": "ai", "note": "F7 already reads Inputs!B7; AI's fix is the same formula"}
 {"file": "ws004.xlsx", "sheet": "Projection", "cell": "E3", "label": "mistake", "rule": "ai", "note": "E3 reads D2 instead of D3; AI found the right cell, its running-total fix is a guess"}
 {"file": "ws024.xlsx", "sheet": "Inputs", "cell": "B20", "label": "mistake", "rule": "ai", "note": "B20 labelled credits but computes cost (B19 x price); Total Cost row 21 is empty. AI's fix (type 1200) is bad"}
+{"file": "ws004.xlsx", "sheet": "Projection", "cell": "B3", "label": "mistake", "rule": "inconsistent_formula", "note": "uses $A2 (month 1) instead of $A3, so month 2 has no growth"}
+{"file": "ws004.xlsx", "sheet": "Projection", "cell": "C3", "label": "mistake", "rule": "inconsistent_formula", "note": "uses $A2 (month 1) instead of $A3, so month 2's cost per GB has no growth"}

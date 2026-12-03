@@ -1,0 +1,12 @@
+{
+ "key": "da7a8eac99869508",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F4 is calculating the total cost with contingency, which is the sum of the direct and overhead costs plus the contingency cost. The formula in F3 is also calculating the total cost with contingency. The difference in the formula is intentional to reflect the correct total cost with contingency for each sprint.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

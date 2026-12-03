@@ -1,0 +1,115 @@
+{
+ "key": "968677d73ee84697",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Payouts!B3",
+    "problem": "The formula in B3 is a copy of B2, but the growth rate should be applied to each quarter individually. B3 should be =B2*(1+Inputs!D3).",
+    "fix": "=B2*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!C3",
+    "problem": "The formula in C3 is a copy of C2, but the growth rate should be applied to each quarter individually. C3 should be =C2*(1+Inputs!D3).",
+    "fix": "=C2*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!D3",
+    "problem": "The formula in D3 is a copy of D2, but the growth rate should be applied to each quarter individually. D3 should be =D2*(1+Inputs!D3).",
+    "fix": "=D2*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!E3",
+    "problem": "The formula in E3 is a copy of E2, but the growth rate should be applied to each quarter individually. E3 should be =E2*(1+Inputs!D3).",
+    "fix": "=E2*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F3",
+    "problem": "The formula in F3 is a copy of F2, but the growth rate should be applied to each quarter individually. F3 should be =SUM(B3:E3).",
+    "fix": "=SUM(B3:E3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G3",
+    "problem": "The formula in G3 is a copy of G2, but the growth rate should be applied to each quarter individually. G3 should be =F3*Inputs!B7.",
+    "fix": "=F3*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!B4",
+    "problem": "The formula in B4 is a copy of B3, but the growth rate should be applied to each quarter individually. B4 should be =B3*(1+Inputs!D4).",
+    "fix": "=B3*(1+Inputs!D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!C4",
+    "problem": "The formula in C4 is a copy of C3, but the growth rate should be applied to each quarter individually. C4 should be =C3*(1+Inputs!D4).",
+    "fix": "=C3*(1+Inputs!D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!D4",
+    "problem": "The formula in D4 is a copy of D3, but the growth rate should be applied to each quarter individually. D4 should be =D3*(1+Inputs!D4).",
+    "fix": "=D3*(1+Inputs!D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!E4",
+    "problem": "The formula in E4 is a copy of E3, but the growth rate should be applied to each quarter individually. E4 should be =E3*(1+Inputs!D4).",
+    "fix": "=E3*(1+Inputs!D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F4",
+    "problem": "The formula in F4 is a copy of F3, but the growth rate should be applied to each quarter individually. F4 should be =SUM(B4:E4).",
+    "fix": "=SUM(B4:E4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G4",
+    "problem": "The formula in G4 is a copy of G3, but the growth rate should be applied to each quarter individually. G4 should be =F4*Inputs!B7.",
+    "fix": "=F4*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!B5",
+    "problem": "The formula in B5 is a copy of B4, but the growth rate should be applied to each quarter individually. B5 should be =B4*(1+Inputs!D3).",
+    "fix": "=B4*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!C5",
+    "problem": "The formula in C5 is a copy of C4, but the growth rate should be applied to each quarter individually. C5 should be =C4*(1+Inputs!D3).",
+    "fix": "=C4*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!D5",
+    "problem": "The formula in D5 is a copy of D4, but the growth rate should be applied to each quarter individually. D5 should be =D4*(1+Inputs!D3).",
+    "fix": "=D4*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!E5",
+    "problem": "The formula in E5 is a copy of E4, but the growth rate should be applied to each quarter individually. E5 should be =E4*(1+Inputs!D3).",
+    "fix": "=E4*(1+Inputs!D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F5",
+    "problem": "The formula in F5 is a copy of F4, but the growth rate should be applied to each quarter individually. F5 should be =SUM(B5:E5).",
+    "fix": "=SUM(B5:E5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G5",
+    "problem": "The formula in G5 is a copy of G4, but the growth rate should be applied to each quarter individually. G5 should be =F5*Inputs!B7.",
+    "fix": "=F5*Inputs!B7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

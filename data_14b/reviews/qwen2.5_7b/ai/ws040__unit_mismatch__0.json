@@ -1,0 +1,31 @@
+{
+ "key": "26a3daf2b6555921",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!B4",
+    "problem": "The formula should be =B3*(1+Inputs!B6/100) to account for the monthly growth rate being a percentage.",
+    "fix": "=B3*(1+Inputs!B6/100)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!C4",
+    "problem": "The formula should be =C3*(1+Inputs!B6/100) to account for the monthly growth rate being a percentage.",
+    "fix": "=C3*(1+Inputs!B6/100)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!D4",
+    "problem": "The formula should be =D3*(1+Inputs!B6/100) to account for the monthly growth rate being a percentage.",
+    "fix": "=D3*(1+Inputs!B6/100)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!E4",
+    "problem": "The formula should be =E3*(1+Inputs!B6/100) to account for the monthly growth rate being a percentage.",
+    "fix": "=E3*(1+Inputs!B6/100)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

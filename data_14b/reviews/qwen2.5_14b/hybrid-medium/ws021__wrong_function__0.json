@@ -1,0 +1,12 @@
+{
+ "key": "4641825251fe6c7d",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "E3 uses AVERAGE(C$3:C3) which is just C3 itself, while E4 correctly subtracts the sum of story points from the previous sprint's remaining backlog. This is intended behavior as E3 is the first entry and E4 onwards follow the correct pattern.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

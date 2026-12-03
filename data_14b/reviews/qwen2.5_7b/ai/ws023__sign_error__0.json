@@ -1,0 +1,19 @@
+{
+ "key": "fbcd5d6997fe3870",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$L$3*24*30, but it is missing the multiplication by 30, which calculates the daily cost incorrectly.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30 -> 7200",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B14",
+    "problem": "The formula should be =B11-B13, but it is incorrectly subtracting the RTO cost, which should be added.",
+    "fix": "=B11+B13 -> 1850.8",
+    "confidence": "high"
+   }
+  ]
+ }
+}

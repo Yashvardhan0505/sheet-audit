@@ -1,0 +1,31 @@
+{
+ "key": "0c8d869c86610aa8",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6",
+    "problem": "Formula references itself, causing a cycle. The formula should be =B2*(1+B$3) instead of =B6*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B16",
+    "problem": "Formula references itself, causing a cycle. The formula should be =B2*(1+B$3)^4 instead of =B16*(1+B$3).",
+    "fix": "=B2*(1+B$3)^4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B20",
+    "problem": "Formula references a non-existent cell. The formula should be =B19*B$5.",
+    "fix": "=B19*B$5",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Forecast!B12",
+    "problem": "SUM function is missing the last row. The formula should be =SUM(E2:E12).",
+    "fix": "=SUM(E2:E12)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

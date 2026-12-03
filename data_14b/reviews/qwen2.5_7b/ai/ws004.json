@@ -1,0 +1,19 @@
+{
+ "key": "10d92ae3a455c175",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!E3",
+    "problem": "The formula in E3 should be =SUM(D2:D3) instead of =SUM(D2:D2) to include the current row in the sum.",
+    "fix": "Change the formula to =SUM(D2:D3).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5:E6",
+    "problem": "The formula in E5 and E6 should be =SUM(D2:D5) and =SUM(D2:D6) respectively to include the current row in the sum.",
+    "fix": "Change the formula in E5 to =SUM(D2:D5) and in E6 to =SUM(D2:D6).",
+    "confidence": "high"
+   }
+  ]
+ }
+}

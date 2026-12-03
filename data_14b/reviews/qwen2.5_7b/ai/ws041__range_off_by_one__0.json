@@ -1,0 +1,31 @@
+{
+ "key": "3dcaf822e2085a5c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G2: =F2*Inputs!B7 -> 150025",
+    "problem": "The formula should be `=F2*Inputs!B7/100` because `Inputs!B7` is the average bug payout in units, but the total bugs (F2) is in the count of bugs. Therefore, the payout should be divided by 100 to convert the bug count to the actual payout amount.",
+    "fix": "Change the formula to `=F2*Inputs!B7/100`",
+    "confidence": "high"
+   },
+   {
+    "cell": "G3: =F3*Inputs!B7 -> 150025",
+    "problem": "Similar to G2, the formula should be `=F3*Inputs!B7/100` to convert the bug count to the actual payout amount.",
+    "fix": "Change the formula to `=F3*Inputs!B7/100`",
+    "confidence": "high"
+   },
+   {
+    "cell": "G4: =F4*Inputs!B7 -> 150000",
+    "problem": "Similar to G2 and G3, the formula should be `=F4*Inputs!B7/100` to convert the bug count to the actual payout amount.",
+    "fix": "Change the formula to `=F4*Inputs!B7/100`",
+    "confidence": "high"
+   },
+   {
+    "cell": "G5: =F5*Inputs!B7 -> 150025",
+    "problem": "Similar to G2, G3, and G4, the formula should be `=F5*Inputs!B7/100` to convert the bug count to the actual payout amount.",
+    "fix": "Change the formula to `=F5*Inputs!B7/100`",
+    "confidence": "high"
+   }
+  ]
+ }
+}

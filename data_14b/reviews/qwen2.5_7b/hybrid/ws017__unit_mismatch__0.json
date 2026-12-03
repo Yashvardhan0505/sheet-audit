@@ -1,0 +1,12 @@
+{
+ "key": "0b17202027f9be03",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The value 30000 in C6 for 'May' is likely intended to represent a significant increase in the number of incidents, which would naturally lead to a much higher cost.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

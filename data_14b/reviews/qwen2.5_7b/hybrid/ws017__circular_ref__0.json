@@ -1,0 +1,12 @@
+{
+ "key": "88ee6f632b222ff4",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F8 is summing the 'Cost MTTR (USD)' column, while G8 sums the 'Cost MTTD (USD)' column. This is a difference in the metrics being calculated, and the discrepancy is intentional.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "key": "d4b80926278537f2",
+ "answer": {
+  "findings": [
+   {
+    "cell": "OKRs!G7",
+    "problem": "The formula in G7 should be a subtraction, not addition. The correct formula should be: =(D7-E7)*F7*C7",
+    "fix": "Replace =(D7+E7)*F7*C7 with =(D7-E7)*F7*C7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "key": "c32e3ff13eda4d40",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 3,
+    "reason": "The formula in E3 is summing the same cell (D2) twice, which is incorrect. It should follow the pattern of E4, summing a range of cells.",
+    "verdict": "mistake"
+   },
+   {
+    "id": 7,
+    "reason": "The formula in B7 is incorrect and should use the correct growth rate and adjustment factor. The formula in C7 is also incorrect and should use the correct adjustment factor. The formula in D7 is correct, but the value in B7 is incorrect.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

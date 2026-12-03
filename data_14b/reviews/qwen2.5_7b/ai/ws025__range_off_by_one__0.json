@@ -1,0 +1,43 @@
+{
+ "key": "fdb488c620379d6b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "OKRs!F2",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B2, not Inputs!B3.",
+    "fix": "Change the formula to =Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F3",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B3, not Inputs!B3.",
+    "fix": "Change the formula to =Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F4",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B4, not Inputs!B4.",
+    "fix": "Change the formula to =Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F5",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B5, not Inputs!B5.",
+    "fix": "Change the formula to =Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F6",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B6, not Inputs!B6.",
+    "fix": "Change the formula to =Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F7",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B7, not Inputs!B7.",
+    "fix": "Change the formula to =Inputs!B7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

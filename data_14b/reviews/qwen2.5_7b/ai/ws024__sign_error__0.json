@@ -1,0 +1,37 @@
+{
+ "key": "04aab9f7375fe671",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6: =B2*(1+B$3) -> 0",
+    "problem": "The formula should start with the value from B2, not B6. The formula should be =B2*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B12: =B12*(1+B$3) -> 0",
+    "problem": "This formula references itself, which is incorrect. It should reference B11 instead.",
+    "fix": "=B11*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B19: =SUM(B6:B15) -> 0",
+    "problem": "The SUM range is missing the last value B16, which is the average of the previous values.",
+    "fix": "=SUM(B6:B16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B20: =B19*B$5 -> 0",
+    "problem": "The formula should be based on the forecasted credits, which is in B17, not B19.",
+    "fix": "=B17*B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12: =SUM(E2:E11) -> 0",
+    "problem": "The SUM range is missing the last value E10, which is the total cost for the 10th month.",
+    "fix": "=SUM(E2:E10)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

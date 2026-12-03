@@ -1,0 +1,12 @@
+{
+ "key": "0916ab14e2b39258",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in C5 uses Inputs!B7, which is empty and thus evaluates to 0. This is consistent with the pattern in C4, where the overhead rate is correctly referenced as Inputs!$B$5. The empty cell in B7 does not affect the calculation as it multiplies by 0.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "key": "ac292ef76963cab4",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E3 is intended to sum the same cell (D2) twice, which is not the pattern for the rest of the cells where the formula sums a range of cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The value in D7 is the result of a formula that was copied from D6, and the difference is due to the formula being evaluated correctly. The value 14091179.726344 is the correct result of the formula.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

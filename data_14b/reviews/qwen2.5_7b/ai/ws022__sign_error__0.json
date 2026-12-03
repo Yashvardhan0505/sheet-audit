@@ -1,0 +1,31 @@
+{
+ "key": "33b10bc4cf36b077",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!D4",
+    "problem": "The formula should be =D3*(1+Inputs!C4) instead of =D3*(1-Inputs!C4)",
+    "fix": "=D3*(1+Inputs!C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!E4",
+    "problem": "The formula should be =AVERAGE(D2:D7) instead of =AVERAGE(D2:D7)",
+    "fix": "=AVERAGE(D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!F4",
+    "problem": "The formula should be =MIN(D2:D7) instead of =MIN(D2:D7)",
+    "fix": "=MIN(D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!G4",
+    "problem": "The formula should be =MAX(D2:D7) instead of =MAX(D2:D7)",
+    "fix": "=MAX(D2:D7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

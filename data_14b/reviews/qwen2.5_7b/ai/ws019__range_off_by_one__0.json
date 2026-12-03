@@ -1,0 +1,19 @@
+{
+ "key": "4bad416440275c3d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet:Comparison!I2",
+    "problem": "The formula in I2 should be =SUM(F2,G2,H2) to include the Support Score.",
+    "fix": "Change the formula to =SUM(F2,G2,H2).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:Comparison!I4",
+    "problem": "The formula in I4 should be =SUM(F4,G4,H4) to include the Support Score.",
+    "fix": "Change the formula to =SUM(F4,G4,H4).",
+    "confidence": "high"
+   }
+  ]
+ }
+}

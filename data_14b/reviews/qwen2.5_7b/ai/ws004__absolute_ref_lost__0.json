@@ -1,0 +1,43 @@
+{
+ "key": "ba46ca63e16a9311",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!C3",
+    "problem": "Formula should reference Inputs!B5 for Inflation Rate, not Inputs!B9.",
+    "fix": "Change formula to =Inputs!B5*Inputs!$B$6^($A3-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!D3",
+    "problem": "Incorrect reference to D2 instead of B3 and C3.",
+    "fix": "Change formula to =B3*C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E3",
+    "problem": "Incorrect formula, should be a SUM of D2 to D3, not D4 to D4.",
+    "fix": "Change formula to =SUM(D2:D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E4",
+    "problem": "Incorrect formula, should be a SUM of D2 to D4, not D4 to D4.",
+    "fix": "Change formula to =SUM(D2:D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "Incorrect formula, should be a SUM of D2 to D5, not D5 to D5.",
+    "fix": "Change formula to =SUM(D2:D5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "Incorrect formula, should be a SUM of D2 to D6, not D6 to D6.",
+    "fix": "Change formula to =SUM(D2:D6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

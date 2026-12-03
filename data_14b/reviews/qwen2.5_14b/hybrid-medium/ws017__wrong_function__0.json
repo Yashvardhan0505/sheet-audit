@@ -1,0 +1,12 @@
+{
+ "key": "a78ad9cc91fdc32b",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in Metrics!H8 calculates the average total cost over the months, which is a valid and different metric from the sum of the total costs (Metrics!G8). The average total cost provides a different perspective on the data and is not necessarily incorrect.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

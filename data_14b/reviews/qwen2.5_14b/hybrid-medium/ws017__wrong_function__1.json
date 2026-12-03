@@ -1,0 +1,12 @@
+{
+ "key": "d71f08d6cf41e59d",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in Metrics!F8 uses SUM to aggregate the total cost of MTTR across all months, while Metrics!G8 uses AVERAGE to find the average cost of MTTD across all months. These are different metrics and serve different purposes, so the discrepancy is expected and correct.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

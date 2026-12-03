@@ -1,0 +1,31 @@
+{
+ "key": "828efa6e4f3c81de",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Payouts!F2",
+    "problem": "The formula in F2 should be =SUM(B2:E2) instead of =SUM(B2:E2) to avoid redundancy and potential errors if the formula is copied.",
+    "fix": "=SUM(B2:E2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G3",
+    "problem": "The formula in G3 should be =F3*Inputs!B7 instead of =F3*Inputs!B7 to avoid redundancy and potential errors if the formula is copied.",
+    "fix": "=F3*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G4",
+    "problem": "The formula in G4 should be =F4*Inputs!B7 instead of =F4*Inputs!B7 to avoid redundancy and potential errors if the formula is copied.",
+    "fix": "=F4*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G5",
+    "problem": "The formula in G5 should be =F5*Inputs!B7 instead of =F5*Inputs!B7 to avoid redundancy and potential errors if the formula is copied.",
+    "fix": "=F5*Inputs!B7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

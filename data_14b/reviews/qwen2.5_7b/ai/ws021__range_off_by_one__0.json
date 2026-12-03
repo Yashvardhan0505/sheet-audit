@@ -1,0 +1,43 @@
+{
+ "key": "9712a53c966fe700",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =E2-SUM(C$3:C3) instead of =E3-SUM(C$3:C3).",
+    "fix": "E3: =E2-SUM(C$3:C3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =C3 instead of =SUM(C$3:C3).",
+    "fix": "F3: =C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =SUM(C$3:C7) instead of =SUM(C$3:C7).",
+    "fix": "F8: =SUM(C$3:C7)",
+    "confidence": "medium"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =SUM(C$3:C8) instead of =SUM(C$3:C9).",
+    "fix": "F9: =SUM(C$3:C8)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =SUM(C$3:C9) instead of =SUM(C$3:C10).",
+    "fix": "F10: =SUM(C$3:C9)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =SUM(C$3:C10) instead of =SUM(C$3:C11).",
+    "fix": "F11: =SUM(C$3:C10)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

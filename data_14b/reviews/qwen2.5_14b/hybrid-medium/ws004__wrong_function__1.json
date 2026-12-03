@@ -1,0 +1,12 @@
+{
+ "key": "fab47b3af851cdae",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E3 uses AVERAGE(D2:D2) which returns the value of D2 itself, whereas E4 uses SUM(D4:D4) which returns the value of D4. Since D2 and D4 have different values, the formulas are not equivalent, but E3 is likely intended to be an average of a range that will expand in future rows.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

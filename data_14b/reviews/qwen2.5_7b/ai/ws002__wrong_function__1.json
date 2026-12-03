@@ -1,0 +1,13 @@
+{
+ "key": "fd0630def6eb187e",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!F9",
+    "problem": "The formula should calculate the total cost with contingency for all sprints, not the average.",
+    "fix": "=SUM(F2:F7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

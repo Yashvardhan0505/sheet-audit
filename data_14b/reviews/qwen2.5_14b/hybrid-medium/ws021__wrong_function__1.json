@@ -1,0 +1,12 @@
+{
+ "key": "f8a14a0d778618ec",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F9 calculates the average of story points completed from sprint 1 to sprint 9, while the formula in F8 calculates the sum of story points completed up to sprint 8. These are different calculations and serve different purposes, so the change in formula is intentional.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

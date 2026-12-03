@@ -1,0 +1,22 @@
+{
+ "key": "3b8f320cfcfbe100",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 is different from the pattern in E3, but the pattern in E3 is not consistent with the rest of the sheet. The formula in E2 should be the same as in E3 for consistency, but it does not affect the overall calculation as the values in B2 and B6 are 0.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formulas in B6 to B11 and B12 are incorrect because they reference B2, which is empty and counts as 0. However, the intended calculation is to grow the credit usage based on the growth rate, and the formulas should reference B6 instead of B2. This is a mistake that would give a wrong number.",
+    "verdict": "mistake"
+   },
+   {
+    "id": 2,
+    "reason": "The formulas in B20, D2, D3, D4, D5, and others are incorrect because they reference B5, which is empty and counts as 0. The intended calculation is to multiply the forecasted credits by the cost per credit unit, and the formulas should reference B5 instead of B5. This is a mistake that would give a wrong number.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

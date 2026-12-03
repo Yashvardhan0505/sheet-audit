@@ -1,0 +1,19 @@
+{
+ "key": "0efaf77e54ec52a7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$L$3*24*30, but it is missing the multiplication by 30.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30 -> 7200",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B14",
+    "problem": "The total recovery cost should be the sum of the total monthly cost and RTO cost, but the RTO cost is incorrectly calculated.",
+    "fix": "B14: =B11+B13 -> 1930.48",
+    "confidence": "high"
+   }
+  ]
+ }
+}

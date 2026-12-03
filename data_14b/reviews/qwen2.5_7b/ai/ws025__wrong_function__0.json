@@ -1,0 +1,13 @@
+{
+ "key": "a0a1b2cd68666419",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Summary!A4",
+    "problem": "MIN instead of MAX",
+    "fix": "=MAX(OKRs!G2:G7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

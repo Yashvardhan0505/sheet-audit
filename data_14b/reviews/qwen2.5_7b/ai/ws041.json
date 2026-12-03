@@ -1,0 +1,25 @@
+{
+ "key": "665808cfa5993f76",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G2: =F2*Inputs!B7 -> 150025",
+    "problem": "The formula should be `=F2*Inputs!B7/100` because `Inputs!B7` is the average bug payout in units, but `F2` is the total bugs, which is a count. Multiplying a count by a monetary value should be divided by 100 to convert the count to a monetary value.",
+    "fix": "=F2*Inputs!B7/100",
+    "confidence": "high"
+   },
+   {
+    "cell": "B3: =B2*(1+Inputs!D3) -> 150",
+    "problem": "The formula should be `=B2*(1+Inputs!D3/100)` because `Inputs!D3` is a percentage growth rate, and it should be divided by 100 to convert it to a decimal.",
+    "fix": "=B2*(1+Inputs!D3/100)",
+    "confidence": "high"
+   },
+   {
+    "cell": "G6: =SUM(G2:G5) -> 600100",
+    "problem": "The formula should be `=SUM(G2:G5)/100` because each value in `G2:G5` is in units, but the result is in monetary values, so it should be divided by 100.",
+    "fix": "=SUM(G2:G5)/100",
+    "confidence": "high"
+   }
+  ]
+ }
+}

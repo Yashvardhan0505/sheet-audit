@@ -1,0 +1,55 @@
+{
+ "key": "ffd3a2d40de27cfd",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!B3",
+    "problem": "Formula should reference the correct initial storage value from Inputs!B2, not Inputs!B4.",
+    "fix": "=Inputs!B2*(1+Inputs!$B$3)^($A3-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!C3",
+    "problem": "Formula should reference the correct cost per GB from Inputs!B4, not Inputs!B4*Inputs!$B$6^($A3-1).",
+    "fix": "=Inputs!B4*Inputs!$B$6^($A3-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!D3",
+    "problem": "Formula should multiply the correct storage and cost values, not sum them.",
+    "fix": "=B3*C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E3",
+    "problem": "Formula should calculate the total monthly cost for the current month, not sum the previous row.",
+    "fix": "=D3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E4",
+    "problem": "Formula should calculate the total monthly cost for the current month, not sum the previous row.",
+    "fix": "=D4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "Formula should calculate the total monthly cost for the current month, not sum the previous row.",
+    "fix": "=D5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "Formula should calculate the total monthly cost for the current month, not sum the previous row.",
+    "fix": "=D6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E7",
+    "problem": "Formula should calculate the total monthly cost for the current month, not sum the previous row.",
+    "fix": "=D7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

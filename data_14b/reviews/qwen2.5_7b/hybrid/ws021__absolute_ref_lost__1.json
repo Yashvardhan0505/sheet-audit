@@ -1,0 +1,12 @@
+{
+ "key": "c95b0f1c21d94e1b",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D3 is calculating the ideal story points for the first sprint, which is different from the subsequent sprints where the formula updates the remaining backlog. The initial calculation is correct as it sets the baseline.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

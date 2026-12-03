@@ -1,0 +1,540 @@
+{
+ "title": "Kubernetes Cluster Capacity Plan",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Resource"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Node Count"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "CPU Capacity (GHz)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Memory Capacity (GB)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Storage Capacity (GB)"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Growth %"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Current Q1"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B10",
+     "type": "text",
+     "value": "Q1"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B12",
+     "type": "text",
+     "value": "Q2"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C13",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D13",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E13",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F13",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B14",
+     "type": "text",
+     "value": "Q3"
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C15",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D15",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E15",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F15",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B16",
+     "type": "text",
+     "value": "Q4"
+    },
+    {
+     "ref": "B17",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C17",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D17",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "E17",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "F17",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Resource"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Nodes"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "CPU (GHz)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Memory (GB)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Storage (GB)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Current Q1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!C8"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Inputs!D8"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=Inputs!E8"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "=Inputs!F8"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Q1"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=B2*(1+Inputs!B10/100)"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=C2*(1+Inputs!B10/100)"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=D2*(1+Inputs!B10/100)"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=E2*(1+Inputs!B10/100)"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "=F2*(1+Inputs!B10/100)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Q2"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B3*(1+Inputs!B11/100)"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=C3*(1+Inputs!B11/100)"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=D3*(1+Inputs!B11/100)"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=E3*(1+Inputs!B11/100)"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=F3*(1+Inputs!B11/100)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Q3"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B4*(1+Inputs!B12/100)"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=C4*(1+Inputs!B12/100)"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=D4*(1+Inputs!B12/100)"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=E4*(1+Inputs!B12/100)"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=F4*(1+Inputs!B12/100)"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Q4"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B5*(1+Inputs!B13/100)"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=C5*(1+Inputs!B13/100)"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=D5*(1+Inputs!B13/100)"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=E5*(1+Inputs!B13/100)"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "=F5*(1+Inputs!B13/100)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=SUM(B2:B6)"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=SUM(C2:C6)"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=SUM(D2:D6)"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=SUM(E2:E6)"
+    },
+    {
+     "ref": "F7",
+     "type": "number",
+     "value": "=SUM(F2:F6)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "Kubernetes cluster capacity plan for the next four quarters",
+  "model": "qwen2.5:7b",
+  "seed": 1
+ }
+}

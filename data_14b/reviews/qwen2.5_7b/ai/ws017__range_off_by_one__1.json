@@ -1,0 +1,31 @@
+{
+ "key": "1e8e08350cd8189b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!D2",
+    "problem": "Formula should reference Inputs!C5, not Inputs!C3",
+    "fix": "Change to =Inputs!C5 -> 4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!E2",
+    "problem": "Formula should reference Inputs!C6, not Inputs!C3",
+    "fix": "Change to =Inputs!C6 -> 2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F2",
+    "problem": "MTTR should be MTTR (hours) from Inputs, not Incident resolution rate",
+    "fix": "Change to =C2*$D$3*Inputs!C5 -> 320",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G2",
+    "problem": "MTTD should be MTTD (hours) from Inputs, not Incident detection rate",
+    "fix": "Change to =C2*$C$3*Inputs!C6 -> 880",
+    "confidence": "high"
+   }
+  ]
+ }
+}

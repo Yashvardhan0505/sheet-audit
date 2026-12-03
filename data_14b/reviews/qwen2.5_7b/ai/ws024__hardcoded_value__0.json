@@ -1,0 +1,25 @@
+{
+ "key": "00fef998f781aef8",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6:B15",
+    "problem": "These cells are supposed to grow based on the growth rate, but the initial value is 0, which will result in 0 for all subsequent cells due to the multiplication by (1+B$3). The initial value should be the current month's credits used (B2).",
+    "fix": "Change B6 to =B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B20",
+    "problem": "The formula in B20 should be based on the average of the forecasted credits, not the sum.",
+    "fix": "Change B20 to =B16*B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12",
+    "problem": "The formula in B12 should sum the total cost for all months, not just up to the 10th month.",
+    "fix": "Change B12 to =SUM(E2:E11)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

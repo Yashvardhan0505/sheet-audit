@@ -1,0 +1,31 @@
+{
+ "key": "d35325edaeb5d4b5",
+ "answer": {
+  "findings": [
+   {
+    "cell": "B10!C10",
+    "problem": "The value 28000 is entered directly instead of using a formula. The formula should be =C9+$B$5*$B$7 to maintain consistency with other rows.",
+    "fix": "=C9+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "B10!D10",
+    "problem": "The formula uses the wrong value for the initial backlog. It should be based on the updated actual story points in C10.",
+    "fix": "=D9+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "B10!E10",
+    "problem": "The formula for remaining backlog is incorrect. It should subtract the actual story points in C10 from the remaining backlog in E9.",
+    "fix": "=E9-C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "B10!F10",
+    "problem": "The formula for velocity is incorrect. It should subtract the actual story points in C10 from the cumulative actual story points in C9.",
+    "fix": "=SUM(C$3:C9)-C10",
+    "confidence": "high"
+   }
+  ]
+ }
+}

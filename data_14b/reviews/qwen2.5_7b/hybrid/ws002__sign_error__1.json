@@ -1,0 +1,12 @@
+{
+ "key": "54babb2781a4c08f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F7 is different because it is calculating the total cost without contingency, while the other cells are calculating the total cost with contingency.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

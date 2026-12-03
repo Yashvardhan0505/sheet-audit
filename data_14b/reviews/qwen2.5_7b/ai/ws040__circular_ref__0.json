@@ -1,0 +1,19 @@
+{
+ "key": "caed1cb3d7ab8072",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Cost Estimate!F3",
+    "problem": "The formula uses a SUM function with a range that is not properly defined. It should be =SUM(B3,E3:J3)",
+    "fix": "=SUM(B3,E3:J3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F5",
+    "problem": "The formula uses a SUM function with a range that is not properly defined. It should be =SUM(F3:F4)",
+    "fix": "=SUM(F3:F4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "key": "44e0112457839b67",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!F2",
+    "problem": "The formula should be =C2*$D$3*D2 to match the formula in Inputs!B3, which is the rate per hour for incident resolution.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G2",
+    "problem": "The formula should be =C2*$C$3*E2 to match the formula in Inputs!C3, which is the rate per hour for detection.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!H2",
+    "problem": "The formula should be =F2+G2 to match the formula in Inputs!B3, which is the rate per hour for detection.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

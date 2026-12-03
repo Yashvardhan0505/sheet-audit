@@ -1,0 +1,12 @@
+{
+ "key": "41feaaaeb25669e8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in B7 uses (1-Inputs!$B$3) instead of (1+Inputs!$B$3), which suggests a mistake since the growth rate should be positive.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

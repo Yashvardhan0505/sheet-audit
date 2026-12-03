@@ -1,0 +1,12 @@
+{
+ "key": "495de73a33e6fd2a",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F5 is summing the total costs for the first two months, which is not the intended pattern. The pattern in F4 is summing the individual cost components for a single month.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

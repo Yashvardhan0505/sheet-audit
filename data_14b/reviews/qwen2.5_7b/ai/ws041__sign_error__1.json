@@ -1,0 +1,19 @@
+{
+ "key": "6c4c8cccf74cbbce",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G2: =F2*Inputs!B7 -> 150025",
+    "problem": "The formula should be `=F2*Inputs!B7/100` because `Inputs!B7` is the average bug payout in units, but `F2` is the total bugs, which is a count. Multiplying a count by a monetary value should be divided by 100 to convert the count to a monetary value.",
+    "fix": "=F2*Inputs!B7/100",
+    "confidence": "high"
+   },
+   {
+    "cell": "G6: =SUM(G2:G5) -> 600100",
+    "problem": "The range `G2:G5` should include `G1` as well, which is the header and should not be included in the sum. The correct range should be `G2:G5` but the formula should be `=SUM(G2:G5)-G1` to exclude the header.",
+    "fix": "=SUM(G2:G5)-G1",
+    "confidence": "high"
+   }
+  ]
+ }
+}

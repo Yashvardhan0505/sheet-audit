@@ -1,0 +1,13 @@
+{
+ "key": "5e033222babd1818",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B9",
+    "problem": "The formula should be =Inputs!$J$3*Inputs!$L$3*24, not Inputs!$L$4*24.",
+    "fix": "=Inputs!$J$3*Inputs!$L$3*24",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "key": "fc74e136a1f2ddac",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6",
+    "problem": "The formula should be =B2*(1+B$3) instead of =B6*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B16",
+    "problem": "The formula should be =AVERAGE(B6:B15) instead of =AVERAGE(B6:B16).",
+    "fix": "=AVERAGE(B6:B15)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B17",
+    "problem": "The formula should be =MAX(B6:B15) instead of =MAX(B6:B16).",
+    "fix": "=MAX(B6:B15)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B18",
+    "problem": "The formula should be =MIN(B6:B15) instead of =MIN(B6:B16).",
+    "fix": "=MIN(B6:B15)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B19",
+    "problem": "The formula should be =SUM(B6:B15) instead of =SUM(B6:B16).",
+    "fix": "=SUM(B6:B15)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B20",
+    "problem": "The formula should be =SUM(B6:B15) instead of 0.",
+    "fix": "=SUM(B6:B15)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12",
+    "problem": "The formula should be =SUM(E2:E10) instead of =SUM(E2:E11).",
+    "fix": "=SUM(E2:E10)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

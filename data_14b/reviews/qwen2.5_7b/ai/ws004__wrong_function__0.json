@@ -1,0 +1,31 @@
+{
+ "key": "23585608cbea678a",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!E3",
+    "problem": "The formula in E3 is incorrect. It should be =SUM(D2:D3) instead of =SUM(D2:D2).",
+    "fix": "Change the formula in E3 to =SUM(D2:D3).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "The formula in E5 is incorrect. It should be =AVERAGE(D2:D5) instead of =AVERAGE(D5:D5).",
+    "fix": "Change the formula in E5 to =AVERAGE(D2:D5).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "The formula in E6 is incorrect. It should be =SUM(D2:D6) instead of =SUM(D6:D6).",
+    "fix": "Change the formula in E6 to =SUM(D2:D6).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E7",
+    "problem": "The formula in E7 is incorrect. It should be =SUM(D2:D7) instead of =SUM(D7:D7).",
+    "fix": "Change the formula in E7 to =SUM(D2:D7).",
+    "confidence": "high"
+   }
+  ]
+ }
+}

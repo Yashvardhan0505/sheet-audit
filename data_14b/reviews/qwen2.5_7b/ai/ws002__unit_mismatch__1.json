@@ -1,0 +1,43 @@
+{
+ "key": "96f5384821cad941",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!B2",
+    "problem": "The formula is a direct copy and should reference the correct input cell.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B3",
+    "problem": "The formula is a direct copy and should reference the correct input cell.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B4",
+    "problem": "The formula is a direct copy and should reference the correct input cell.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B5",
+    "problem": "The formula is a direct copy and should reference the correct input cell.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B6",
+    "problem": "The formula is a direct copy and should reference the correct input cell.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B7",
+    "problem": "The formula is a direct copy and should reference the correct input cell.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "key": "d84538d49f25bcf8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 is different from the pattern in E3, but the pattern in E3 is not followed in the rest of the sheet. The formula in E2 is specific to the first month and might be correct as intended.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formulas in B6 to B15 are incorrect as they read B2, which is empty, and B$3, which is the growth rate. This will always result in 0, which is not the intended behavior.",
+    "verdict": "mistake"
+   },
+   {
+    "id": 2,
+    "reason": "The formulas in B20, Forecast!D2, Forecast!D3, etc., read B$5, which is the cost per credit unit. This will always result in 0, which is not the intended behavior.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "key": "55501fa420e3f64f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E7 is intended to multiply the total cost (D7) by the contingency rate (Inputs!$B$6), but Inputs!B9 is a typo and should be Inputs!$B$6.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

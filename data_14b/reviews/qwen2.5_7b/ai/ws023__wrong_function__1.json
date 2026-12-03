@@ -1,0 +1,31 @@
+{
+ "key": "ba90b26f30b03607",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Warm Standby!B11",
+    "problem": "The formula uses AVERAGE instead of SUM, which is incorrect for calculating the total monthly cost.",
+    "fix": "Change the formula to =SUM(B4:B9)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Warm Standby!B13",
+    "problem": "The formula calculates RTO cost incorrectly. It should be based on the Warm Standby VM count, not the Pilot Light VM count.",
+    "fix": "Change the formula to =Inputs!$H$3 * Inputs!$J$3 * Inputs!$K$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Pilot Light!B11",
+    "problem": "The formula uses SUM instead of AVERAGE, which is incorrect for calculating the total monthly cost.",
+    "fix": "Change the formula to =AVERAGE(B4:B9)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Pilot Light!B13",
+    "problem": "The formula calculates RTO cost incorrectly. It should be based on the Pilot Light VM count, not the Warm Standby VM count.",
+    "fix": "Change the formula to =Inputs!$H$3 * Inputs!$J$3 * Inputs!$L$3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

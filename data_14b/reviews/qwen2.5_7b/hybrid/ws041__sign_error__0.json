@@ -1,0 +1,87 @@
+{
+ "key": "2e7edbb466c4675c",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 7,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 8,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 9,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 10,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 11,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 12,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 13,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 14,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   },
+   {
+    "id": 15,
+    "reason": "The formula in these cells is intended to use the growth rate from the Inputs sheet, but since the growth rate is set to 0.05, the effect of the growth rate is minimal and the cells are effectively hardcoded to their initial values. However, if the growth rate were to change, these formulas would need to be updated.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

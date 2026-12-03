@@ -1,0 +1,67 @@
+{
+ "key": "a98d0ba4b76354b6",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in Payouts!B3 and subsequent cells are intended to use the value from Inputs!B3, which is 200. However, the flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =B2*(1+Inputs!D3) for Payouts!B3, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in Payouts!C3 and subsequent cells are intended to use the value from Inputs!B4, which is 100. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =C2*(1+Inputs!D3) for Payouts!C3, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in Payouts!D3 and subsequent cells are intended to use the value from Inputs!B5, which is 50. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =D2*(1+Inputs!D3) for Payouts!D3, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "The formula in Payouts!E3 and subsequent cells are intended to use the value from Inputs!B6, which is 0.05. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =E2*(1+Inputs!D3) for Payouts!E3, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "The formula in Payouts!B4 and subsequent cells are intended to use the value from Inputs!B3, which is 200. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =B3*(1-Inputs!D3) for Payouts!B4, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "The formula in Payouts!C4 and subsequent cells are intended to use the value from Inputs!B4, which is 100. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =C3*(1+Inputs!D3) for Payouts!C4, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "The formula in Payouts!D4 and subsequent cells are intended to use the value from Inputs!B5, which is 50. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =D3*(1+Inputs!D3) for Payouts!D4, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 7,
+    "reason": "The formula in Payouts!E4 and subsequent cells are intended to use the value from Inputs!B6, which is 0.05. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =E4*(1+Inputs!D3) for Payouts!E4, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 8,
+    "reason": "The formula in Payouts!B5 and subsequent cells are intended to use the value from Inputs!B3, which is 200. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =B4*(1-Inputs!D3) for Payouts!B5, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 9,
+    "reason": "The formula in Payouts!C5 and subsequent cells are intended to use the value from Inputs!B4, which is 100. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =C4*(1+Inputs!D3) for Payouts!C5, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 10,
+    "reason": "The formula in Payouts!D5 and subsequent cells are intended to use the value from Inputs!B5, which is 50. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =D4*(1+Inputs!D3) for Payouts!D5, and similarly for other cells.",
+    "verdict": "intended"
+   },
+   {
+    "id": 11,
+    "reason": "The formula in Payouts!E5 and subsequent cells are intended to use the value from Inputs!B6, which is 0.05. The flagged message is incorrect because Inputs!D3 is not empty; it's just not referenced correctly in the formula. The formula should be =E5*(1+Inputs!D3) for Payouts!E5, and similarly for other cells.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

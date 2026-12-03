@@ -1,0 +1,19 @@
+{
+ "key": "e9ec8ebac6a49a40",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Projection!B7",
+    "problem": "Formula should be =Inputs!B2*(1+Inputs!$B$3)^($A7-1) instead of =Inputs!B2*(1-Inputs!$B$3)^($A7-1)",
+    "fix": "=Inputs!B2*(1+Inputs!$B$3)^($A7-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Projection!E3",
+    "problem": "Formula should be =SUM(D2:D3) instead of =SUM(D4:D4)",
+    "fix": "=SUM(D2:D3)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

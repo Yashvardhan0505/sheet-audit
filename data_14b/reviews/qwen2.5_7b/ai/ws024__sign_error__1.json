@@ -1,0 +1,31 @@
+{
+ "key": "595c264e12ce7266",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6",
+    "problem": "The formula in B6 should be =B2*(1+B$3) instead of =B2*(1-B$3). The growth rate should be added, not subtracted.",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B16",
+    "problem": "The formula in B16 should be =AVERAGE(B6:B15) instead of =AVERAGE(B6:B14). The range should include B15.",
+    "fix": "=AVERAGE(B6:B15)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B20",
+    "problem": "The formula in B20 should be =B16*B$5 instead of =B19*B$5. The sum of forecasted credits should be the average of the forecasted values, not the sum of the initial values.",
+    "fix": "=B16*B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12",
+    "problem": "The formula in B12 should be =SUM(E2:E10) instead of =SUM(E2:E11). The range should not include E11, which is empty.",
+    "fix": "=SUM(E2:E10)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

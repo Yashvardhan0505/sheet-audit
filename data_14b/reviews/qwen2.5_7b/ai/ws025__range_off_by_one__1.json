@@ -1,0 +1,43 @@
+{
+ "key": "eba01e83870d9e44",
+ "answer": {
+  "findings": [
+   {
+    "cell": "OKRs!F2",
+    "problem": "The formula should reference Inputs!B2, not Inputs!B3.",
+    "fix": "Change the formula to =Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F3",
+    "problem": "The formula should reference Inputs!B3, not Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F4",
+    "problem": "The formula should reference Inputs!B4, not Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F5",
+    "problem": "The formula should reference Inputs!B5, not Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F6",
+    "problem": "The formula should reference Inputs!B6, not Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F7",
+    "problem": "The formula should reference Inputs!B7, not Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

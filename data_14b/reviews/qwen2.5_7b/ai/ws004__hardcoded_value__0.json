@@ -1,0 +1,31 @@
+{
+ "key": "f825caecc1ef2b5a",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Projection!E3",
+    "problem": "The formula in E3 is a SUM of a single cell (D2:D2), which is incorrect. It should be SUM(D2:D3) to include the first two rows.",
+    "fix": "=SUM(D2:D3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E5",
+    "problem": "The formula in E5 is a SUM of a single cell (D5:D5), which is incorrect. It should be SUM(D4:D5) to include the previous row.",
+    "fix": "=SUM(D4:D5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E6",
+    "problem": "The formula in E6 is a SUM of a single cell (D6:D6), which is incorrect. It should be SUM(D4:D6) to include the previous row.",
+    "fix": "=SUM(D4:D6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Projection!E7",
+    "problem": "The formula in E7 is a SUM of a single cell (D7:D7), which is incorrect. It should be SUM(D4:D7) to include the previous row.",
+    "fix": "=SUM(D4:D7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

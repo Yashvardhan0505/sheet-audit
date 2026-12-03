@@ -1,0 +1,13 @@
+{
+ "key": "c11091946e37b531",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!F4",
+    "problem": "The formula in F4 should be =D4+E4, not =D4-E4.",
+    "fix": "=D4+E4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

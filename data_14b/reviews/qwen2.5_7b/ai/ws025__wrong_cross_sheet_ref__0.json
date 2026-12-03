@@ -1,0 +1,31 @@
+{
+ "key": "7b2529c799a51de7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "OKRs!F2",
+    "problem": "Formula references the wrong cell. It should be =Inputs!B2.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F5",
+    "problem": "Formula references the wrong cell. It should be =Inputs!B5.",
+    "fix": "=Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F6",
+    "problem": "Formula references the wrong cell. It should be =Inputs!B6.",
+    "fix": "=Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "OKRs!F7",
+    "problem": "Formula references the wrong cell. It should be =Inputs!B7.",
+    "fix": "=Inputs!B7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

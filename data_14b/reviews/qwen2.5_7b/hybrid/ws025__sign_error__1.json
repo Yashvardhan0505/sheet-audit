@@ -1,0 +1,12 @@
+{
+ "key": "2a6eee4bf3f9a3f3",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in G6 uses a different approach to calculate the score, which is not consistent with the pattern in G5. However, this could be intentional if the goal is to calculate the score differently for that specific key result.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

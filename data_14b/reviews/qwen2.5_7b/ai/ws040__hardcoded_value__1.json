@@ -1,0 +1,19 @@
+{
+ "key": "8cde59a0b5f7559c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!B3",
+    "problem": "The formula should be =Inputs!B2*Inputs!B7, but it is missing the multiplication operator.",
+    "fix": "=Inputs!B2*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!F5",
+    "problem": "The formula should be =SUM(F3:F4), but it is missing the SUM function.",
+    "fix": "=SUM(F3:F4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

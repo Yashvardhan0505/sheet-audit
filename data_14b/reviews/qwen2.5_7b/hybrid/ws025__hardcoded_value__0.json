@@ -1,0 +1,17 @@
+{
+ "key": "98cb1fa2c692565f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The value 0.0085 in G2 is computed by the formula =Inputs!B2, which is correct for that cell. The values in G3 and G4 are computed by formulas that reference the 'Current' values from the OKRs sheet, which are 0.85 and 0.8 respectively. These values are correct for the formulas in G3 and G4.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The values in G3 and G4 are computed by formulas that reference the 'Current' values from the OKRs sheet, which are 0.85 and 0.8 respectively. These values are correct for the formulas in G3 and G4.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

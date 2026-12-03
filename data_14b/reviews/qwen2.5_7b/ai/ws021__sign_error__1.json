@@ -1,0 +1,169 @@
+{
+ "key": "7ccb37f4c0ff8205",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =E2-SUM(C$3:C3) instead of =E3-SUM(C$3:C3).",
+    "fix": "E3: =E2-SUM(C$3:C3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D3",
+    "problem": "The formula should be =D2*$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D3: =D2*$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =C3 instead of =SUM(C$3:C3).",
+    "fix": "F3: =C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "E4",
+    "problem": "The formula should be =E3-SUM(C$4:C4) instead of =E4-SUM(C$4:C4).",
+    "fix": "E4: =E3-SUM(C$4:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D4",
+    "problem": "The formula should be =D3+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D4: =D3+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4",
+    "problem": "The formula should be =C4 instead of =SUM(C$3:C4).",
+    "fix": "F4: =C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "E5",
+    "problem": "The formula should be =E4-SUM(C$5:C5) instead of =E5-SUM(C$5:C5).",
+    "fix": "E5: =E4-SUM(C$5:C5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D5",
+    "problem": "The formula should be =D4+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D5: =D4+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5",
+    "problem": "The formula should be =C5 instead of =SUM(C$3:C5).",
+    "fix": "F5: =C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "E6",
+    "problem": "The formula should be =E5-SUM(C$6:C6) instead of =E6-SUM(C$6:C6).",
+    "fix": "E6: =E5-SUM(C$6:C6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D6",
+    "problem": "The formula should be =D5+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D6: =D5+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6",
+    "problem": "The formula should be =C6 instead of =SUM(C$3:C6).",
+    "fix": "F6: =C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "E7",
+    "problem": "The formula should be =E6-SUM(C$7:C7) instead of =E7-SUM(C$7:C7).",
+    "fix": "E7: =E6-SUM(C$7:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D7",
+    "problem": "The formula should be =D6+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D7: =D6+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7",
+    "problem": "The formula should be =C7 instead of =SUM(C$3:C7).",
+    "fix": "F7: =C7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E8",
+    "problem": "The formula should be =E7-SUM(C$8:C8) instead of =E8-SUM(C$8:C8).",
+    "fix": "E8: =E7-SUM(C$8:C8)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D8",
+    "problem": "The formula should be =D7+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D8: =D7+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =C8 instead of =SUM(C$3:C8).",
+    "fix": "F8: =C8",
+    "confidence": "high"
+   },
+   {
+    "cell": "E9",
+    "problem": "The formula should be =E8-SUM(C$9:C9) instead of =E9-SUM(C$9:C9).",
+    "fix": "E9: =E8-SUM(C$9:C9)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D9",
+    "problem": "The formula should be =D8+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D9: =D8+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =C9 instead of =SUM(C$3:C9).",
+    "fix": "F9: =C9",
+    "confidence": "high"
+   },
+   {
+    "cell": "E10",
+    "problem": "The formula should be =E9-SUM(C$10:C10) instead of =E10-SUM(C$10:C10).",
+    "fix": "E10: =E9-SUM(C$10:C10)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D10",
+    "problem": "The formula should be =D9+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D10: =D9+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =C10 instead of =SUM(C$3:C10).",
+    "fix": "F10: =C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "E11",
+    "problem": "The formula should be =E10-SUM(C$11:C11) instead of =E11-SUM(C$11:C11).",
+    "fix": "E11: =E10-SUM(C$11:C11)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D11",
+    "problem": "The formula should be =D10+$B$5*$B$7 instead of =$B$5*$B$7.",
+    "fix": "D11: =D10+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =C11 instead of =SUM(C$3:C11).",
+    "fix": "F11: =C11",
+    "confidence": "high"
+   }
+  ]
+ }
+}

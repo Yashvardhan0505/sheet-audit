@@ -1,0 +1,61 @@
+{
+ "key": "111d82509743767b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Cost Estimate!B2",
+    "problem": "The formula should reference the correct cell in the Inputs sheet. It should be =Inputs!B2*(1+Inputs!C2) instead of =Inputs!B1*(1+Inputs!C2).",
+    "fix": "=Inputs!B2*(1+Inputs!C2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!E2",
+    "problem": "The formula should average the correct range. It should be =AVERAGE(B2:D2) instead of =AVERAGE(B2:B7).",
+    "fix": "=AVERAGE(B2:D2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!F2",
+    "problem": "The formula should find the minimum value in the correct range. It should be =MIN(B2:D2) instead of =MIN(B2:B7).",
+    "fix": "=MIN(B2:D2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!G2",
+    "problem": "The formula should find the maximum value in the correct range. It should be =MAX(B2:D2) instead of =MAX(B2:B7).",
+    "fix": "=MAX(B2:D2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!B3",
+    "problem": "The formula should reference the correct cell in the previous row. It should be =B2*(1+Inputs!C2) instead of =B2*(1+Inputs!C3).",
+    "fix": "=B2*(1+Inputs!C2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!B4",
+    "problem": "The formula should reference the correct cell in the previous row. It should be =B3*(1+Inputs!C2) instead of =B4*(1+Inputs!C2).",
+    "fix": "=B3*(1+Inputs!C2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!B5",
+    "problem": "The formula should reference the correct cell in the previous row. It should be =B4*(1+Inputs!C2) instead of =B5*(1+Inputs!C2).",
+    "fix": "=B4*(1+Inputs!C2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!B6",
+    "problem": "The formula should reference the correct cell in the previous row. It should be =B5*(1+Inputs!C2) instead of =B6*(1+Inputs!C2).",
+    "fix": "=B5*(1+Inputs!C2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Cost Estimate!B7",
+    "problem": "The formula should reference the correct cell in the previous row. It should be =B6*(1+Inputs!C2) instead of =B7*(1+Inputs!C2).",
+    "fix": "=B6*(1+Inputs!C2)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

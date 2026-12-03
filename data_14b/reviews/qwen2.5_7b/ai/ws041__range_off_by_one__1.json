@@ -1,0 +1,25 @@
+{
+ "key": "2b9c4be18ac66028",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G2: =F2*Inputs!B7 -> 150025",
+    "problem": "The formula should be `=F2*Inputs!B7/100` because `Inputs!B7` is the average bug payout in units, but the total bugs (F2) is in the count of bugs, not in units. Multiplying by 150025 would be incorrect.",
+    "fix": "=F2*Inputs!B7/100 -> 7501.25",
+    "confidence": "high"
+   },
+   {
+    "cell": "G5: =F5*Inputs!B7 -> 150000",
+    "problem": "The formula should be `=F5*Inputs!B7/100` for the same reason as above.",
+    "fix": "=F5*Inputs!B7/100 -> 75000",
+    "confidence": "high"
+   },
+   {
+    "cell": "G6: =SUM(G2:G5) -> 600075",
+    "problem": "The formula should be `=SUM(G2:G5)/100` for the same reason as above.",
+    "fix": "=SUM(G2:G5)/100 -> 6000.75",
+    "confidence": "high"
+   }
+  ]
+ }
+}

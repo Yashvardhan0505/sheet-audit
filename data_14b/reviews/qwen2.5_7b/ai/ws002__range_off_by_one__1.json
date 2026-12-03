@@ -1,0 +1,19 @@
+{
+ "key": "3673ae23e1e20127",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!D6",
+    "problem": "Incorrect formula. The formula should be =B6+C6, not =B5+C5.",
+    "fix": "=B6+C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!D9",
+    "problem": "Incorrect formula. The formula should be =SUM(D2:D7), not =SUM(D2:D6).",
+    "fix": "=SUM(D2:D7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

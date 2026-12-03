@@ -1,0 +1,19 @@
+{
+ "key": "2391cb732649918d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!F2",
+    "problem": "The formula should be =C2*$B$3*D2, not =C2*$D$3*D2. The reference to B3 (People cost per hour for incident resolution) is incorrect.",
+    "fix": "Change the formula to =C2*$B$3*D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G2",
+    "problem": "The formula should be =C2*$C$3*E2, not =C2*C5*E2. The reference to C3 (People cost per hour for incident detection) is incorrect, and C5 should be C3.",
+    "fix": "Change the formula to =C2*$C$3*E2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

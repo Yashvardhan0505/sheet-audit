@@ -1,0 +1,169 @@
+{
+ "key": "15b687ca64c80c9d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C3) to correctly calculate the remaining backlog.",
+    "fix": "=B9-$B$7-SUM(C$3:C3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C3) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D3",
+    "problem": "The formula should be =D2+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D2+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E4",
+    "problem": "The formula should be =E3-$B$7-SUM(C$4:C4) to correctly calculate the remaining backlog.",
+    "fix": "=E3-$B$7-SUM(C$4:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C4) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D4",
+    "problem": "The formula should be =D3+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D3+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E5",
+    "problem": "The formula should be =E4-$B$7-SUM(C$5:C5) to correctly calculate the remaining backlog.",
+    "fix": "=E4-$B$7-SUM(C$5:C5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C5) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D5",
+    "problem": "The formula should be =D4+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D4+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E6",
+    "problem": "The formula should be =E5-$B$7-SUM(C$6:C6) to correctly calculate the remaining backlog.",
+    "fix": "=E5-$B$7-SUM(C$6:C6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C6) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D6",
+    "problem": "The formula should be =D5+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D5+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E7",
+    "problem": "The formula should be =E6-$B$7-SUM(C$7:C7) to correctly calculate the remaining backlog.",
+    "fix": "=E6-$B$7-SUM(C$7:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C7) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D7",
+    "problem": "The formula should be =D6+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D6+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E8",
+    "problem": "The formula should be =E7-$B$7-SUM(C$8:C8) to correctly calculate the remaining backlog.",
+    "fix": "=E7-$B$7-SUM(C$8:C8)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C8) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C8)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D8",
+    "problem": "The formula should be =D7+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D7+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E9",
+    "problem": "The formula should be =E8-$B$7-SUM(C$9:C9) to correctly calculate the remaining backlog.",
+    "fix": "=E8-$B$7-SUM(C$9:C9)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C9) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C9)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D9",
+    "problem": "The formula should be =D8+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D8+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E10",
+    "problem": "The formula should be =E9-$B$7-SUM(C$10:C10) to correctly calculate the remaining backlog.",
+    "fix": "=E9-$B$7-SUM(C$10:C10)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C10) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C10)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D10",
+    "problem": "The formula should be =D9+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D9+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E11",
+    "problem": "The formula should be =E10-$B$7-SUM(C$11:C11) to correctly calculate the remaining backlog.",
+    "fix": "=E10-$B$7-SUM(C$11:C11)",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =B9-$B$7-SUM(C$3:C11) to correctly calculate the velocity.",
+    "fix": "=B9-$B$7-SUM(C$3:C11)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D11",
+    "problem": "The formula should be =D10+$B$5*$B$7 to correctly calculate the ideal story points.",
+    "fix": "=D10+$B$5*$B$7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

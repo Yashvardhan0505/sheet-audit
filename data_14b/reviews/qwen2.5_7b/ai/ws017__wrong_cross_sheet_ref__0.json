@@ -1,0 +1,25 @@
+{
+ "key": "97bd825430b7d66d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Metrics!E2",
+    "problem": "The formula should reference Inputs!C6, not Inputs!C5.",
+    "fix": "=Inputs!C6 -> 2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Metrics!E7",
+    "problem": "The formula should reference Inputs!C6, not Inputs!C5.",
+    "fix": "=Inputs!C6 -> 2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Metrics!G7",
+    "problem": "The formula should reference Inputs!C6, not Inputs!C5.",
+    "fix": "=C7*$C$3*E7 -> 2816",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "key": "f00a7f54e2181beb",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6: =B2*(1+B$3) -> 0",
+    "problem": "The formula should start with the value from B2, not B6. The formula should be =B2*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B16: =AVERAGE(B6:B15) -> 0",
+    "problem": "The formula should be =AVERAGE(B6:B16) to include the 10th month.",
+    "fix": "=AVERAGE(B6:B16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B19: =SUM(B6:B15) -> 0",
+    "problem": "The formula should be =SUM(B6:B16) to include the 10th month.",
+    "fix": "=SUM(B6:B16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!B12: =SUM(E2:E10) -> 0",
+    "problem": "The formula should be =SUM(E2:E11) to include the 10th month.",
+    "fix": "=SUM(E2:E11)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "key": "35637affac9679f5",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G2: =F2*Inputs!B7 -> 150025",
+    "problem": "The formula should be `=F2*Inputs!B7/100` because `Inputs!B7` is the average bug payout in units, but `F2` is the total bugs, which is in the same unit as the bug payout. Therefore, the result should be in the same unit as the bug payout, not in thousands.",
+    "fix": "Change the formula to `=F2*Inputs!B7/100` to get the correct total payout in the same unit as the bug payout.",
+    "confidence": "high"
+   },
+   {
+    "cell": "G3: =F3*Inputs!B7 -> 150025",
+    "problem": "Same issue as G2. The formula should be `=F3*Inputs!B7/100` to ensure the result is in the same unit as the bug payout.",
+    "fix": "Change the formula to `=F3*Inputs!B7/100` to get the correct total payout in the same unit as the bug payout.",
+    "confidence": "high"
+   },
+   {
+    "cell": "G4: =F4*Inputs!B7 -> 150025",
+    "problem": "Same issue as G2 and G3. The formula should be `=F4*Inputs!B7/100` to ensure the result is in the same unit as the bug payout.",
+    "fix": "Change the formula to `=F4*Inputs!B7/100` to get the correct total payout in the same unit as the bug payout.",
+    "confidence": "high"
+   },
+   {
+    "cell": "G5: =F5*Inputs!B7 -> 150025",
+    "problem": "Same issue as G2, G3, and G4. The formula should be `=F5*Inputs!B7/100` to ensure the result is in the same unit as the bug payout.",
+    "fix": "Change the formula to `=F5*Inputs!B7/100` to get the correct total payout in the same unit as the bug payout.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

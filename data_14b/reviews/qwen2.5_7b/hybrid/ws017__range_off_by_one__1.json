@@ -1,0 +1,12 @@
+{
+ "key": "c84cea2ac416d4e7",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The flagged cell G8 is summing the costs related to incident detection, while F8 sums the costs related to incident resolution. The ranges are different because the cost for MTTD (G2:G6) and MTTR (F2:F7) are calculated separately and should not be summed together in the same cell.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

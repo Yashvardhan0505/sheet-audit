@@ -1,0 +1,13 @@
+{
+ "key": "fdbf16ba8c2c4816",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G6",
+    "problem": "The formula in G6 is recursive and will cause an error. The formula should be =SUM(G2:G5) to sum the payouts from Q1 to Q4.",
+    "fix": "=SUM(G2:G5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

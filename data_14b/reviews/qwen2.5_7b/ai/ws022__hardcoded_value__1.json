@@ -1,0 +1,25 @@
+{
+ "key": "e3f7f64025f5a4d5",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!E4",
+    "problem": "The formula should be =AVERAGE(B2:D4) instead of =AVERAGE(D2:D7) to correctly average the values for the first 4 months.",
+    "fix": "=AVERAGE(B2:D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!F4",
+    "problem": "The formula should be =MIN(B2:B4) instead of =MIN(C2:C7) to correctly find the minimum value for the first 4 months.",
+    "fix": "=MIN(B2:B4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!G4",
+    "problem": "The formula should be =MAX(B2:B4) instead of =MAX(D2:D7) to correctly find the maximum value for the first 4 months.",
+    "fix": "=MAX(B2:B4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "key": "2df2630519c9fce7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =B9-C3, not =SUM(C$3:C3) -> -23. The SUM function is unnecessary and incorrect.",
+    "fix": "=B9-C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =C3, not =SUM(C$3:C3) -> 30. The SUM function is unnecessary and incorrect.",
+    "fix": "=C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "D3",
+    "problem": "The formula should be =$B$5*$B$7, not =D4+$B$5*$B$7 -> 15. The formula is incorrect and should not reference D4.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E4",
+    "problem": "The formula should be =E3-C4, not =E3-SUM(C$4:C4) -> -55. The SUM function is unnecessary and incorrect.",
+    "fix": "=E3-C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4",
+    "problem": "The formula should be =C4, not =SUM(C$3:C4) -> 62. The SUM function is unnecessary and incorrect.",
+    "fix": "=C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "D4",
+    "problem": "The formula should be =$B$5*$B$7, not =D4+$B$5*$B$7 -> 30. The formula is incorrect and should not reference D4.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E5",
+    "problem": "The formula should be =E4-C5, not =E4-SUM(C$5:C5) -> -90. The SUM function is unnecessary and incorrect.",
+    "fix": "=E4-C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5",
+    "problem": "The formula should be =C5, not =SUM(C$3:C5) -> 97. The SUM function is unnecessary and incorrect.",
+    "fix": "=C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "D5",
+    "problem": "The formula should be =D4+$B$5*$B$7, not =D5+$B$5*$B$7 -> 45. The formula is incorrect and should not reference D5.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E6",
+    "problem": "The formula should be =E5-C6, not =E5-SUM(C$6:C6) -> -121. The SUM function is unnecessary and incorrect.",
+    "fix": "=E5-C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6",
+    "problem": "The formula should be =C6, not =SUM(C$3:C6) -> 128. The SUM function is unnecessary and incorrect.",
+    "fix": "=C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "D6",
+    "problem": "The formula should be =D5+$B$5*$B$7, not =D6+$B$5*$B$7 -> 60. The formula is incorrect and should not reference D6.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E7",
+    "problem": "The formula should be =E6-C7, not =E6-SUM(C$7:C7) -> -149. The SUM function is unnecessary and incorrect.",
+    "fix": "=E6-C7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7",
+    "problem": "The formula should be =C7, not =SUM(C$3:C7) -> 156. The SUM function is unnecessary and incorrect.",
+    "fix": "=C7",
+    "confidence": "high"
+   },
+   {
+    "cell": "D7",
+    "problem": "The formula should be =D6+$B$5*$B$7, not =D7+$B$5*$B$7 -> 75. The formula is incorrect and should not reference D7.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E8",
+    "problem": "The formula should be =E7-C8, not =E7-SUM(C$8:C8) -> -174. The SUM function is unnecessary and incorrect.",
+    "fix": "=E7-C8",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =C8, not =SUM(C$3:C8) -> 181. The SUM function is unnecessary and incorrect.",
+    "fix": "=C8",
+    "confidence": "high"
+   },
+   {
+    "cell": "D8",
+    "problem": "The formula should be =D7+$B$5*$B$7, not =D8+$B$5*$B$7 -> 90. The formula is incorrect and should not reference D8.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E9",
+    "problem": "The formula should be =E8-C9, not =E8-SUM(C$9:C9) -> -204. The SUM function is unnecessary and incorrect.",
+    "fix": "=E8-C9",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =C9, not =SUM(C$3:C9) -> 211. The SUM function is unnecessary and incorrect.",
+    "fix": "=C9",
+    "confidence": "high"
+   },
+   {
+    "cell": "D9",
+    "problem": "The formula should be =D8+$B$5*$B$7, not =D9+$B$5*$B$7 -> 105. The formula is incorrect and should not reference D9.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E10",
+    "problem": "The formula should be =E9-C10, not =E9-SUM(C$10:C10) -> -232. The SUM function is unnecessary and incorrect.",
+    "fix": "=E9-C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =C10, not =SUM(C$3:C10) -> 239. The SUM function is unnecessary and incorrect.",
+    "fix": "=C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "D10",
+    "problem": "The formula should be =D9+$B$5*$B$7, not =D10+$B$5*$B$7 -> 120. The formula is incorrect and should not reference D10.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E11",
+    "problem": "The formula should be =E10-C11, not =E10-SUM(C$11:C11) -> -257. The SUM function is unnecessary and incorrect.",
+    "fix": "=E10-C11",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =C11, not =SUM(C$3:C11) -> 264. The SUM function is unnecessary and incorrect.",
+    "fix": "=C11",
+    "confidence": "high"
+   },
+   {
+    "cell": "D11",
+    "problem": "The formula should be =D10+$B$5*$B$7, not =D11+$B$5*$B$7 -> 135. The formula is incorrect and should not reference D11.",
+    "fix": "=$B$5*$B$7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

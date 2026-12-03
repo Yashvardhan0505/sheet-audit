@@ -1,0 +1,12 @@
+{
+ "key": "9d14f37f6ddb5b25",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E4 is summing the total monthly cost for the first month only, which is not the intended behavior. It should sum the total monthly costs up to the current month.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

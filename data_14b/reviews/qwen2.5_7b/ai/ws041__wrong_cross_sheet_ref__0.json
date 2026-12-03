@@ -1,0 +1,37 @@
+{
+ "key": "469ca4c146c88041",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Payouts!B3",
+    "problem": "The formula in B3 should be =B2*(1+Inputs!B6) to match the pattern in other quarters.",
+    "fix": "=B2*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!C3",
+    "problem": "The formula in C3 should be =C2*(1+Inputs!B6) to match the pattern in other quarters.",
+    "fix": "=C2*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!D3",
+    "problem": "The formula in D3 should be =D2*(1+Inputs!B6) to match the pattern in other quarters.",
+    "fix": "=D2*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!E3",
+    "problem": "The formula in E3 should be =E2*(1+Inputs!B6) to match the pattern in other quarters.",
+    "fix": "=E2*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G6",
+    "problem": "The formula in G6 should be =SUM(G2:G5)/4 to calculate the average payout over the quarters, not the total.",
+    "fix": "=AVERAGE(G2:G5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

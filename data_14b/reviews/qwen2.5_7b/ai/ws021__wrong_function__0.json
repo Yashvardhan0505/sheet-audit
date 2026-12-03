@@ -1,0 +1,67 @@
+{
+ "key": "64761072fbe85f07",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =E2-SUM(C$3:C3) instead of =E3-SUM(C$4:C4). The previous row's remaining backlog should be used, not the current row's.",
+    "fix": "Change the formula to =E2-SUM(C$3:C3).",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =C3*$B$5*$B$7 instead of =SUM(C$3:C3). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C3*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4",
+    "problem": "The formula should be =C4*$B$5*$B$7 instead of =SUM(C$3:C4). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C4*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5",
+    "problem": "The formula should be =C5*$B$5*$B$7 instead of =SUM(C$3:C5). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C5*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6",
+    "problem": "The formula should be =C6*$B$5*$B$7 instead of =SUM(C$3:C6). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C6*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7",
+    "problem": "The formula should be =C7*$B$5*$B$7 instead of =SUM(C$3:C7). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C7*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =C8*$B$5*$B$7 instead of =SUM(C$3:C8). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C8*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =C9*$B$5*$B$7 instead of =SUM(C$3:C9). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C9*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =C10*$B$5*$B$7 instead of =SUM(C$3:C10). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C10*$B$5*$B$7.",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =C11*$B$5*$B$7 instead of =SUM(C$3:C11). The formula should calculate the actual story points based on the sprint number, not sum the actual story points.",
+    "fix": "Change the formula to =C11*$B$5*$B$7.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "key": "fa29bf78cff3bda3",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Payouts!B3",
+    "problem": "The formula in B3 is a copy of B2, but the value should be the same as in B2, which is 150. This might be intended, but it's a potential mistake.",
+    "fix": "Ensure the formula in B3 is correct if it's supposed to be a copy of B2.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Payouts!C3",
+    "problem": "The formula in C3 is a copy of C2, but the value should be the same as in C2, which is 100. This might be intended, but it's a potential mistake.",
+    "fix": "Ensure the formula in C3 is correct if it's supposed to be a copy of C2.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Payouts!D3",
+    "problem": "The formula in D3 is a copy of D2, but the value should be the same as in D2, which is 50000. This might be intended, but it's a potential mistake.",
+    "fix": "Ensure the formula in D3 is correct if it's supposed to be a copy of D2.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Payouts!E3",
+    "problem": "The formula in E3 is a copy of E2, but the value should be the same as in E2, which is 0.05. This might be intended, but it's a potential mistake.",
+    "fix": "Ensure the formula in E3 is correct if it's supposed to be a copy of E2.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Payouts!F3",
+    "problem": "The formula in F3 is a copy of F2, but the value should be the same as in F2, which is 50250.1. This might be intended, but it's a potential mistake.",
+    "fix": "Ensure the formula in F3 is correct if it's supposed to be a copy of F2.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Payouts!G3",
+    "problem": "The formula in G3 is a copy of G2, but the value should be the same as in G2, which is 25125000. This might be intended, but it's a potential mistake.",
+    "fix": "Ensure the formula in G3 is correct if it's supposed to be a copy of G2.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Payouts!F6",
+    "problem": "The formula in F6 sums the total payouts for each quarter, but the range should include all quarters, i.e., G2:G5, not just G2:G5. The formula is correct, but the range is redundant.",
+    "fix": "Remove the redundant range if it's not needed, or ensure the range is correct if it's intended to sum a different range.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

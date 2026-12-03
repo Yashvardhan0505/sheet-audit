@@ -1,0 +1,12 @@
+{
+ "key": "0abcf0d8e065d377",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E4 is correct as it adds the actual story points of Sprint 2 to the remaining backlog from Sprint 1, while E5 correctly subtracts the actual story points of Sprint 3 from the remaining backlog of Sprint 2.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

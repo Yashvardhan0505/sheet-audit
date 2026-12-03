@@ -1,0 +1,19 @@
+{
+ "key": "7d728f144fd74ffe",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!A6",
+    "problem": "The formula in B6 is incorrect. It should be =Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4, not =Inputs!$B$2*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!A6",
+    "problem": "The value in B6 is incorrect. It should be 48000, not 800000.",
+    "fix": "48000",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "key": "f5bbf2a44eb74e54",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 2,
+    "reason": "The formula in B2 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150, and is likely intended to maintain the initial value for the first quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "The formula in C2 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 100, and is likely intended to maintain the initial value for the first quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "The formula in D2 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 50, and is likely intended to maintain the initial value for the first quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "The formula in E2 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 0.05, and is likely intended to maintain the initial value for the first quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "The formula in F2 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 300.05, and is likely intended to maintain the initial value for the first quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 7,
+    "reason": "The formula in G2 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150025, and is likely intended to maintain the initial value for the first quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 8,
+    "reason": "The formula in B3 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150, and is likely intended to maintain the initial value for the second quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 9,
+    "reason": "The formula in C3 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 100, and is likely intended to maintain the initial value for the second quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 10,
+    "reason": "The formula in D3 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 50, and is likely intended to maintain the initial value for the second quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 11,
+    "reason": "The formula in E3 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 0.05, and is likely intended to maintain the initial value for the second quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 12,
+    "reason": "The formula in F3 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 300.05, and is likely intended to maintain the initial value for the second quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 13,
+    "reason": "The formula in G3 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150025, and is likely intended to maintain the initial value for the second quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 14,
+    "reason": "The formula in B4 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150, and is likely intended to maintain the initial value for the third quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 15,
+    "reason": "The formula in C4 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 100, and is likely intended to maintain the initial value for the third quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 16,
+    "reason": "The formula in D4 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 50, and is likely intended to maintain the initial value for the third quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 17,
+    "reason": "The formula in E4 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 0.05, and is likely intended to maintain the initial value for the third quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 18,
+    "reason": "The formula in F4 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 300.05, and is likely intended to maintain the initial value for the third quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 19,
+    "reason": "The formula in G4 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150025, and is likely intended to maintain the initial value for the third quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 20,
+    "reason": "The formula in B5 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150, and is likely intended to maintain the initial value for the fourth quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 21,
+    "reason": "The formula in C5 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 100, and is likely intended to maintain the initial value for the fourth quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 22,
+    "reason": "The formula in D5 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 50, and is likely intended to maintain the initial value for the fourth quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 23,
+    "reason": "The formula in E5 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 0.05, and is likely intended to maintain the initial value for the fourth quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 24,
+    "reason": "The formula in F5 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 300.05, and is likely intended to maintain the initial value for the fourth quarter.",
+    "verdict": "intended"
+   },
+   {
+    "id": 25,
+    "reason": "The formula in G5 references Inputs!D3, which is empty and counts as 0. This will result in the same value as the initial input, 150025, and is likely intended to maintain the initial value for the fourth quarter.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

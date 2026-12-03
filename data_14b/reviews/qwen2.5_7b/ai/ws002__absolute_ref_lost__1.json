@@ -1,0 +1,19 @@
+{
+ "key": "e2bd8efe2beba8e0",
+ "answer": {
+  "findings": [
+   {
+    "cell": "F7",
+    "problem": "Incorrect reference in the contingency cost formula. The formula should be =D7*Inputs!$B$6, but it uses Inputs!B9 which is incorrect.",
+    "fix": "=D7*Inputs!$B$6",
+    "confidence": "high"
+   },
+   {
+    "cell": "E9",
+    "problem": "The contingency cost for the 'Total' row is calculated incorrectly. It should be the sum of the contingency costs from the individual sprints, not zero.",
+    "fix": "=SUM(E2:E7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

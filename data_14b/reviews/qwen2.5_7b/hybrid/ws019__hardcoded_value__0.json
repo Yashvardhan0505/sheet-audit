@@ -1,0 +1,17 @@
+{
+ "key": "cfa77f3459d60f25",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in I2 is a copy of the formula in I3, which is correct. The value 24 in I2 is the result of the formula, not a manually entered number.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The value in Inputs!B5 is 0 because the cell is empty, and the formula in Comparison!C4 correctly treats an empty cell as 0.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

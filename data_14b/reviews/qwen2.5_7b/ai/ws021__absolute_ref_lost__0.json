@@ -1,0 +1,121 @@
+{
+ "key": "101fd1f4964ec91d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =B9-C$3-C3, as it needs to subtract the current sprint's actual story points from the remaining backlog.",
+    "fix": "=B9-SUM(C$3:C3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "D3",
+    "problem": "The formula should be =D$2+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D$2+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =C3, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "D4",
+    "problem": "The formula should be =D3+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D3+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4",
+    "problem": "The formula should be =C4, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "D5",
+    "problem": "The formula should be =D4+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D4+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5",
+    "problem": "The formula should be =C5, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "D6",
+    "problem": "The formula should be =D5+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D5+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6",
+    "problem": "The formula should be =C6, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "D7",
+    "problem": "The formula should be =D6+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D6+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7",
+    "problem": "The formula should be =C7, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C7",
+    "confidence": "high"
+   },
+   {
+    "cell": "D8",
+    "problem": "The formula should be =D7+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D7+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =C8, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C8",
+    "confidence": "high"
+   },
+   {
+    "cell": "D9",
+    "problem": "The formula should be =D8+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D8+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =C9, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C9",
+    "confidence": "high"
+   },
+   {
+    "cell": "D10",
+    "problem": "The formula should be =D9+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D9+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =C10, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "D11",
+    "problem": "The formula should be =D10+$B$5*$B$7, as it needs to add the ideal velocity to the previous sprint's ideal story points.",
+    "fix": "=D10+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =C11, as it needs to directly reference the current sprint's actual story points.",
+    "fix": "=C11",
+    "confidence": "high"
+   }
+  ]
+ }
+}

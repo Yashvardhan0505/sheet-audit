@@ -1,0 +1,12 @@
+{
+ "key": "fee5a7ffc284a1b2",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in H8 calculates the average total cost per month, which is different from the sum of costs calculated in G8. This is likely intentional as the average total cost is a meaningful metric for analysis.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

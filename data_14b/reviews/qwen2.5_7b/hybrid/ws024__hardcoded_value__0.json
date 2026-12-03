@@ -1,0 +1,27 @@
+{
+ "key": "583d04421d32380e",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 is different from the pattern in E3, but this is likely intentional to show the calculation for the first month separately.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The cell B10 contains a hardcoded value of 0, while B9 and B11 contain formulas. This is likely a mistake as it breaks the pattern.",
+    "verdict": "mistake"
+   },
+   {
+    "id": 2,
+    "reason": "The formulas in B6 and B7 through B15 all read B2, which is empty, and thus return 0. This is likely a mistake as it should be reading the correct cell or using a formula that depends on the growth rate.",
+    "verdict": "mistake"
+   },
+   {
+    "id": 3,
+    "reason": "The formulas in B20 and D2 through D10 all read B5, which is empty, and thus return 0. This is likely a mistake as it should be reading the correct cell or using a formula that depends on the cost per credit unit.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

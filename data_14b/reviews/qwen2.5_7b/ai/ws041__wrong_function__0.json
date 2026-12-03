@@ -1,0 +1,37 @@
+{
+ "key": "a7f12008bd973fb8",
+ "answer": {
+  "findings": [
+   {
+    "cell": "G2: =F2*Inputs!B7 -> 37506.2",
+    "problem": "The formula should be `=F2*Inputs!B7/100` because `F2` is a rate (0.05), not a monetary value. Multiplying by `B7` (500) directly results in an incorrect payout amount.",
+    "fix": "=F2*Inputs!B7/100 -> 1875.3125",
+    "confidence": "high"
+   },
+   {
+    "cell": "G3: =F3*Inputs!B7 -> 150025",
+    "problem": "The formula should be `=F3*Inputs!B7/100` for the same reason as above. This formula is incorrectly treating `F3` as a monetary value.",
+    "fix": "=F3*Inputs!B7/100 -> 15002.5",
+    "confidence": "high"
+   },
+   {
+    "cell": "G4: =F4*Inputs!B7 -> 150025",
+    "problem": "Similar to the previous cells, the formula should be `=F4*Inputs!B7/100`.",
+    "fix": "=F4*Inputs!B7/100 -> 15002.5",
+    "confidence": "high"
+   },
+   {
+    "cell": "G5: =F5*Inputs!B7 -> 150025",
+    "problem": "Again, the formula should be `=F5*Inputs!B7/100`.",
+    "fix": "=F5*Inputs!B7/100 -> 15002.5",
+    "confidence": "high"
+   },
+   {
+    "cell": "G6: =SUM(G2:G5) -> 487581",
+    "problem": "The formula should be `=SUM(G2:G5)/100` to correct the values calculated in G2 to G5.",
+    "fix": "=SUM(G2:G5)/100 -> 4875.81",
+    "confidence": "high"
+   }
+  ]
+ }
+}

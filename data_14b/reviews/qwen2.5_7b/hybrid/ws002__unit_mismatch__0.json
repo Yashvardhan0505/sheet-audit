@@ -1,0 +1,17 @@
+{
+ "key": "dd531865b7718624",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 is consistent with the pattern of adding overhead and contingency costs, which is the same for each sprint.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in E7 is consistent with the pattern of adding overhead and contingency costs, which is the same for each sprint.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

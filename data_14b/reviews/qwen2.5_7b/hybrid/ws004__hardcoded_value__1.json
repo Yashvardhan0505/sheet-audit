@@ -1,0 +1,17 @@
+{
+ "key": "44deb229d12c0e8b",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E3 is intended to show the total cost for the first month, which is the same as D2, as there is only one value to sum.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in D4 is a mistake; it should be a formula that calculates the total monthly cost for that month, not a duplicate of D3.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

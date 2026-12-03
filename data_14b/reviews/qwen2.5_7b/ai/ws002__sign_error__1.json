@@ -1,0 +1,13 @@
+{
+ "key": "4e95e02ca3b7df82",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!F7",
+    "problem": "The formula should be =D7+E7, not =D7-E7.",
+    "fix": "=D7+E7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

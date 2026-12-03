@@ -1,0 +1,175 @@
+{
+ "key": "a6be512797425e68",
+ "answer": {
+  "findings": [
+   {
+    "cell": "E3",
+    "problem": "The formula should be =B9-C$3-C3, as it needs to subtract the current sprint's actual story points from the initial backlog.",
+    "fix": "=B9-C$3-C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "F3",
+    "problem": "The formula should be =C3, as it is the actual story points for the current sprint.",
+    "fix": "=C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "B3",
+    "problem": "The formula should be =B2+1, as it is incrementing the sprint number.",
+    "fix": "=B2+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "D3",
+    "problem": "The formula should be =D$2+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$2+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E4",
+    "problem": "The formula should be =E3-C$4-C4, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E3-C$4-C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "F4",
+    "problem": "The formula should be =C4, as it is the actual story points for the current sprint.",
+    "fix": "=C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "D4",
+    "problem": "The formula should be =D$3+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$3+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E5",
+    "problem": "The formula should be =E4-C$5-C5, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E4-C$5-C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "F5",
+    "problem": "The formula should be =C5, as it is the actual story points for the current sprint.",
+    "fix": "=C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "D5",
+    "problem": "The formula should be =D$4+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$4+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E6",
+    "problem": "The formula should be =E5-C$6-C6, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E5-C$6-C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "F6",
+    "problem": "The formula should be =C6, as it is the actual story points for the current sprint.",
+    "fix": "=C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "D6",
+    "problem": "The formula should be =D$5+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$5+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E7",
+    "problem": "The formula should be =E6-C$7-C7, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E6-C$7-C7",
+    "confidence": "high"
+   },
+   {
+    "cell": "F7",
+    "problem": "The formula should be =C7, as it is the actual story points for the current sprint.",
+    "fix": "=C7",
+    "confidence": "high"
+   },
+   {
+    "cell": "D7",
+    "problem": "The formula should be =D$6+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$6+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E8",
+    "problem": "The formula should be =E7-C$8-C8, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E7-C$8-C8",
+    "confidence": "high"
+   },
+   {
+    "cell": "F8",
+    "problem": "The formula should be =C8, as it is the actual story points for the current sprint.",
+    "fix": "=C8",
+    "confidence": "high"
+   },
+   {
+    "cell": "D8",
+    "problem": "The formula should be =D$7+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$7+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E9",
+    "problem": "The formula should be =E8-C$9-C9, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E8-C$9-C9",
+    "confidence": "high"
+   },
+   {
+    "cell": "F9",
+    "problem": "The formula should be =C9, as it is the actual story points for the current sprint.",
+    "fix": "=C9",
+    "confidence": "high"
+   },
+   {
+    "cell": "D9",
+    "problem": "The formula should be =D$8+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$8+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E10",
+    "problem": "The formula should be =E9-C$10-C10, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E9-C$10-C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "F10",
+    "problem": "The formula should be =C10, as it is the actual story points for the current sprint.",
+    "fix": "=C10",
+    "confidence": "high"
+   },
+   {
+    "cell": "D10",
+    "problem": "The formula should be =D$9+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$9+$B$5*$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "E11",
+    "problem": "The formula should be =E10-C$11-C11, as it is subtracting the current sprint's actual story points from the remaining backlog.",
+    "fix": "=E10-C$11-C11",
+    "confidence": "high"
+   },
+   {
+    "cell": "F11",
+    "problem": "The formula should be =C11, as it is the actual story points for the current sprint.",
+    "fix": "=C11",
+    "confidence": "high"
+   },
+   {
+    "cell": "D11",
+    "problem": "The formula should be =D$10+$B$5*$B$7, as it is calculating the ideal story points for the current sprint.",
+    "fix": "=D$10+$B$5*$B$7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

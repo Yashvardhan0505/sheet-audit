@@ -1,0 +1,19 @@
+{
+ "key": "635e658751874a0b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$L$3*24*30, but it is missing the multiplication by 30.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!B11",
+    "problem": "The formula should be =SUM(B4:B9), but it is using AVERAGE.",
+    "fix": "=SUM(B4:B9)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

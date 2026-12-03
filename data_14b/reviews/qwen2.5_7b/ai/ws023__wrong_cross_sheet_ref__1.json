@@ -1,0 +1,19 @@
+{
+ "key": "aba5a0488faa7738",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Pilot Light!B6",
+    "problem": "The formula should be =Inputs!$D$3*Inputs!$L$3*24*30, but it is missing the 30 for days in the month.",
+    "fix": "=Inputs!$D$3*Inputs!$L$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Pilot Light!A14",
+    "problem": "The RTO cost is calculated as 0, which seems incorrect given the RTO and operational cost.",
+    "fix": "The formula should be =Inputs!$H$3*Inputs!$J$3*Inputs!$L$3",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

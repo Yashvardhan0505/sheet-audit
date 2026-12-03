@@ -1,0 +1,17 @@
+{
+ "key": "3041042723661159",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in G7 uses D7+E7, which is different from the subtraction in G6. However, the context suggests that G7 might be calculating a different metric, possibly the combined score of two factors.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "No specific cell is flagged here, so no verdict can be given for this id.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

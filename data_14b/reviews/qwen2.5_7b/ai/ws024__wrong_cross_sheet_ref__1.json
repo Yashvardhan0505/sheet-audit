@@ -1,0 +1,25 @@
+{
+ "key": "6bb79b2dcc9dcf4e",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Inputs!B6: =B2*(1+B$3) -> 0",
+    "problem": "The formula should start with the value from B2, not B6. The formula should be =B2*(1+B$3).",
+    "fix": "=B2*(1+B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Inputs!B12: =SUM(E2:E11) -> 0",
+    "problem": "The range should include the last row, which is B20. The formula should be =SUM(E2:E20).",
+    "fix": "=SUM(E2:E20)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Forecast!A11: \"10\"",
+    "problem": "This cell should be empty as it is not used in the sheet and does not follow the pattern of the other months.",
+    "fix": "",
+    "confidence": "high"
+   }
+  ]
+ }
+}

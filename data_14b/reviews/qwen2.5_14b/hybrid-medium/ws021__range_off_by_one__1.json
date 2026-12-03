@@ -1,0 +1,12 @@
+{
+ "key": "92b1a1fcca8b3927",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The value in D3 is correctly calculated as the initial ideal story points based on the initial backlog and ideal velocity percentage. The formula in D4 correctly adds the subsequent ideal story points, so D3 does not need to follow the same pattern as D4.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

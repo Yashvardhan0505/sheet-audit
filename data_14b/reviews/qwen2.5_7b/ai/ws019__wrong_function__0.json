@@ -1,0 +1,31 @@
+{
+ "key": "6b1cbab644c43239",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Comparison!C2",
+    "problem": "The formula references an input cell that should be absolute. It should be =Inputs!\n$B$3 instead of =Inputs!B3.",
+    "fix": "=Inputs!\n$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Comparison!C4",
+    "problem": "The formula references an input cell that should be absolute. It should be =Inputs!\n$B$5 instead of =Inputs!B5.",
+    "fix": "=Inputs!\n$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Comparison!I2",
+    "problem": "The formula should use SUM instead of AVERAGE to calculate the total score.",
+    "fix": "=SUM(F2:H2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Comparison!I4",
+    "problem": "The formula should use SUM instead of AVERAGE to calculate the total score.",
+    "fix": "=SUM(F4:H4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

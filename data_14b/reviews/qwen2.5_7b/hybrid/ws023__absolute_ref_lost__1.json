@@ -1,0 +1,12 @@
+{
+ "key": "f4c201287707360f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in Pilot Light!B13 is designed to be zero when the Pilot Light VM Count is zero, which is the intended behavior.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

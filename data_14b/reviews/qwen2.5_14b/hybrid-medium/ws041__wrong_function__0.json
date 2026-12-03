@@ -1,0 +1,12 @@
+{
+ "key": "5c4284313157eab0",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "F2 uses AVERAGE while F3 uses SUM because the values in Q1 are different from subsequent quarters due to the presence of a low bug value that is not meant to be averaged but summed.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "key": "ff1ba9731f2f5710",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Payouts!B2",
+    "problem": "The formula in B2 should be a reference to the 'Critical Bugs' value in the 'Inputs' sheet, not a direct value. It should be =Inputs!B2.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F2",
+    "problem": "The formula in F2 should be a sum of the 'Critical Bugs', 'High Bugs', 'Medium Bugs', and 'Low Bugs' values, not a direct sum of the other cells. It should be =SUM(B2:E2).",
+    "fix": "=SUM(B2:E2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G2",
+    "problem": "The formula in G2 should be a multiplication of the total bugs by the average bug payout, not a direct multiplication. It should be =F2*Inputs!B7.",
+    "fix": "=F2*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!B3",
+    "problem": "The formula in B3 should be a growth rate applied to the 'Critical Bugs' value from the previous quarter, not a direct value. It should be =B2*(1+Inputs!B6).",
+    "fix": "=B2*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F3",
+    "problem": "The formula in F3 should be a sum of the 'Critical Bugs', 'High Bugs', 'Medium Bugs', and 'Low Bugs' values from the previous quarter, not a direct sum. It should be =SUM(B3:E3).",
+    "fix": "=SUM(B3:E3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G3",
+    "problem": "The formula in G3 should be a multiplication of the total bugs from the previous quarter by the average bug payout, not a direct multiplication. It should be =F3*Inputs!B7.",
+    "fix": "=F3*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!B4",
+    "problem": "The formula in B4 should be a growth rate applied to the 'Critical Bugs' value from the previous quarter, not a direct value. It should be =B3*(1+Inputs!B6).",
+    "fix": "=B3*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F4",
+    "problem": "The formula in F4 should be a sum of the 'Critical Bugs', 'High Bugs', 'Medium Bugs', and 'Low Bugs' values from the previous quarter, not a direct sum. It should be =SUM(B4:E4).",
+    "fix": "=SUM(B4:E4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G4",
+    "problem": "The formula in G4 should be a multiplication of the total bugs from the previous quarter by the average bug payout, not a direct multiplication. It should be =F4*Inputs!B7.",
+    "fix": "=F4*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!B5",
+    "problem": "The formula in B5 should be a growth rate applied to the 'Critical Bugs' value from the previous quarter, not a direct value. It should be =B4*(1+Inputs!B6).",
+    "fix": "=B4*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!F5",
+    "problem": "The formula in F5 should be a sum of the 'Critical Bugs', 'High Bugs', 'Medium Bugs', and 'Low Bugs' values from the previous quarter, not a direct sum. It should be =SUM(B5:E5).",
+    "fix": "=SUM(B5:E5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G5",
+    "problem": "The formula in G5 should be a multiplication of the total bugs from the previous quarter by the average bug payout, not a direct multiplication. It should be =F5*Inputs!B7.",
+    "fix": "=F5*Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Payouts!G6",
+    "problem": "The formula in G6 should be a sum of the total payouts from each quarter, not a direct sum. It should be =SUM(G2:G5).",
+    "fix": "=SUM(G2:G5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

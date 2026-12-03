@@ -1,0 +1,12 @@
+{
+ "key": "031e0718510f483a",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D3 is correct as it calculates the ideal story points for the first sprint based on the initial backlog and ideal velocity percentage. The subsequent rows correctly add the product of story points per sprint and ideal velocity percentage to the previous value.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

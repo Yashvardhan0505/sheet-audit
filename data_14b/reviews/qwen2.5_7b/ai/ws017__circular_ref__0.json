@@ -1,0 +1,13 @@
+{
+ "key": "14dc7ad9e73cf7d9",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!F8",
+    "problem": "The formula references itself, causing a recursion error.",
+    "fix": "Change the formula to =SUM(F2:F7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

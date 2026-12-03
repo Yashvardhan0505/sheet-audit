@@ -1,0 +1,19 @@
+{
+ "key": "b34b5d6ab3a5632a",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Metrics!C6",
+    "problem": "The number of incidents (30000) is unrealistic and likely a typo. It should be 30.",
+    "fix": "Change the value to 30.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Metrics!H6",
+    "problem": "The formula in H6 is incorrect. It should be the sum of F6 and G6, not just F6.",
+    "fix": "Change the formula to =F6+G6.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

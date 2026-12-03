@@ -1,0 +1,31 @@
+{
+ "key": "29b95c06f92a7d0c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!B3",
+    "problem": "The formula should reference the monthly growth rate to account for the growth in VM count over time.",
+    "fix": "=Inputs!B2*(1+Inputs!B6)^Month",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!C3",
+    "problem": "The formula should reference the monthly growth rate to account for the growth in storage over time.",
+    "fix": "=Inputs!B4*(1+Inputs!B6)^Month",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!D3",
+    "problem": "The formula should reference the monthly growth rate to account for the growth in network transfer over time.",
+    "fix": "=Inputs!B4*(1+Inputs!B6)^Month",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!E3",
+    "problem": "The formula should reference the monthly growth rate to account for the growth in replication traffic over time.",
+    "fix": "=Inputs!B5*(1+Inputs!B6)^Month",
+    "confidence": "high"
+   }
+  ]
+ }
+}

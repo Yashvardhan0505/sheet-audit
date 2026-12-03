@@ -1,0 +1,12 @@
+{
+ "key": "1823840214b77a9f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in H6 is different because the total cost for June is calculated as the sum of cost MTTR and cost MTTD, which is consistent with the pattern in other months where the total cost is the sum of the two costs.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

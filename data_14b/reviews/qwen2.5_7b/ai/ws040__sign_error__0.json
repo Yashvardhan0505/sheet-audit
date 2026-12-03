@@ -1,0 +1,25 @@
+{
+ "key": "fe7da403e54829ea",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Estimate!B4",
+    "problem": "The formula should be =C3*(1+Inputs!B6) instead of =B3*(1+Inputs!B6) to correctly calculate the storage cost for the next month.",
+    "fix": "=C3*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!D4",
+    "problem": "The formula should be =D3*(1+Inputs!B6) instead of =D3*(1-Inputs!B6) to correctly calculate the network transfer cost for the next month.",
+    "fix": "=D3*(1+Inputs!B6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Estimate!E4",
+    "problem": "The formula should be =E3*(1+Inputs!B6) instead of =E3*(1+Inputs!B6) to correctly calculate the replication traffic cost for the next month. This is a typo and should be the same as the previous formula.",
+    "fix": "=E3*(1+Inputs!B6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

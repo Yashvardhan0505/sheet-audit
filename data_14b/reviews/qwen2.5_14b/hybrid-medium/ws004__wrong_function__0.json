@@ -1,0 +1,12 @@
+{
+ "key": "d851fdbad16c13dc",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E5 uses AVERAGE(D5:D5) instead of SUM(D5:D5) as seen in previous rows. AVERAGE of a single cell is the same value, but it breaks the pattern and could be misleading if extended.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

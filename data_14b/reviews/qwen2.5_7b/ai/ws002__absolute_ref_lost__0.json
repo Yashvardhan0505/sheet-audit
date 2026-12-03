@@ -1,0 +1,19 @@
+{
+ "key": "437df76327589ef6",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!C5",
+    "problem": "Incorrect formula reference. The formula should be =B5*Inputs!$B$5 instead of =B5*Inputs!B7.",
+    "fix": "=B5*Inputs!$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!F5",
+    "problem": "Incorrect formula reference. The formula should be =D5+E5 instead of =D5+E5 with a zero value.",
+    "fix": "=D5+E5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

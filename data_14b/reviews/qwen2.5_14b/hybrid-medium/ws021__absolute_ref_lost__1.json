@@ -1,0 +1,12 @@
+{
+ "key": "6dca93e65caf5a85",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The value in D3 is correctly calculated as 25 (0.85 * 40 * 0.85), but the formula in D4 should follow the pattern of adding the ideal story points per sprint (40 * 0.85) to the previous value in D3. The formula in D3 is not following this pattern, but it is correct for the first sprint as it sets the baseline.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

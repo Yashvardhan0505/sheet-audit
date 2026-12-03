@@ -1,0 +1,12 @@
+{
+ "key": "82496a852946e89b",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in G8 calculates the average cost per month for MTTD, while F8 sums the total cost for all months. These are different metrics and the formulas are correctly applied to their respective purposes.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

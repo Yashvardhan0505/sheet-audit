@@ -1,0 +1,13 @@
+{
+ "key": "d990844079a34cdb",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!B6",
+    "problem": "Incorrect formula. The formula should be =Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4, but it is incorrectly set to =Inputs!$B$1*Inputs!$B$2*Inputs!$B$2*Inputs!$B$4.",
+    "fix": "=Inputs!$B$1*Inputs!$B$2*Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

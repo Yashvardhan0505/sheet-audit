@@ -1,0 +1,43 @@
+{
+ "key": "5b77bb6a314ae209",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Budget!B2",
+    "problem": "The formula directly references the input values without using absolute references. This will cause the formula to shift when copied down.",
+    "fix": "Change the formula to =Inputs!\n$B$1*Inputs!\n$B$2*Inputs!\n$B$3*Inputs!\n$B$4 to ensure it remains correct when copied.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B3",
+    "problem": "The formula directly references the input values without using absolute references. This will cause the formula to shift when copied down.",
+    "fix": "Change the formula to =Inputs!\n$B$1*Inputs!\n$B$2*Inputs!\n$B$3*Inputs!\n$B$4 to ensure it remains correct when copied.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B4",
+    "problem": "The formula directly references the input values without using absolute references. This will cause the formula to shift when copied down.",
+    "fix": "Change the formula to =Inputs!\n$B$1*Inputs!\n$B$2*Inputs!\n$B$3*Inputs!\n$B$4 to ensure it remains correct when copied.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B5",
+    "problem": "The formula directly references the input values without using absolute references. This will cause the formula to shift when copied down.",
+    "fix": "Change the formula to =Inputs!\n$B$1*Inputs!\n$B$2*Inputs!\n$B$3*Inputs!\n$B$4 to ensure it remains correct when copied.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B6",
+    "problem": "The formula directly references the input values without using absolute references. This will cause the formula to shift when copied down.",
+    "fix": "Change the formula to =Inputs!\n$B$1*Inputs!\n$B$2*Inputs!\n$B$3*Inputs!\n$B$4 to ensure it remains correct when copied.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Budget!B7",
+    "problem": "The formula directly references the input values without using absolute references. This will cause the formula to shift when copied down.",
+    "fix": "Change the formula to =Inputs!\n$B$1*Inputs!\n$B$2*Inputs!\n$B$3*Inputs!\n$B$4 to ensure it remains correct when copied.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

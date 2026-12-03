@@ -1,0 +1,13 @@
+{
+ "key": "83758ab318e114f3",
+ "answer": {
+  "findings": [
+   {
+    "cell": "OKRs!G7",
+    "problem": "The formula in G7 should be (D7-E7)*F7*C7, but the value -33.714 suggests a sign error. The correct value should be positive, as D7 (0.8) is greater than E7 (750), and the formula should be (E7-D7)*F7*C7.",
+    "fix": "(E7-D7)*F7*C7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

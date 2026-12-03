@@ -1,0 +1,25 @@
+{
+ "key": "769f8de05680d55e",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!F2",
+    "problem": "The formula should be =C2*$D$3*D2, but it is missing the multiplication by the number of incidents (C2).",
+    "fix": "Change the formula to =C2*$D$3*D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G2",
+    "problem": "The formula should be =C2*$C$3*E2, but it is missing the multiplication by the number of incidents (C2).",
+    "fix": "Change the formula to =C2*$C$3*E2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!H2",
+    "problem": "The formula should be =F2+G2, but it is missing the addition of the cost MTTD (G2).",
+    "fix": "Change the formula to =F2+G2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

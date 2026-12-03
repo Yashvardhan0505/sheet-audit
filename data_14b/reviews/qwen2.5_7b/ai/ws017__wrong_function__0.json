@@ -1,0 +1,31 @@
+{
+ "key": "6d49c88479511d8f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Metrics!D2",
+    "problem": "The formula should reference the input cell for MTTR, not hardcode the value.",
+    "fix": "Change to =Inputs!C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!E2",
+    "problem": "The formula should reference the input cell for MTTD, not hardcode the value.",
+    "fix": "Change to =Inputs!C6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!F2",
+    "problem": "The formula should multiply the number of incidents by the rate per hour for incident resolution, not just the MTTR.",
+    "fix": "Change to =C2*$B$2*D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Metrics!G2",
+    "problem": "The formula should multiply the number of incidents by the rate per hour for detection, not just the MTTD.",
+    "fix": "Change to =C2*$C$2*E2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "key": "a824bd8167141f64",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F9 calculates the average of the total costs with contingency for each sprint, while E9 sums up the contingency costs. These are different calculations and the spreadsheet is likely intended to show both.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}
