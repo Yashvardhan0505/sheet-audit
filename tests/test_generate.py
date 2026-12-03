@@ -70,9 +70,11 @@ def test_explain_shows_what_failing_formulas_read(tmp_path):
     ws["A1"], ws["A2"], ws["A3"] = "Q1", 5, "=A1*A2"
     ws["B1"] = "=SUM(A1:A2)+Nope!C3"
     ws["B2"] = "=A3+1"  # fails only because A3 fails
+    ws["B3"] = "=$S!A1*2"  # '$' before a sheet name is not valid Excel; A1 is text
     wb.save(tmp_path / "w.xlsx")
     lines = explain(tmp_path / "w.xlsx")
     assert "S!A3  =A1*A2  ->  #VALUE!  [ROOT]" in lines
     assert "    A1 = 'Q1'" in lines and "    A2 = 5" in lines
     assert "    Nope!C3: sheet 'Nope' does not exist" in lines
     assert "S!B2  =A3+1  ->  #VALUE!" in lines
+    assert "    $S!A1 = 'Q1'  ('$' before a sheet name is not valid Excel)" in lines

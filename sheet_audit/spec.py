@@ -105,7 +105,16 @@ def build_workbook(spec: dict, issues: list[str] | None = None) -> Workbook:
                 ws[ref] = value
             except (ValueError, KeyError, TypeError, AttributeError) as e:
                 issues.append(f"{where}: invalid cell reference skipped ({e})")
+        _fit_columns(ws)
     return wb
+
+
+def _fit_columns(ws) -> None:
+    """Widen columns to fit labels, so the sheet is readable when reviewed by hand."""
+    for col in ws.iter_cols():
+        width = max((len(str(c.value)) for c in col
+                     if c.value is not None and not str(c.value).startswith("=")), default=8)
+        ws.column_dimensions[col[0].column_letter].width = min(max(width, 10) + 2, 50)
 
 
 def formula_cells(wb: Workbook):
@@ -127,7 +136,8 @@ def evaluate(path: Path) -> dict[tuple[str, str], object]:
         try:
             values[(sheet, coord)] = xl.evaluate(f"'{sheet}'!{coord}")
         except Exception as e:  # pycel raises on unsupported functions and cycles
-            values[(sheet, coord)] = f"#EXC {type(e).__name__}: {e}"
+            last = (str(e).strip().splitlines() or [""])[-1]  # pycel includes a traceback
+            values[(sheet, coord)] = f"#EXC {type(e).__name__}: {last}"
     return values
 
 
@@ -180,9 +190,16 @@ def explain(path: Path) -> list[str]:
             continue
         details, upstream_error = [], False
         for t in tokens(f):
-            if not is_ref(t):
+            if not (t.type == "OPERAND" and t.subtype == "RANGE"):
                 continue
-            m = REF_RE.match(t.value)
+            ref, note = t.value, ""
+            if ref.startswith("$") and "!" in ref and REF_RE.match(ref[1:]):
+                # Excel rejects '$' before a sheet name; pycel reads past it
+                ref, note = ref[1:], "  ('$' before a sheet name is not valid Excel)"
+            m = REF_RE.match(ref)
+            if m is None:
+                details.append(f"    {t.value}: not a valid cell reference")
+                continue
             target = (m.group("sheet") or sheet).strip("'")
             if target not in wb.sheetnames:
                 details.append(f"    {t.value}: sheet '{target}' does not exist")
@@ -195,12 +212,12 @@ def explain(path: Path) -> list[str]:
                 text = sum(isinstance(v, str) and not is_err(v) for v in vals)
                 empty = sum(v is None for v in vals)
                 upstream_error |= errs > 0
-                details.append(f"    {t.value}: {len(cells)} cells, {text} text, {empty} empty, {errs} errors")
+                details.append(f"    {t.value}: {len(cells)} cells, {text} text, {empty} empty, {errs} errors{note}")
             else:
                 c = m.group("a").replace("$", "")
                 v = values.get((target, c), ws[c].value)
                 upstream_error |= is_err(v)
-                details.append(f"    {t.value} = {v!r}")
+                details.append(f"    {t.value} = {v!r}{note}")
         tag = "" if upstream_error else "  [ROOT]"
         out.append(f"{sheet}!{coord}  {f}  ->  {result}{tag}")
         out.extend(details)
