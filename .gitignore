@@ -1,6 +1,10 @@
 __pycache__/
 *.egg-info/
 .pytest_cache/
-# rebuilt from data/specs by `python -m sheet_audit build` / `inject`
-data/clean/*.xlsx
-data/injected/
+.venv/
+venv/
+# rebuilt from the specs by `python -m sheet_audit build` / `inject`;
+# the specs (data*/specs/*.json) and data*/clean/index.json are kept
+data*/clean/*.xlsx
+data*/injected/
+*.zip
