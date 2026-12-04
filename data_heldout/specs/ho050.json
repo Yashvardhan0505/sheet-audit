@@ -1,0 +1,290 @@
+{
+ "title": "Geospatial Tile Server Cache Sizing and Bandwidth Cost",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Daily Bandwidth Usage (GB)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Monthly Cost per GB"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Tile Size (KB)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Average Tiles Per Request"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Daily Requests"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "They would input a number here"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "They would input a number here"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "They would input a number here"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "They would input a number here"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "They would input a number here"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "They would input a number here"
+    }
+   ]
+  },
+  {
+   "name": "Cache Sizing",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cache Sizing"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Tiles"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Daily Usage (GB)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Monthly Growth (GB)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Usage (GB)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Cache Size Needed"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Daily Requests"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Growth"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!F2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!F2*Inputs!G2"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=SUM(B2:B3)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!F2*Inputs!E2*Inputs!D2/1000"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*Inputs!E2*Inputs!D2/1000"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=SUM(C2:C3)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3-C2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=C2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(E2:E3)"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=E2"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=E3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(F2:F3)"
+    }
+   ]
+  },
+  {
+   "name": "Cost Estimation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cost Estimation"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Daily Usage (GB)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Daily Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Current"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Growth"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B2*(1+Inputs!G2)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=SUM(B2:B3)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*Inputs!C2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*Inputs!C2"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=SUM(C2:C3)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=C2*30"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*30"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=SUM(D2:D3)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "geospatial tile server cache sizing and bandwidth cost",
+  "model": "qwen2.5:14b",
+  "seed": 1050
+ }
+}

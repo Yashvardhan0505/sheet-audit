@@ -1,0 +1,975 @@
+{
+ "title": "QA Automation ROI Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "PeopleHoursPerManualTest"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "PeopleHoursPerAutomation"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "ManualTestersSalaryPerHour"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "AutomationEngineersSalaryPerHour"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "InitialAutomationToolCost"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "AutomationMaintenanceCostPerYear"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "AnnualSalaryIncreaseRate"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "AnnualManualTestGrowthRate"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "AnnualAutomationGrowthRate"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "InitialManualTestsPerYear"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "InitialAutomationTestsPerYear"
+    }
+   ]
+  },
+  {
+   "name": "ROI_Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "ManualTestsPerYear"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "AutomationTestsPerYear"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "ManualTestHoursSavedPerYear"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "ManualTestHoursSavedCostPerYear"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "AutomationToolCostPerYear"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "AutomationMaintenanceCostPerYear"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "TotalAnnualCostSavings"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "CumulativeCostSavings"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "value(1)"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A2-1)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A2-1)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*$B$3-C2*$B$4"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2*Inputs!B5"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=IF(A2=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=E2+F2+G2"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=H2"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A3-1)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A3-1)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*$B$3-C3*$B$4"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3*Inputs!B5"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=IF(A3=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=E3+F3+G3"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=I2+H3"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A4-1)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A4-1)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*$B$3-C4*$B$4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4*Inputs!B5"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=IF(A4=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=E4+F4+G4"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=I3+H4"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A5-1)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A5-1)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*$B$3-C5*$B$4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=D5*Inputs!B5"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=IF(A5=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=E5+F5+G5"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=I4+H5"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5+1"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A6-1)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A6-1)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=B6*$B$3-C6*$B$4"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=D6*Inputs!B5"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=IF(A6=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=E6+F6+G6"
+    },
+    {
+     "ref": "I6",
+     "type": "formula",
+     "value": "=I5+H6"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6+1"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A7-1)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A7-1)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=B7*$B$3-C7*$B$4"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=D7*Inputs!B5"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=IF(A7=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=E7+F7+G7"
+    },
+    {
+     "ref": "I7",
+     "type": "formula",
+     "value": "=I6+H7"
+    },
+    {
+     "ref": "A8",
+     "type": "formula",
+     "value": "=A7+1"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A8-1)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A8-1)"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=B8*$B$3-C8*$B$4"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=D8*Inputs!B5"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=IF(A8=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=E8+F8+G8"
+    },
+    {
+     "ref": "I8",
+     "type": "formula",
+     "value": "=I7+H8"
+    },
+    {
+     "ref": "A9",
+     "type": "formula",
+     "value": "=A8+1"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A9-1)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A9-1)"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=B9*$B$3-C9*$B$4"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=D9*Inputs!B5"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=IF(A9=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G9",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H9",
+     "type": "formula",
+     "value": "=E9+F9+G9"
+    },
+    {
+     "ref": "I9",
+     "type": "formula",
+     "value": "=I8+H9"
+    },
+    {
+     "ref": "A10",
+     "type": "formula",
+     "value": "=A9+1"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A10-1)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A10-1)"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=B10*$B$3-C10*$B$4"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=D10*Inputs!B5"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=IF(A10=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G10",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H10",
+     "type": "formula",
+     "value": "=E10+F10+G10"
+    },
+    {
+     "ref": "I10",
+     "type": "formula",
+     "value": "=I9+H10"
+    },
+    {
+     "ref": "A11",
+     "type": "formula",
+     "value": "=A10+1"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A11-1)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A11-1)"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=B11*$B$3-C11*$B$4"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=D11*Inputs!B5"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=IF(A11=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G11",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H11",
+     "type": "formula",
+     "value": "=E11+F11+G11"
+    },
+    {
+     "ref": "I11",
+     "type": "formula",
+     "value": "=I10+H11"
+    },
+    {
+     "ref": "A12",
+     "type": "formula",
+     "value": "=A11+1"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A12-1)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A12-1)"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=B12*$B$3-C12*$B$4"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=D12*Inputs!B5"
+    },
+    {
+     "ref": "F12",
+     "type": "formula",
+     "value": "=IF(A12=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G12",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H12",
+     "type": "formula",
+     "value": "=E12+F12+G12"
+    },
+    {
+     "ref": "I12",
+     "type": "formula",
+     "value": "=I11+H12"
+    },
+    {
+     "ref": "A13",
+     "type": "formula",
+     "value": "=A12+1"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A13-1)"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A13-1)"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=B13*$B$3-C13*$B$4"
+    },
+    {
+     "ref": "E13",
+     "type": "formula",
+     "value": "=D13*Inputs!B5"
+    },
+    {
+     "ref": "F13",
+     "type": "formula",
+     "value": "=IF(A13=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G13",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H13",
+     "type": "formula",
+     "value": "=E13+F13+G13"
+    },
+    {
+     "ref": "I13",
+     "type": "formula",
+     "value": "=I12+H13"
+    },
+    {
+     "ref": "A14",
+     "type": "formula",
+     "value": "=A13+1"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A14-1)"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A14-1)"
+    },
+    {
+     "ref": "D14",
+     "type": "formula",
+     "value": "=B14*$B$3-C14*$B$4"
+    },
+    {
+     "ref": "E14",
+     "type": "formula",
+     "value": "=D14*Inputs!B5"
+    },
+    {
+     "ref": "F14",
+     "type": "formula",
+     "value": "=IF(A14=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G14",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H14",
+     "type": "formula",
+     "value": "=E14+F14+G14"
+    },
+    {
+     "ref": "I14",
+     "type": "formula",
+     "value": "=I13+H14"
+    },
+    {
+     "ref": "A15",
+     "type": "formula",
+     "value": "=A14+1"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A15-1)"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A15-1)"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=B15*$B$3-C15*$B$4"
+    },
+    {
+     "ref": "E15",
+     "type": "formula",
+     "value": "=D15*Inputs!B5"
+    },
+    {
+     "ref": "F15",
+     "type": "formula",
+     "value": "=IF(A15=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G15",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H15",
+     "type": "formula",
+     "value": "=E15+F15+G15"
+    },
+    {
+     "ref": "I15",
+     "type": "formula",
+     "value": "=I14+H15"
+    },
+    {
+     "ref": "A16",
+     "type": "formula",
+     "value": "=A15+1"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A16-1)"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A16-1)"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=B16*$B$3-C16*$B$4"
+    },
+    {
+     "ref": "E16",
+     "type": "formula",
+     "value": "=D16*Inputs!B5"
+    },
+    {
+     "ref": "F16",
+     "type": "formula",
+     "value": "=IF(A16=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G16",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H16",
+     "type": "formula",
+     "value": "=E16+F16+G16"
+    },
+    {
+     "ref": "I16",
+     "type": "formula",
+     "value": "=I15+H16"
+    },
+    {
+     "ref": "A17",
+     "type": "formula",
+     "value": "=A16+1"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A17-1)"
+    },
+    {
+     "ref": "C17",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A17-1)"
+    },
+    {
+     "ref": "D17",
+     "type": "formula",
+     "value": "=B17*$B$3-C17*$B$4"
+    },
+    {
+     "ref": "E17",
+     "type": "formula",
+     "value": "=D17*Inputs!B5"
+    },
+    {
+     "ref": "F17",
+     "type": "formula",
+     "value": "=IF(A17=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G17",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H17",
+     "type": "formula",
+     "value": "=E17+F17+G17"
+    },
+    {
+     "ref": "I17",
+     "type": "formula",
+     "value": "=I16+H17"
+    },
+    {
+     "ref": "A18",
+     "type": "formula",
+     "value": "=A17+1"
+    },
+    {
+     "ref": "B18",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A18-1)"
+    },
+    {
+     "ref": "C18",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A18-1)"
+    },
+    {
+     "ref": "D18",
+     "type": "formula",
+     "value": "=B18*$B$3-C18*$B$4"
+    },
+    {
+     "ref": "E18",
+     "type": "formula",
+     "value": "=D18*Inputs!B5"
+    },
+    {
+     "ref": "F18",
+     "type": "formula",
+     "value": "=IF(A18=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G18",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H18",
+     "type": "formula",
+     "value": "=E18+F18+G18"
+    },
+    {
+     "ref": "I18",
+     "type": "formula",
+     "value": "=I17+H18"
+    },
+    {
+     "ref": "A19",
+     "type": "formula",
+     "value": "=A18+1"
+    },
+    {
+     "ref": "B19",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A19-1)"
+    },
+    {
+     "ref": "C19",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A19-1)"
+    },
+    {
+     "ref": "D19",
+     "type": "formula",
+     "value": "=B19*$B$3-C19*$B$4"
+    },
+    {
+     "ref": "E19",
+     "type": "formula",
+     "value": "=D19*Inputs!B5"
+    },
+    {
+     "ref": "F19",
+     "type": "formula",
+     "value": "=IF(A19=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G19",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H19",
+     "type": "formula",
+     "value": "=E19+F19+G19"
+    },
+    {
+     "ref": "I19",
+     "type": "formula",
+     "value": "=I18+H19"
+    },
+    {
+     "ref": "A20",
+     "type": "formula",
+     "value": "=A19+1"
+    },
+    {
+     "ref": "B20",
+     "type": "formula",
+     "value": "=Inputs!B12*(1+Inputs!B10)^(A20-1)"
+    },
+    {
+     "ref": "C20",
+     "type": "formula",
+     "value": "=Inputs!B13*(1+Inputs!B11)^(A20-1)"
+    },
+    {
+     "ref": "D20",
+     "type": "formula",
+     "value": "=B20*$B$3-C20*$B$4"
+    },
+    {
+     "ref": "E20",
+     "type": "formula",
+     "value": "=D20*Inputs!B5"
+    },
+    {
+     "ref": "F20",
+     "type": "formula",
+     "value": "=IF(A20=1,Inputs!B7,0)"
+    },
+    {
+     "ref": "G20",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "H20",
+     "type": "formula",
+     "value": "=E20+F20+G20"
+    },
+    {
+     "ref": "I20",
+     "type": "formula",
+     "value": "=I19+H20"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "QA automation ROI: manual test hours saved per release",
+  "model": "qwen2.5:14b",
+  "seed": 1008
+ }
+}

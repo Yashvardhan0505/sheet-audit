@@ -1,0 +1,290 @@
+{
+ "title": "Electric Vehicle Charging Network Capacity for Campus",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B14",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Network Capacity",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Electric Vehicle Charging Network Capacity"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "2023"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "2024"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "2025"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Total EVs"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Charging Stations"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Charging Capacity (kW)"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!B4)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!B4)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!B6)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!B6)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*(1+Inputs!B8)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=C5*(1+Inputs!B8)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Average Charging Demand (kW/ev)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Peak Charging Demand (kW/ev)"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Required Charging Stations"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!B9"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Inputs!B10"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B5/B7"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!B9"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=Inputs!B10"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=C5/C7"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=Inputs!B9"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=Inputs!B10"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=D5/D7"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Total Charging Stations Required"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=SUM(B9:C9)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=SUM(C9:D9)"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=SUM(D9:E9)"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Total Cost of Charging Stations"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=B9*Inputs!B11"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=C9*Inputs!B12"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=D9*Inputs!B13"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Total Charging Capacity Required"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=B5"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=C5"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=D5"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "electric vehicle charging network capacity for a campus",
+  "model": "qwen2.5:14b",
+  "seed": 1051
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "title": "Product Analytics Seat Licenses by Department",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "Seat Price"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "Department Growth Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "Total Licenses Required"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Department Licenses",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Department Licenses"
+    },
+    {
+     "ref": "A2",
+     "type": "formula",
+     "value": "Department"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "Current Licenses"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "Expected Licenses"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "License Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "Engineering"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*(1+C$4)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3*Inputs!$B$3"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "Sales"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*(1+C$4)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4*Inputs!$B$3"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "Support"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*(1+C$4)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=D5*Inputs!$B$3"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "Total License Cost"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(E3:E5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "product analytics seat licences by department",
+  "model": "qwen2.5:14b",
+  "seed": 1054
+ }
+}

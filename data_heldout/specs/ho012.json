@@ -1,0 +1,200 @@
+{
+ "title": "Web App Performance Budget",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate of Annual Growth"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Exchange Rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Average Cost per MB"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "1.1"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.025"
+    }
+   ]
+  },
+  {
+   "name": "Performance Metrics",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Page"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Initial Weight (MB)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Initial Load Time (s)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Projected Weight (MB)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Projected Load Time (s)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Annual Cost (USD)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Cost Per Visit"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Home"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.5"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*(1+$Inputs!$B$1)^1"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=C2*(1+$Inputs!$B$1)^1"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2*$Inputs!$B$3"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2/1000"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "About"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.3"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "1.5"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*(1+$Inputs!$B$1)^1"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3*(1+$Inputs!$B$1)^1"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=D3*$Inputs!$B$3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3/1000"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Contact"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.2"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*(1+$Inputs!$B$1)^1"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4*(1+$Inputs!$B$1)^1"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=D4*$Inputs!$B$3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4/1000"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(F2:F4)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=AVERAGE(G2:G4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "web app performance budget: page weight and load time per page",
+  "model": "qwen2.5:14b",
+  "seed": 1012
+ }
+}

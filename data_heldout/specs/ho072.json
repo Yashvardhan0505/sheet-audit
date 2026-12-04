@@ -1,0 +1,305 @@
+{
+ "title": "DevOps Toolchain License Consolidation Savings Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Annual License Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Discount Rate"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Savings Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Yes, the values should be specific numbers, let's assume an initial annual license cost of $50000."
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Yes, for the second year, let's assume it grows by 5%, so $52500."
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Yes, for the third year, it grows another 5%, so $55125."
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Yes, for the fourth year, it grows another 5%, so $57881.25."
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Yes, for the fifth year, it grows another 5%, so $60775.31."
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "Yes, let's assume a discount rate of 0.08."
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "Yes, assuming the same discount rate."
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "Yes, assuming the same discount rate."
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "Yes, assuming the same discount rate."
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "Yes, assuming the same discount rate."
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "Yes, let's assume a savings rate of 0.20."
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "Yes, assuming the same savings rate."
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "Yes, assuming the same savings rate."
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "Yes, assuming the same savings rate."
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "Yes, assuming the same savings rate."
+    }
+   ]
+  },
+  {
+   "name": "Licenses",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Annual License Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Discounted Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Savings"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Net Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=$Inputs!B2"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=$B2/($Inputs!$C$2+1)"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=$Inputs!D2*$B2"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=$C2-$D2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=$Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=$B3/($Inputs!$C$2+1)^2"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=$Inputs!D3*$B3"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=$C3-$D3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=$Inputs!B4"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=$B4/($Inputs!$C$2+1)^3"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=$Inputs!D4*$B4"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=$C4-$D4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=$Inputs!B5"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=$B5/($Inputs!$C$2+1)^4"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=$Inputs!D5*$B5"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=$C5-$D5"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=$Inputs!B6"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=$B6/($Inputs!$C$2+1)^5"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=$Inputs!D6*$B6"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=$C6-$D6"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "=SUM(C2:C6)"
+    },
+    {
+     "ref": "E8",
+     "type": "number",
+     "value": "=SUM(E2:E6)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "devops toolchain licence consolidation savings",
+  "model": "qwen2.5:14b",
+  "seed": 1072
+ }
+}

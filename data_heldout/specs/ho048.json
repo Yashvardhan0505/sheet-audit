@@ -1,0 +1,590 @@
+{
+ "title": "Software Estimation Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Story Points per hour"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ":=2"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Developer Hourly Rate"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "85"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Number of Developers"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Team Velocity"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "200"
+    },
+    {
+     "ref": "B10",
+     "type": "text",
+     "value": "Projected Increase in Velocity"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "0.05"
+    }
+   ]
+  },
+  {
+   "name": "Estimation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Estimation"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Story Points"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Hours"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Projected Increase"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Total Story Points"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Average Story Points"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Average Hours"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Min Story Points"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Min Hours"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Min Cost"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Max Story Points"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Max Hours"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Max Cost"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Estimated Hours"
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": ":=SUM(C3:C10) * (1 + $Inputs!B11)"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Story 1"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Story 2"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Story 3"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Story 4"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Story 5"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Story 6"
+    },
+    {
+     "ref": "B9",
+     "type": "text",
+     "value": "Story 7"
+    },
+    {
+     "ref": "B10",
+     "type": "text",
+     "value": "Story 8"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=$B3 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$B4 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=$B5 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=$B6 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=$B7 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=$B8 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=$B9 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=$B10 * $Inputs!$B$2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$C3 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=$C4 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=$C5 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=$C6 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=$C7 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=$C8 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=$C9 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=$C10 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E8",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E9",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "E10",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "B16",
+     "type": "number",
+     "value": "25"
+    },
+    {
+     "ref": "B17",
+     "type": "number",
+     "value": "30"
+    },
+    {
+     "ref": "B18",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "B19",
+     "type": "number",
+     "value": "22"
+    },
+    {
+     "ref": "B20",
+     "type": "number",
+     "value": "28"
+    },
+    {
+     "ref": "B21",
+     "type": "number",
+     "value": "32"
+    },
+    {
+     "ref": "B22",
+     "type": "number",
+     "value": "35"
+    },
+    {
+     "ref": "B23",
+     "type": "number",
+     "value": "26"
+    },
+    {
+     "ref": "B24",
+     "type": "number",
+     "value": "27"
+    },
+    {
+     "ref": "B25",
+     "type": "number",
+     "value": "29"
+    },
+    {
+     "ref": "B26",
+     "type": "number",
+     "value": "31"
+    },
+    {
+     "ref": "B27",
+     "type": "number",
+     "value": "25"
+    },
+    {
+     "ref": "B28",
+     "type": "number",
+     "value": "28"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=$B16 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C17",
+     "type": "formula",
+     "value": "=$B17 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C18",
+     "type": "formula",
+     "value": "=$B18 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C19",
+     "type": "formula",
+     "value": "=$B19 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C20",
+     "type": "formula",
+     "value": "=$B20 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C21",
+     "type": "formula",
+     "value": "=$B21 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C22",
+     "type": "formula",
+     "value": "=$B22 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C23",
+     "type": "formula",
+     "value": "=$B23 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C24",
+     "type": "formula",
+     "value": "=$B24 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C25",
+     "type": "formula",
+     "value": "=$B25 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C26",
+     "type": "formula",
+     "value": "=$B26 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C27",
+     "type": "formula",
+     "value": "=$B27 * $Inputs!$B$2"
+    },
+    {
+     "ref": "C28",
+     "type": "formula",
+     "value": "=$B28 * $Inputs!$B$2"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=$C16 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D17",
+     "type": "formula",
+     "value": "=$C17 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D18",
+     "type": "formula",
+     "value": "=$C18 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D19",
+     "type": "formula",
+     "value": "=$C19 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D20",
+     "type": "formula",
+     "value": "=$C20 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D21",
+     "type": "formula",
+     "value": "=$C21 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D22",
+     "type": "formula",
+     "value": "=$C22 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D23",
+     "type": "formula",
+     "value": "=$C23 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D24",
+     "type": "formula",
+     "value": "=$C24 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D25",
+     "type": "formula",
+     "value": "=$C25 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D26",
+     "type": "formula",
+     "value": "=$C26 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D27",
+     "type": "formula",
+     "value": "=$C27 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "D28",
+     "type": "formula",
+     "value": "=$C28 * $Inputs!$B$5 * $Inputs!$B$7"
+    },
+    {
+     "ref": "B29",
+     "type": "formula",
+     "value": ":=SUM(B3:B10)"
+    },
+    {
+     "ref": "C29",
+     "type": "formula",
+     "value": ":=SUM(C3:C10)"
+    },
+    {
+     "ref": "D29",
+     "type": "formula",
+     "value": ":=SUM(D3:D10)"
+    },
+    {
+     "ref": "B30",
+     "type": "formula",
+     "value": ":=AVERAGE(B3:B10)"
+    },
+    {
+     "ref": "C30",
+     "type": "formula",
+     "value": ":=AVERAGE(C3:C10)"
+    },
+    {
+     "ref": "D30",
+     "type": "formula",
+     "value": ":=AVERAGE(D3:D10)"
+    },
+    {
+     "ref": "B31",
+     "type": "formula",
+     "value": ":=MIN(B3:B10)"
+    },
+    {
+     "ref": "C31",
+     "type": "formula",
+     "value": ":=MIN(C3:C10)"
+    },
+    {
+     "ref": "D31",
+     "type": "formula",
+     "value": ":=MIN(D3:D10)"
+    },
+    {
+     "ref": "B32",
+     "type": "formula",
+     "value": ":=MAX(B3:B10)"
+    },
+    {
+     "ref": "C32",
+     "type": "formula",
+     "value": ":=MAX(C3:C10)"
+    },
+    {
+     "ref": "D32",
+     "type": "formula",
+     "value": ":=MAX(D3:D10)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "software estimation: story points to hours by team",
+  "model": "qwen2.5:14b",
+  "seed": 1048
+ }
+}

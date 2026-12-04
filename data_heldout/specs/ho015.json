@@ -1,0 +1,195 @@
+{
+ "title": "Engineering Conference Travel Budget per Attendee",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate Assumptions"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Flight Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hotel Cost per Night"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Conference Fee"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Transport to/from Venue"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Meals per Day"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Miscellaneous Expenses"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Number of Conference Days"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Number of Nights"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Engineering Conference Travel Budget per Attendee"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Item"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Flight Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Hotel Cost"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B3*Inputs!B9"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Conference Fee"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Transport"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Meals"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!B6*Inputs!B8"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Miscellaneous Expenses"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Total Expenses"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=SUM(B3:B8)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "engineering conference travel budget per attendee",
+  "model": "qwen2.5:14b",
+  "seed": 1015
+ }
+}

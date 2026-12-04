@@ -1,0 +1,120 @@
+{
+ "title": "Deployment Frequency and Change Failure Rate Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Metrics",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Quarter"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Deployment Frequency (per week)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Change Failure Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Q1"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Q2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Q3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Q4"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!B2 * (1 + Inputs!B3)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=Inputs!B2 * (1 + Inputs!B3) ^ 2"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=Inputs!B2 * (1 + Inputs!B3) ^ 3"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!B4 * (1 + Inputs!B3)"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!B4 * (1 + Inputs!B3) ^ 2"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!B4 * (1 + Inputs!B3) ^ 3"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=AVERAGE(B2:B5)"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=AVERAGE(C2:C5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "deployment frequency and change failure rate by quarter",
+  "model": "qwen2.5:14b",
+  "seed": 1026
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "title": "Video Transcoding Cost Per Minute Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Resolution"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "Rate per GB"
+    },
+    {
+     "ref": "C1",
+     "type": "formula",
+     "value": "GB per Minute"
+    },
+    {
+     "ref": "A2",
+     "type": "formula",
+     "value": "SD"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "0.15"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "0.5"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "HD"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "0.20"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "1.2"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "4K"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "0.25"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "2.5"
+    }
+   ]
+  },
+  {
+   "name": "Cost Per Minute",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "Resolution"
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "Cost per Minute"
+    },
+    {
+     "ref": "C1",
+     "type": "formula",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "formula",
+     "value": "Total Minutes"
+    },
+    {
+     "ref": "E1",
+     "type": "formula",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "formula",
+     "value": "SD"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B2*Inputs!C2"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*SUM(D:D)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "1000"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B4)"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "HD"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B3*Inputs!C3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*SUM(D:D)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "800"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "4K"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B4*Inputs!C4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*SUM(D:D)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "500"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=SUM(C2:C4)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B4)"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "video transcoding cost per minute across three resolutions",
+  "model": "qwen2.5:14b",
+  "seed": 1019
+ }
+}

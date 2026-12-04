@@ -1,0 +1,680 @@
+{
+ "title": "Serverless Function Invocation Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Service"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Price Per Invocation"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Estimated Monthly Invocations"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Estimated Monthly Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Service A"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "F0.00001"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Service B"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "F0.00002"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "0.10"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Service C"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "F0.00003"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.07"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Service A Invocations"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Service A Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Service B Invocations"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Service B Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Service C Invocations"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Service C Cost"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Jul"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Aug"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Sep"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Oct"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Nov"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Dec"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "1000000"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*$B$2"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "2000000"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2*$B$3"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "1500000"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2*$B$4"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=SUM(C2:G2)"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+$C$2)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*$B$2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*(1+$C$3)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3*$B$3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=F2*(1+$C$4)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3*$B$4"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=SUM(C3:G3)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+$C$2)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*$B$2"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+$C$3)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4*$B$3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=F3*(1+$C$4)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4*$B$4"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=SUM(C4:G4)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*(1+$C$2)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*$B$2"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4*(1+$C$3)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=D5*$B$3"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=F4*(1+$C$4)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=F5*$B$4"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=SUM(C5:G5)"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*(1+$C$2)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=B6*$B$2"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5*(1+$C$3)"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=D6*$B$3"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=F5*(1+$C$4)"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=F6*$B$4"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=SUM(C6:G6)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*(1+$C$2)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=B7*$B$2"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6*(1+$C$3)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=D7*$B$3"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=F6*(1+$C$4)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=F7*$B$4"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=SUM(C7:G7)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7*(1+$C$2)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=B8*$B$2"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=D7*(1+$C$3)"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=D8*$B$3"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=F7*(1+$C$4)"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=F8*$B$4"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=SUM(C8:G8)"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B8*(1+$C$2)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=B9*$B$2"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=D8*(1+$C$3)"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=D9*$B$3"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=F8*(1+$C$4)"
+    },
+    {
+     "ref": "G9",
+     "type": "formula",
+     "value": "=F9*$B$4"
+    },
+    {
+     "ref": "H9",
+     "type": "formula",
+     "value": "=SUM(C9:G9)"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B9*(1+$C$2)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=B10*$B$2"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=D9*(1+$C$3)"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=D10*$B$3"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=F9*(1+$C$4)"
+    },
+    {
+     "ref": "G10",
+     "type": "formula",
+     "value": "=F10*$B$4"
+    },
+    {
+     "ref": "H10",
+     "type": "formula",
+     "value": "=SUM(C10:G10)"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=B10*(1+$C$2)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=B11*$B$2"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=D10*(1+$C$3)"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=D11*$B$3"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=F10*(1+$C$4)"
+    },
+    {
+     "ref": "G11",
+     "type": "formula",
+     "value": "=F11*$B$4"
+    },
+    {
+     "ref": "H11",
+     "type": "formula",
+     "value": "=SUM(C11:G11)"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=B11*(1+$C$2)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=B12*$B$2"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=D11*(1+$C$3)"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=D12*$B$3"
+    },
+    {
+     "ref": "F12",
+     "type": "formula",
+     "value": "=F11*(1+$C$4)"
+    },
+    {
+     "ref": "G12",
+     "type": "formula",
+     "value": "=F12*$B$4"
+    },
+    {
+     "ref": "H12",
+     "type": "formula",
+     "value": "=SUM(C12:G12)"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=B12*(1+$C$2)"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=B13*$B$2"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=D12*(1+$C$3)"
+    },
+    {
+     "ref": "E13",
+     "type": "formula",
+     "value": "=D13*$B$3"
+    },
+    {
+     "ref": "F13",
+     "type": "formula",
+     "value": "=F12*(1+$C$4)"
+    },
+    {
+     "ref": "G13",
+     "type": "formula",
+     "value": "=F13*$B$4"
+    },
+    {
+     "ref": "H13",
+     "type": "formula",
+     "value": "=SUM(C13:G13)"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=SUM(B2:B13)"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=SUM(C2:C13)"
+    },
+    {
+     "ref": "D14",
+     "type": "formula",
+     "value": "=SUM(D2:D13)"
+    },
+    {
+     "ref": "E14",
+     "type": "formula",
+     "value": "=SUM(E2:E13)"
+    },
+    {
+     "ref": "F14",
+     "type": "formula",
+     "value": "=SUM(F2:F13)"
+    },
+    {
+     "ref": "G14",
+     "type": "formula",
+     "value": "=SUM(G2:G13)"
+    },
+    {
+     "ref": "H14",
+     "type": "formula",
+     "value": "=SUM(H2:H13)"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B13)"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C13)"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=AVERAGE(D2:D13)"
+    },
+    {
+     "ref": "E15",
+     "type": "formula",
+     "value": "=AVERAGE(E2:E13)"
+    },
+    {
+     "ref": "F15",
+     "type": "formula",
+     "value": "=AVERAGE(F2:F13)"
+    },
+    {
+     "ref": "G15",
+     "type": "formula",
+     "value": "=AVERAGE(G2:G13)"
+    },
+    {
+     "ref": "H15",
+     "type": "formula",
+     "value": "=AVERAGE(H2:H13)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "serverless function invocation cost by service and month",
+  "model": "qwen2.5:14b",
+  "seed": 1007
+ }
+}

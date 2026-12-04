@@ -1,0 +1,380 @@
+{
+ "title": "App Store Revenue Share and Infrastructure Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "= \"Revenue Share Rate\""
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "0.3"
+    },
+    {
+     "ref": "A2",
+     "type": "formula",
+     "value": "= \"Infrastructure Cost per Subscriber\""
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.5"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "= \"Monthly New Subscribers\""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "= \"App Store Revenue per Subscriber\""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "= \"Monthly Churn Rate\""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "= \"Growth Rate\""
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "= \"Initial Subscriber Base\""
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "5000"
+    }
+   ]
+  },
+  {
+   "name": "Revenue",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "= \"Month\""
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "= \"New Subscribers\""
+    },
+    {
+     "ref": "C1",
+     "type": "formula",
+     "value": "= \"Churned Subscribers\""
+    },
+    {
+     "ref": "D1",
+     "type": "formula",
+     "value": "= \"Net Change\""
+    },
+    {
+     "ref": "E1",
+     "type": "formula",
+     "value": "= \"Subscriber Base\""
+    },
+    {
+     "ref": "F1",
+     "type": "formula",
+     "value": "= \"Revenue\""
+    },
+    {
+     "ref": "G1",
+     "type": "formula",
+     "value": "= \"App Store Share\""
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "= 1"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * Inputs!$B$7"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "= B2 + C2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "= Inputs!$B$7 + D2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "= E2 * Inputs!$B$4"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "= F2 * Inputs!$B$1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "= 1 + Inputs!$B$6"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * E2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "= B3 + C3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "= E2 + D3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "= E3 * Inputs!$B$4"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "= F3 * Inputs!$B$1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "= 1 + Inputs!$B$6"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * E3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "= B4 + C4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "= E3 + D4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "= E4 * Inputs!$B$4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "= F4 * Inputs!$B$1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "= 1 + Inputs!$B$6"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * E4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "= B5 + C5"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "= E4 + D5"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "= E5 * Inputs!$B$4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "= F5 * Inputs!$B$1"
+    }
+   ]
+  },
+  {
+   "name": "Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "formula",
+     "value": "= \"Month\""
+    },
+    {
+     "ref": "B1",
+     "type": "formula",
+     "value": "= \"New Subscribers\""
+    },
+    {
+     "ref": "C1",
+     "type": "formula",
+     "value": "= \"Churned Subscribers\""
+    },
+    {
+     "ref": "D1",
+     "type": "formula",
+     "value": "= \"Net Change\""
+    },
+    {
+     "ref": "E1",
+     "type": "formula",
+     "value": "= \"Subscriber Base\""
+    },
+    {
+     "ref": "F1",
+     "type": "formula",
+     "value": "= \"Total Cost\""
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "= Inputs!$B$3"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "= 0"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "= B2 + C2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "= Inputs!$B$7 + D2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "= E2 * Inputs!$B$2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "= Inputs!$B$3 * (1 + Inputs!$B$6)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * E2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "= B3 + C3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "= E2 + D3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "= E3 * Inputs!$B$2"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "= Inputs!$B$3 * (1 + Inputs!$B$6)^2"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * E3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "= B4 + C4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "= E3 + D4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "= E4 * Inputs!$B$2"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "= Inputs!$B$3 * (1 + Inputs!$B$6)^3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "= -Inputs!$B$5 * E4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "= B5 + C5"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "= E4 + D5"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "= E5 * Inputs!$B$2"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "app store revenue share and infrastructure cost per subscriber",
+  "model": "qwen2.5:14b",
+  "seed": 1071
+ }
+}

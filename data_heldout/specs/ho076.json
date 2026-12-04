@@ -1,0 +1,305 @@
+{
+ "title": "Backup Restore Drill Timings Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Backup Window (Hours)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Restore Window (Hours)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "RTO (Hours)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Daily Data Growth Rate"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Backup Frequency (Hours)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Weekday: 2, Weekend: 4"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Weekday: 1, Weekend: 2"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Weekday: 2, Weekend: 4"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Weekday: 0.02, Weekend: 0.01"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Weekday: 4, Weekend: 24"
+    }
+   ]
+  },
+  {
+   "name": "Backup Restore Drill Timings",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Backup Restore Drill Timings"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "System"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Backup Window (Hours)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Restore Window (Hours)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "RTO Compliance (Hours)"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Daily Data Growth Rate"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Backup Frequency (Hours)"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Backup Window Required (Hours)"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Backup Time Required (Hours)"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "Restore Time Required (Hours)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "System A"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "System B"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "System C"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=MAX($B$3-$C$3, 0)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=MAX($B$4-$C$4, 0)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=MAX($B$5-$C$5, 0)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=Inputs!B6"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $F$3*$E$3*0.12, $F$3*$E$3*0.02)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $F$4*$E$4*0.12, $F$4*$E$4*0.02)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $F$5*$E$5*0.12, $F$5*$E$5*0.02)"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $G$3/$B$3, $G$3/$B$4)"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $G$4/$B$3, $G$4/$B$4)"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $G$5/$B$3, $G$5/$B$4)"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $C$3/$B$3, $C$3/$B$4)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $C$4/$B$3, $C$4/$B$4)"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=IF(TODAY()-WEEKDAY(TODAY())=0, $C$5/$B$3, $C$5/$B$4)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B3:B5)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(C3:C5)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(E3:E5)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(F3:F5)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=SUM(G3:G5)"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=SUM(H3:H5)"
+    },
+    {
+     "ref": "I7",
+     "type": "formula",
+     "value": "=SUM(I3:I5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "backup restore drill timings by system against target RTO",
+  "model": "qwen2.5:14b",
+  "seed": 1076
+ }
+}

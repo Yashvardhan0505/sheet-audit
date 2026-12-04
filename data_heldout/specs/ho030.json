@@ -1,0 +1,265 @@
+{
+ "title": "SOC 2 Audit Preparation Effort and Cost",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "{hourly_rate}"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Overhead Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "{overhead_rate}"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Travel Cost Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "{travel_cost_rate}"
+    }
+   ]
+  },
+  {
+   "name": "SOC 2 Effort and Cost",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "SOC 2 Audit Preparation Effort and Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Control Area"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Hours"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Overhead"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Travel Cost"
+    },
+    {
+     "ref": "F3",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Identity Management"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "{identity_management_hours}"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=(B4*C4*(1+D4)) + E4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Access Control"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "{access_control_hours}"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=(B5*C5*(1+D5)) + E5"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Data Security"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "{data_security_hours}"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "=(B6*C6*(1+D6)) + E6"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Physical Security"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "{physical_security_hours}"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "F7",
+     "type": "number",
+     "value": "=(B7*C7*(1+D7)) + E7"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Information Security Policy"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "{information_security_policy_hours}"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "D8",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "E8",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "F8",
+     "type": "number",
+     "value": "=(B8*C8*(1+D8)) + E8"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=SUM(F4:F8)"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=F9"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "SOC 2 audit preparation effort and cost by control area",
+  "model": "qwen2.5:14b",
+  "seed": 1030
+ }
+}

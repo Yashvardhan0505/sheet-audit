@@ -1,0 +1,265 @@
+{
+ "title": "Cloud VM Inventory with Rightsizing Savings",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "For each VM type"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "Our VM hourly rate"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Current VM Utilization"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "When running"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Rightsized VM Utilization"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "When rightsized"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Savings Percentage"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "How much savings"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "Estimated annual growth"
+    },
+    {
+     "ref": "C2:C7",
+     "type": "formula",
+     "value": "=C2*0.92"
+    }
+   ]
+  },
+  {
+   "name": "VM Inventory",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "VM Type"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Instance Type"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Number of VMs"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Current Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Rightsized Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Annual Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Rightsized Annual Cost"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Savings"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "Savings Percentage"
+    },
+    {
+     "ref": "J1",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Web Server"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "t2.micro"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "With current number"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=$C2*Inputs!$C2*Inputs!$C4*24*365"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=$C2*Inputs!$C2*Inputs!$C5*24*365"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=$D2*(1+Inputs!$C7)"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=$E2*(1+Inputs!$C7)"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=$F2-$G2"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=$H2/$F2"
+    },
+    {
+     "ref": "J2",
+     "type": "formula",
+     "value": "=$H2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Database Server"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "c5.xlarge"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "With current number"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$C3*Inputs!$C2*Inputs!$C4*24*365"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$C3*Inputs!$C2*Inputs!$C5*24*365"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=$D3*(1+Inputs!$C7)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=$E3*(1+Inputs!$C7)"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=$F3-$G3"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=$H3/$F3"
+    },
+    {
+     "ref": "J3",
+     "type": "formula",
+     "value": "=$H3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=SUM(D2:D3)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(E2:E3)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(F2:F3)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=SUM(G2:G3)"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=SUM(H2:H3)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=AVERAGE(I2:I3)"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=SUM(J2:J3)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "inventory of cloud VMs with rightsizing savings",
+  "model": "qwen2.5:14b",
+  "seed": 1061
+ }
+}

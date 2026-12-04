@@ -1,0 +1,440 @@
+{
+ "title": "WAN Link Utilization and Upgrade Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Current Link Speed (Mbps)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Current Utilization %"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Growth Rate %"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Link Price ($/Mbps/month)"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Upgrade Cost ($)"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Upgrade Link Speed (Mbps)"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Branch Offices",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Branch Offices"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Branch Name"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Current Speed (Mbps)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Current Utilization %"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Growth Rate %"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Current Cost ($/month)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Future Utilization %"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Future Cost ($/month)"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Branch A"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Branch A"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Inputs!C$2"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Inputs!C$3"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=Inputs!C$4"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "=C2 * Inputs!C$5"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "=D2 + E2"
+    },
+    {
+     "ref": "H2",
+     "type": "number",
+     "value": "=G2 * Inputs!C$5"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Branch B"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Branch B"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!C$2"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!C$3"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=Inputs!C$4"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "=C3 * Inputs!C$5"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "=D3 + E3"
+    },
+    {
+     "ref": "H3",
+     "type": "number",
+     "value": "=G3 * Inputs!C$5"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Branch C"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Branch C"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!C$2"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!C$3"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=Inputs!C$4"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=C4 * Inputs!C$5"
+    },
+    {
+     "ref": "G4",
+     "type": "number",
+     "value": "=D4 + E4"
+    },
+    {
+     "ref": "H4",
+     "type": "number",
+     "value": "=G4 * Inputs!C$5"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=SUM(F2:F4)"
+    },
+    {
+     "ref": "H5",
+     "type": "number",
+     "value": "=SUM(H2:H4)"
+    }
+   ]
+  },
+  {
+   "name": "Upgrade Analysis",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Upgrade Analysis"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Branch Name"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Future Utilization %"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Future Cost ($/month)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Upgrade Link Speed (Mbps)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Upgrade Cost ($)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Upgrade Link Speed Cost ($/month)"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "New Cost ($/month)"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Branch A"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Branch A"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=Branch Offices!G$2"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Branch Offices!H$2"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=Inputs!C$7"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "=Inputs!C$6"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "=E2 * Inputs!C$5"
+    },
+    {
+     "ref": "H2",
+     "type": "number",
+     "value": "=G2 + F2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Branch B"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Branch B"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Branch Offices!G$3"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Branch Offices!H$3"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=Inputs!C$7"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "=Inputs!C$6"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "=E3 * Inputs!C$5"
+    },
+    {
+     "ref": "H3",
+     "type": "number",
+     "value": "=G3 + F2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Branch C"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Branch C"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Branch Offices!G$4"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Branch Offices!H$4"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=Inputs!C$7"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=Inputs!C$6"
+    },
+    {
+     "ref": "G4",
+     "type": "number",
+     "value": "=E4 * Inputs!C$5"
+    },
+    {
+     "ref": "H4",
+     "type": "number",
+     "value": "=G4 + F4"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=SUM(F2:F4)"
+    },
+    {
+     "ref": "H5",
+     "type": "number",
+     "value": "=SUM(H2:H4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "WAN link utilisation and upgrade cost by branch office",
+  "model": "qwen2.5:14b",
+  "seed": 1062
+ }
+}

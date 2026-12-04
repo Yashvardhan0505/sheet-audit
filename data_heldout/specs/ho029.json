@@ -1,0 +1,195 @@
+{
+ "title": "Warehouse Robotics Fleet Maintenance Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Robot Maintenance Rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Robot Repair Rate"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Robot Replacement Cost"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Inflation Rate"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "You enter"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "You enter"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "You enter"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "You enter"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "You enter"
+    }
+   ]
+  },
+  {
+   "name": "Maintenance Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Robot Maintenance Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Maintenance Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Repair Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Total Maintenance Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=$B$2 * 1"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=$B$3 * 1"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=SUM(B4, C4)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B4 * (1 + $B$6)"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=C4 * (1 + $B$6)"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=SUM(B5, C5)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B5 * (1 + $B$6)"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=C5 * (1 + $B$6)"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=SUM(B6, C6)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=B6 * (1 + $B$6)"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=C6 * (1 + $B$6)"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=SUM(B7, C7)"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Average Total Cost"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=AVERAGE(D4:D7)"
+    },
+    {
+     "ref": "E4",
+     "type": "text",
+     "value": "Max Total Cost"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=MAX(D4:D7)"
+    },
+    {
+     "ref": "E6",
+     "type": "text",
+     "value": "Min Total Cost"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=MIN(D4:D7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "warehouse robotics fleet maintenance cost per unit",
+  "model": "qwen2.5:14b",
+  "seed": 1029
+ }
+}

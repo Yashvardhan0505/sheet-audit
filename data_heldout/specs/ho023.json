@@ -1,0 +1,170 @@
+{
+ "title": "A/B Test Results Summary",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Conversion Rate Control Group"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "}=0.15"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Conversion Rate Test Group"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.18"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Sample Size Control Group"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "}=10000"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Sample Size Test Group"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "10000"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Uplift Goal"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "0.02"
+    }
+   ]
+  },
+  {
+   "name": "Results",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "A/B Test Results Summary"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Group"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Sample Size"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Conversions"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Conversion Rate"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Control"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "10000"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "1500"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "C5/B5"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Test"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "10000"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "1800"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "C6/B6"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Uplift"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "(D6-D5)/D5"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Goal"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Status"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "IF(B8>=B$10,\"Success\",\"Fail\")"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "A/B test results summary with conversion rates and uplift",
+  "model": "qwen2.5:14b",
+  "seed": 1023
+ }
+}

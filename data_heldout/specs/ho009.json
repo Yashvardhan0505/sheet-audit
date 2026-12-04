@@ -1,0 +1,165 @@
+{
+ "title": "Data Labelling Project Budget Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Cost per hour"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Annotation rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "QA check rate"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Data preparation rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "25"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "35"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "20"
+    }
+   ]
+  },
+  {
+   "name": "Project Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Task Type"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Estimated hours"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost per hour"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Annotation"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "QA Check"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Data Preparation"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "200"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "150"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=SUM(B2:B4)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B$2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B$3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!B$4"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*C2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=SUM(D2:D4)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "data labelling project budget by annotation task type",
+  "model": "qwen2.5:14b",
+  "seed": 1009
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "title": "Data Retention Policy Storage Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "WeeklyRateGB"
+    }
+   ]
+  },
+  {
+   "name": "Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "StorageGB"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "GrowthRate"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "WeeklyCost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "MonthlyCost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "AnnualCost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "TotalCost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "FiscalYear1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "FiscalYear1GB"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "Inputs!B3"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*$B$3*52"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=D2*4"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=E2*12"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+C2)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*$B$3*52"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3*4"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=E3*12"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=G2+F3"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "data retention policy storage cost by data class over 5 years",
+  "model": "qwen2.5:14b",
+  "seed": 1022
+ }
+}

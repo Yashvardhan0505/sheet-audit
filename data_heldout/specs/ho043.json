@@ -1,0 +1,165 @@
+{
+ "title": "GPU Cluster Utilization and Idle Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hourly GPU Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Idle Cost per GPU Hour"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Growth Rate (%)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "1.50"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.10"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.02"
+    }
+   ]
+  },
+  {
+   "name": "Team Utilization",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Team Name"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Total GPUs"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Hours of Use"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Idle Hours"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Team A"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Team B"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Team C"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "30"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "40"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "2000"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "1800"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "1600"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=($B2*24)-C2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=($B3*24)-C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=($B4*24)-C4"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=(C2*Inputs!$B$2)+(D2*Inputs!$B$3)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=(C3*Inputs!$B$2)+(D3*Inputs!$B$3)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=(C4*Inputs!$B$2)+(D4*Inputs!$B$3)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(E2:E4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "GPU cluster utilisation and idle cost by research team",
+  "model": "qwen2.5:14b",
+  "seed": 1043
+ }
+}

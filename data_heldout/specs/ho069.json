@@ -1,0 +1,355 @@
+{
+ "title": "Code Quality Metrics Spreadsheet",
+ "sheets": [
+  {
+   "name": "Metrics",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Service"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Lint Warnings"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Complexity"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Lint Warnings per 1000 LOC"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Complexity per 1000 LOC"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Lines of Code"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Average Lint Warnings"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Average Complexity"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Service A"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Service B"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Service C"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Service D"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2/$F$2*1000"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3/$F$3*1000"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4/$F$4*1000"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5/$F$5*1000"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=C2/$F$2*1000"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3/$F$3*1000"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4/$F$4*1000"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=C5/$F$5*1000"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "#"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B5)"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C5)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B2:B5)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(C2:C5)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=AVERAGE(D2:D5)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=AVERAGE(E2:E5)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(F2:F5)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=AVERAGE(B2:B5)"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=AVERAGE(C2:C5)"
+    }
+   ]
+  },
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Input Values"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Service A Lint Warnings"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Service A Complexity"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Service A LOC"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "2000"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Service B Lint Warnings"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "150"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Service B Complexity"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "60"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Service B LOC"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "2500"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Service C Lint Warnings"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "200"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Service C Complexity"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "75"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Service C LOC"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "3000"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Service D Lint Warnings"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "250"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Service D Complexity"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "85"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Service D LOC"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "3500"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "code quality metrics: lint warnings and complexity by service",
+  "model": "qwen2.5:14b",
+  "seed": 1069
+ }
+}

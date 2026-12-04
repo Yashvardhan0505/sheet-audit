@@ -1,0 +1,150 @@
+{
+ "title": "DNS and Certificate Management Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "You can enter the number of domains here"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "You can enter the DNS management cost per domain here"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "You can enter the SSL/TLS certificate cost per domain here"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "You can enter the annual growth rate for DNS cost here"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "You can enter the annual growth rate for certificate cost here"
+    }
+   ]
+  },
+  {
+   "name": "Cost Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Number of Domains"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Total DNS Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total SSL/TLS Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "Now (Year 0)"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": ">= A2 + 1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "While this can be set manually, it should ideally reference the number of domains from the 'Inputs' sheet"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=$B$2 * $B$3"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=$B$2 * $B$4"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=SUM(C2, D2)"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2 + 1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2 * (1 + $B$5)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2 * (1 + $B$6)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=SUM(C3, D3)"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3 + 1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3 * (1 + $B$5)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3 * (1 + $B$6)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(C4, D4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "DNS and certificate management cost across domains",
+  "model": "qwen2.5:14b",
+  "seed": 1025
+ }
+}

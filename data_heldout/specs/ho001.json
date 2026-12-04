@@ -1,0 +1,185 @@
+{
+ "title": "Azure Cost Estimate Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Azure Virtual Machines"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ".32"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Azure Data Storage"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ".025"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Azure SQL Database"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": ".16"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Bandwidth"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": ".01"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Support"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": ".05"
+    }
+   ]
+  },
+  {
+   "name": "Cost Estimate",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Azure Cost Estimate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "VMs (vCPU)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Storage (GB)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "SQL Database (GB)"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Bandwidth (GB)"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Support (vCPU)"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": ","
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=SUM(B$3:E$3,$F$3)*$B$3+$C$3+$D$3+$E$3+$F$3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=SUM(B$4:E$4,$F$4)*$B$3+$C$3+$D$3+$E$3+$F$3"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "monthly Azure cost estimate for a data analytics platform",
+  "model": "qwen2.5:14b",
+  "seed": 1001
+ }
+}

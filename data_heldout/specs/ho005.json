@@ -1,0 +1,305 @@
+{
+ "title": "Uptime Report Per Region",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Monthly Uptime Target"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Availability Penalties"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Per Hour"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Uptime Report",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Region"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "North"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "South"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "East"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "West"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=B$7*(1-$B$6)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=B$7*(1-$B$6)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B$7*(1-$B$6)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B$7*(1-$B$6)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=B2*($C$2+($C$2*$C$6))"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=B3*($C$2+($C$2*$C$6))"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=B4*($C$2+($C$2*$C$6))"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=B5*($C$2+($C$2*$C$6))"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=C2*($D$2+($D$2*$D$6))"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=C3*($D$2+($D$2*$D$6))"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=C4*($D$2+($D$2*$D$6))"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=C5*($D$2+($D$2*$D$6))"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Monthly Uptime Target"
+    },
+    {
+     "ref": "C7",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "D7",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "E7",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "=$B$2"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "=$C$2"
+    },
+    {
+     "ref": "D8",
+     "type": "number",
+     "value": "=$D$2"
+    },
+    {
+     "ref": "E8",
+     "type": "number",
+     "value": "=AVERAGE(B8:D8)"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "=$B$3"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "=$C$3"
+    },
+    {
+     "ref": "D9",
+     "type": "number",
+     "value": "=$D$3"
+    },
+    {
+     "ref": "E9",
+     "type": "number",
+     "value": "=AVERAGE(B9:D9)"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "C10",
+     "type": "number",
+     "value": "=$C$4"
+    },
+    {
+     "ref": "D10",
+     "type": "number",
+     "value": "=$D$4"
+    },
+    {
+     "ref": "E10",
+     "type": "number",
+     "value": "=AVERAGE(B10:D10)"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "=$B$5"
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": "=$C$5"
+    },
+    {
+     "ref": "D11",
+     "type": "number",
+     "value": "=$D$5"
+    },
+    {
+     "ref": "E11",
+     "type": "number",
+     "value": "=AVERAGE(B11:D11)"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "=SUM(B8:B11)"
+    },
+    {
+     "ref": "C12",
+     "type": "number",
+     "value": "=SUM(C8:C11)"
+    },
+    {
+     "ref": "D12",
+     "type": "number",
+     "value": "=SUM(D8:D11)"
+    },
+    {
+     "ref": "E12",
+     "type": "number",
+     "value": "=AVERAGE(B12:D12)"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "=MAX(B8:B11)"
+    },
+    {
+     "ref": "C13",
+     "type": "number",
+     "value": "=MAX(C8:C11)"
+    },
+    {
+     "ref": "D13",
+     "type": "number",
+     "value": "=MAX(D8:D11)"
+    },
+    {
+     "ref": "E13",
+     "type": "number",
+     "value": "=MAX(B13:D13)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "uptime report per region with monthly availability percentages",
+  "model": "qwen2.5:14b",
+  "seed": 1005
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "title": "Penetration Test Findings Count and Remediation Hours by Severity",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Severity 1 Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Severity 2 Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Severity 3 Rate"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Remediation Cost Per Hour"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "One hour of engineer's time"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "Half an hour of engineer's time"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "Quarter hour of engineer's time"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "100"
+    }
+   ]
+  },
+  {
+   "name": "Findings",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Findings"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Severity"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Findings Count"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Hours Required"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "math.floor(RAND()*10)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "math.floor(RAND()*10)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "math.floor(RAND()*10)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=IF(A3=\"1\",B3*$Inputs!$C$2,IF(A3=\"2\",B3*$Inputs!$C$3,B3*$Inputs!$C$4))"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=IF(A4=\"1\",B4*$Inputs!$C$2,IF(A4=\"2\",B4*$Inputs!$C$3,B4*$Inputs!$C$4))"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=IF(A5=\"1\",B5*$Inputs!$C$2,IF(A5=\"2\",B5*$Inputs!$C$3,B5*$Inputs!$C$4))"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*$Inputs!$C$5"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4*$Inputs!$C$5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=C5*$Inputs!$C$5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=SUM(B3:B5)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=SUM(C3:C5)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C6"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=D6"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "penetration test findings count and remediation hours by severity",
+  "model": "qwen2.5:14b",
+  "seed": 1058
+ }
+}

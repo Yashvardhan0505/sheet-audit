@@ -1,0 +1,260 @@
+{
+ "title": "Data Engineering Team Capacity Plan by Quarter",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Base Salary"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Bonus Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Annual Employee Growth Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Training Cost per Employee"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Annual Equipment Cost per Employee"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Capacity Plan",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Data Engineering Team Capacity Plan"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Quarter"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Jan-Mar"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Apr-Jun"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Jul-Sep"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Oct-Dec"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Number of Employees"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "]="
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*(1+$Inputs!$B$4)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*(1+$Inputs!$B$4)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=D3*(1+$Inputs!$B$4)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Total Salary Cost"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*$Inputs!$B$2"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*$Inputs!$B$2"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*$Inputs!$B$2"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*$Inputs!$B$2"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Bonus Cost"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*$Inputs!$B$3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*$Inputs!$B$3"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4*$Inputs!$B$3"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4*$Inputs!$B$3"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total Training Cost"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B3*$Inputs!$B$5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C3*$Inputs!$B$5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D3*$Inputs!$B$5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E3*$Inputs!$B$5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Equipment Cost"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B3*$Inputs!$B$6"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C3*$Inputs!$B$6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D3*$Inputs!$B$6"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E3*$Inputs!$B$6"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=SUM(B4:B8)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=SUM(C4:C8)"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=SUM(D4:D8)"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=SUM(E4:E8)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "data engineering team capacity plan by quarter",
+  "model": "qwen2.5:14b",
+  "seed": 1079
+ }
+}

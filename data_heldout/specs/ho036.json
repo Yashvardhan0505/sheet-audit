@@ -1,0 +1,160 @@
+{
+ "title": "Translation and Localisation Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Price per Word"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Minimum Words"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Word Rate Increase"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ":=0.08"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=250"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=0.05"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=0.03"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Language"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Word Count"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Discounted Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "English"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=3000"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=$B$2*MIN($B2,$C$2)+MAX($B2-$C$2,0)*($B$2*(1+$D$2))"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=$C2*(1-$E$2)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Spanish"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=4500"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=$B$2*MIN($B3,$C$2)+MAX($B3-$C$2,0)*($B$2*(1+$D$2))"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$C3*(1-$E$2)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "French"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=4000"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$B$2*MIN($B4,$C$2)+MAX($B4-$C$2,0)*($B$2*(1+$D$2))"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=$C4*(1-$E$2)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=SUM(D2:D4)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=:D5"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "translation and localisation cost per language for an app",
+  "model": "qwen2.5:14b",
+  "seed": 1036
+ }
+}

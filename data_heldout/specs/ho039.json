@@ -1,0 +1,255 @@
+{
+ "title": "Streaming Analytics Cluster Cost: Flink vs Spark Streaming",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "That's a placeholder, we'll define actual values below"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.5"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.1"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "1.05"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "1.03"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.12"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "0.08"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "0.05"
+    }
+   ]
+  },
+  {
+   "name": "Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Component"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Flink"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Spark Streaming"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Compute Instance Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Storage Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Network Cost"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Support Cost"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "C8",
+     "type": "text",
+     "value": "Year 1"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Year 2"
+    },
+    {
+     "ref": "B9",
+     "type": "text",
+     "value": "Year 2"
+    },
+    {
+     "ref": "C9",
+     "type": "text",
+     "value": "Year 2"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Year 3"
+    },
+    {
+     "ref": "B10",
+     "type": "text",
+     "value": "Year 3"
+    },
+    {
+     "ref": "C10",
+     "type": "text",
+     "value": "Year 3"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B2*1.1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B2+B3+B4+B5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C2+C3+C4+C5"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C6"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=C7"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B7*Inputs!B5"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=C7*Inputs!B5"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B7*Inputs!B6"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=C7*Inputs!B6"
+    },
+    {
+     "ref": "B11",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "C11",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=SUM(B8:B10)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=SUM(C8:C10)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "streaming analytics cluster cost: Flink vs Spark Streaming",
+  "model": "qwen2.5:14b",
+  "seed": 1039
+ }
+}

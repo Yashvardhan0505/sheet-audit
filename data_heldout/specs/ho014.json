@@ -1,0 +1,430 @@
+{
+ "title": "Cloud Reserved Instance vs On-Demand Savings Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "These values will vary depending on the cloud provider and the region, but let's assume the following for example purposes:"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "On-Demand Rate"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "What you pay per hour on-demand."
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "How much you pay for a 1-year reserved instance."
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "How much you pay for a 3-year reserved instance."
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": ".25 }, { "
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cloud Instance Usage"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "On-Demand Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "1-Year RI Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "3-Year RI Cost"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Cost Savings"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "1-Year RI Savings"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "3-Year RI Savings"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!D$3*24*30*(1+Inputs!D$7)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!D$4*30*(1+Inputs!D$7)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!D$5*30*(1+Inputs!D$7)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3-C3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=E3*12"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=E3*36"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*Inputs!D$8"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*Inputs!D$8"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*Inputs!D$8"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4-C4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=E4*12"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=E4*36"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B3*Inputs!D$9"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C3*Inputs!D$9"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D3*Inputs!D$9"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=B5-C5"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=E5*12"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=E5*36"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B3*Inputs!D$10"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C3*Inputs!D$10"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D3*Inputs!D$10"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=B6-C6"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=E6*12"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=E6*36"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B3*Inputs!D$11"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C3*Inputs!D$11"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D3*Inputs!D$11"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=B7-C7"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=E7*12"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=E7*36"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B3*Inputs!D$12"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=C3*Inputs!D$12"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=D3*Inputs!D$12"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=B8-C8"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=E8*12"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=E8*36"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B3*Inputs!D$13"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=C3*Inputs!D$13"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=D3*Inputs!D$13"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=B9-C9"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=E9*12"
+    },
+    {
+     "ref": "G9",
+     "type": "formula",
+     "value": "=E9*36"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B3*Inputs!D$14"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=C3*Inputs!D$14"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=D3*Inputs!D$14"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=B10-C10"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=E10*12"
+    },
+    {
+     "ref": "G10",
+     "type": "formula",
+     "value": "=E10*36"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=SUM(B3:B10)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=SUM(C3:C10)"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=SUM(D3:D10)"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=SUM(E3:E10)"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=SUM(F3:F10)"
+    },
+    {
+     "ref": "G11",
+     "type": "formula",
+     "value": "=SUM(G3:G10)"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Summary"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Annual On-Demand Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Annual 1-Year RI Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Annual 3-Year RI Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Cost Savings (1-Year RI)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Cost Savings (3-Year RI)"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Calculations!B11"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Calculations!C11"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=Calculations!D11"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=Calculations!F11"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=Calculations!G11"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "annual cloud reserved-instance savings versus on-demand",
+  "model": "qwen2.5:14b",
+  "seed": 1014
+ }
+}

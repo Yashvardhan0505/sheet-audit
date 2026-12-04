@@ -1,0 +1,165 @@
+{
+ "title": "Email Delivery Service Cost by Monthly Send Volume",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Variable Cost per 1,000 Emails"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Fixed Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Growth Rate (as a decimal)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Send Volume (in 1,000s)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Variable Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Fixed Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*Inputs!$B$1"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=C2+D2"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!$B$3)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*Inputs!$B$1"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3+D3"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Summary"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Average Monthly Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Highest Monthly Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Lowest Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=AVERAGE(Calculations!E:E)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=MAX(Calculations!E:E)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=MIN(Calculations!E:E)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "email delivery service cost by monthly send volume",
+  "model": "qwen2.5:14b",
+  "seed": 1017
+ }
+}

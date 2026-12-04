@@ -1,0 +1,165 @@
+{
+ "title": "Engineering Intern Program Budget",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Stipend per intern per month"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Mentorship hours per intern per month"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Hourly rate for mentorship"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Number of interns"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Program duration in months"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "While this is not specified, let's assume $2000"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "While this is not specified, let's assume 10 hours"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "While this is not specified, let's assume $100"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "While this is not specified, let's assume 10 interns"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "While this is not specified, let's assume 6 months"
+    }
+   ]
+  },
+  {
+   "name": "Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Engineering Intern Program Budget"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Line Item"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Stipend"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*Inputs!B5*Inputs!B6"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Mentorship"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!B3*Inputs!B4"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=B7*Inputs!B5*Inputs!B6"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total Program Cost"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=SUM(C5:C7)"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Average Monthly Cost"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=B9/Inputs!B6"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Minimum Monthly Cost"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=MIN(C5:C7)"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Maximum Monthly Cost"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=MAX(C5:C7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "engineering intern programme budget with stipends and mentor hours",
+  "model": "qwen2.5:14b",
+  "seed": 1004
+ }
+}

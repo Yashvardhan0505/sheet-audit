@@ -1,0 +1,220 @@
+{
+ "title": "Graphics Rendering Farm Cost Analysis",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Our company's hourly rate for rendering farm usage"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Our company's hourly rate for server management"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Cost per GB of storage per month"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Average frame size in MB"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Number of frames per hour"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "Expected growth in cost per hour next year"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "Expected growth in storage cost next year"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "Number of rendering nodes"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "Average uptime of rendering nodes"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "Number of server management hours per month"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "Total storage GB"
+    }
+   ]
+  },
+  {
+   "name": "Project Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Project Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Project"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Total Frames"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Total Rendering Time (Hours)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Storage Cost Per Month"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Total Cost Per Month"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Average Cost Per Frame"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Project A"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "12000"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3/$B$6"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=(B3*$B$5/1024)*$B$4"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!B2*C3 + Inputs!B3*Inputs!B11 + D3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=E3/B3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Project B"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "8000"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4/$B$6"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=(B4*$B$5/1024)*$B$4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!B2*C4 + Inputs!B3*Inputs!B11 + D4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=E4/B4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Project C"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "5000"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5/$B$6"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=(B5*$B$5/1024)*$B$4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!B2*C5 + Inputs!B3*Inputs!B11 + D5"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=E5/B5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(E3:E5)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=AVERAGE(F3:F5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "graphics rendering farm cost per frame for three projects",
+  "model": "qwen2.5:14b",
+  "seed": 1077
+ }
+}

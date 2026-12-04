@@ -1,0 +1,170 @@
+{
+ "title": "Vehicle Telematics Data Cost Per Vehicle Per Month Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Fixed Rates and Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "x"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "y"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "z"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "w"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Monthly Data Cost per GB"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "a"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Average Monthly Data Usage per Vehicle (GB)"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "b"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Monthly Platform Fee per Vehicle"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "c"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Monthly Service Fee per Vehicle"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "d"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Maintenance and Support Fee per Vehicle per Month"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "e"
+    }
+   ]
+  },
+  {
+   "name": "Data Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Vehicle Telematics Data Cost Per Vehicle Per Month"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Vehicle ID"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Monthly Data Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Platform Fee"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Service Fee"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Maintenance Fee"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!$B$7*Inputs!$B$8"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!$B$9"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!$B$10"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!$B$11"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(B3:E3)"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Average Monthly Cost"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=AVERAGE(F3:F103)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "vehicle telematics data cost per vehicle per month",
+  "model": "qwen2.5:14b",
+  "seed": 1046
+ }
+}

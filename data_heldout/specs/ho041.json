@@ -1,0 +1,265 @@
+{
+ "title": "Browser and Device Test Matrix Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "In USD"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "You set this based on your service provider"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Number of Browsers"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "You set this based on your test requirements"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Number of Devices"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "You set this based on your test requirements"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Test Sessions per Day"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "You set this based on your test requirements"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Days of Testing"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "You set this based on your test requirements"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Growth Rate (%)"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "You set this based on your forecast"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Browser and Device Test Matrix Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Browser"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Device"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Test Sessions"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!$C$3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!$C$6"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4*D4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Number of Browsers"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Inputs!B4"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Number of Devices"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Inputs!B5"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total Test Sessions"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Inputs!B6"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Days of Testing"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Inputs!B7"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!$C$4"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Inputs!$C$5"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B6*B7"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B8*Inputs!$C$6"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=Inputs!$C$6"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=Inputs!$C$7"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=B9*B11"
+    },
+    {
+     "ref": "D5",
+     "type": "text",
+     "value": "Daily Cost"
+    },
+    {
+     "ref": "E5",
+     "type": "text",
+     "value": "=Daily Cost*Inputs!$C$7"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=E4*Inputs!$C$6"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(E4:E5)"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Total Cost (USD)"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=E6"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=Inputs!$C$8"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Total Cost with Growth"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=B13*(1+B14)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "browser and device test matrix cost on a cloud testing service",
+  "model": "qwen2.5:14b",
+  "seed": 1041
+ }
+}

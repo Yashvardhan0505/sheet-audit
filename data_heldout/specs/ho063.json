@@ -1,0 +1,275 @@
+{
+ "title": "Help Desk Staffing Model Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Average Tickets Per Hour"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Handle Time (minutes)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Staffing Efficiency Factor"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Hourly Rate ($)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Cost Per Ticket ($)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Ticket Volume Growth (%) per Month"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Current Number of Staff"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Help Desk Staffing Model"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hour"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Tickets"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Handle Time (minutes)"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Handle Time (hours)"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Cost Per Ticket ($)"
+    },
+    {
+     "ref": "F3",
+     "type": "text",
+     "value": "Hourly Cost ($)"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Hourly Staff Required"
+    },
+    {
+     "ref": "H3",
+     "type": "text",
+     "value": "Total Monthly Cost ($)"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=C5/60"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=E5*D5"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=F5/Inputs!B6"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=G5*Inputs!B6*24*30"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=SUM(B5:B6)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(C5:C6)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(D5:D6)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=SUM(E5:E6)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(F5:F6)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(G5:G6)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=SUM(H5:H6)"
+    },
+    {
+     "ref": "A9",
+     "type": "formula",
+     "value": "=B7/Inputs!$B$3"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=C7/(Inputs!$B$3*Inputs!$B$4/60)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=D7/(Inputs!$B$3*Inputs!$B$4/60)"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=E7/Inputs!$B$7"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=F7*Inputs!$B$6"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=G7/24/30"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Current Monthly Cost"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=Inputs!B9*Inputs!B6*24*30"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Growth Factor"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=1+Inputs!B8/100"
+    },
+    {
+     "ref": "A15",
+     "type": "text",
+     "value": "Next Month's Staffing"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=Inputs!B9*Inputs!B6*24*30*Inputs!B8/100/Inputs!B7"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "help desk staffing model by ticket volume and handle time",
+  "model": "qwen2.5:14b",
+  "seed": 1063
+ }
+}

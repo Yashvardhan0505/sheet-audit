@@ -1,0 +1,190 @@
+{
+ "title": "Customer Data Platform Event Volume and Cost by Source",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate for Event Processing"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "0.002"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Initial Volume for Source 1"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "500000"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Initial Volume for Source 2"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "750000"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Initial Volume for Source 3"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "250000"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Source 1 Volume"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Source 2 Volume"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Source 3 Volume"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Volume"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "500000"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "750000"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "250000"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=SUM(B2:D2)"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=E2*$B$1"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=TEXT(A2,\"mmm\")&TEXT(YEAR(A2)+1,\" yyyy\")"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+$B$2)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+$B$2)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*(1+$B$2)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=SUM(B3:D3)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=E3*$B$1"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=TEXT(A3,\"mmm\")&TEXT(YEAR(A3)+1,\" yyyy\")"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+$B$2)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+$B$2)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+$B$2)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(B4:D4)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=E4*$B$1"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "customer data platform event volume and cost by source",
+  "model": "qwen2.5:14b",
+  "seed": 1045
+ }
+}

@@ -1,0 +1,610 @@
+{
+ "title": "Recommendation Model Retraining Cost by Frequency Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Value"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Initial Model Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Annual Maintenance Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Cost per Retraining Session"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Retraining Frequency (Days)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Initial Retraining Frequency (Days)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Years to Project"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Discount Rate"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Annual Retraining Frequency Decrease"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ",000"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "250"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "90"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "90"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "0.08"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "0"
+    }
+   ]
+  },
+  {
+   "name": "Cost Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cost Calculation"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Initial Model Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Annual Maintenance Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Retraining Frequency (Days)"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Cost per Retraining Session"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Number of Retrainings"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Total Retraining Cost"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "Total Cost for Year"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "Cumulative Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "A8",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!$B$6"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=365/E$2"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=G3*F$2"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=B3+C3+H3"
+    },
+    {
+     "ref": "J3",
+     "type": "formula",
+     "value": "=I3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=J3*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*(1-Inputs!$B$10)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=365/E$3"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=G4*F$3"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=B4+C4+H4"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=J3+I4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=J4*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4*(1-Inputs!$B$10)"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=365/E$4"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=G5*F$4"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=B5+C5+H5"
+    },
+    {
+     "ref": "J5",
+     "type": "formula",
+     "value": "=J4+I5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=J5*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E5*(1-Inputs!$B$10)"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=365/E$5"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=G6*F$5"
+    },
+    {
+     "ref": "I6",
+     "type": "formula",
+     "value": "=B6+C6+H6"
+    },
+    {
+     "ref": "J6",
+     "type": "formula",
+     "value": "=J5+I6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=J6*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E6*(1-Inputs!$B$10)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=365/E$6"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=G7*F$6"
+    },
+    {
+     "ref": "I7",
+     "type": "formula",
+     "value": "=B7+C7+H7"
+    },
+    {
+     "ref": "J7",
+     "type": "formula",
+     "value": "=J6+I7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=J7*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=E7*(1-Inputs!$B$10)"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=365/E$7"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=G8*F$7"
+    },
+    {
+     "ref": "I8",
+     "type": "formula",
+     "value": "=B8+C8+H8"
+    },
+    {
+     "ref": "J8",
+     "type": "formula",
+     "value": "=J7+I8"
+    }
+   ]
+  },
+  {
+   "name": "NPV Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "NPV Calculation"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Cumulative Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Discount Factor"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Present Value"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "4"
+    },
+    {
+     "ref": "A8",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Cost Calculation!J3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Cost Calculation!J4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Cost Calculation!J5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Cost Calculation!J6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=Cost Calculation!J7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=Cost Calculation!J8"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=1/(1+Inputs!$B$9)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3^2"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!$B$9)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C5*(1+Inputs!$B$9)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C6*(1+Inputs!$B$9)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=C7*(1+Inputs!$B$9)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C$3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C$4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*C$5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=B6*C$6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=B7*C$7"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=B8*C$8"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total NPV"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=SUM(D3:D8)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "recommendation model retraining cost by frequency",
+  "model": "qwen2.5:14b",
+  "seed": 1055
+ }
+}

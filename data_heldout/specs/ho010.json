@@ -1,0 +1,235 @@
+{
+ "title": "Engineer Alert Volume and Noise Ratio Monitoring Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate of Noise Alerts"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Rate of Valid Alerts"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Team A Size"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Team B Size"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "It depends on the context, but for this example, let's say 0.2"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "For this example, let's assume 0.8"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "For this example, 5"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "For this example, 5"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "For this example, 0.1"
+    }
+   ]
+  },
+  {
+   "name": "Alerts",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Team"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Total Alerts"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Noise Alerts"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Valid Alerts"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Noise Ratio"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "A"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "B"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B$3*(1+Inputs!$B$5)^0"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=C2*Inputs!$B$1"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*Inputs!$B$1"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4*Inputs!$B$1"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=C5*Inputs!$B$1"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=C2*Inputs!$B$2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3*Inputs!$B$2"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4*Inputs!$B$2"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=C5*Inputs!$B$2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2/E2"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=D3/E3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=D4/E4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=D5/E5"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(C2:C5)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=SUM(D2:D5)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=SUM(E2:E5)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=G3/G4"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "monitoring alert volume and noise ratio by team",
+  "model": "qwen2.5:14b",
+  "seed": 1010
+ }
+}

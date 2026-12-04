@@ -1,0 +1,260 @@
+{
+ "title": "Quarterly Bug Intake vs Fixes by Component Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Component Fixes Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Component Intake Rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Average Time to Fix (Days)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Average Bug Resolution Time (Days)"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": ".8"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ".1"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "D3"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "D4"
+    }
+   ]
+  },
+  {
+   "name": "Data",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Quarter"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Component"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Intake Bugs"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Fix Rate"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Resolved Bugs"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Open Bugs"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Average Time to Fix"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Average Bug Resolution Time"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Q1"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Component A"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Component B"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "They should be provided"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=Inputs!$B$1"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=C2*D2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=C3*D3"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=C2-E2"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=C3-E3"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Q2"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Component A"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Component B"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "They should be provided"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!$B$1"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=Inputs!$B$2"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=C4*D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=C5*D5"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=C4-E4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=C5-E5"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=Inputs!$B$3"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=SUM(E2:E5)"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=AVERAGE(F2:F5)"
+    },
+    {
+     "ref": "A8",
+     "type": "formula",
+     "value": "=MIN(G2:G5)"
+    },
+    {
+     "ref": "A9",
+     "type": "formula",
+     "value": "=MAX(H2:H5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "quarterly bug intake versus fixes by component",
+  "model": "qwen2.5:14b",
+  "seed": 1073
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "title": "Petabyte-Scale Data Lake Storage Tier Cost Projection",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Input Variables"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Initial Storage Capacity (PB)"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Sheets!B$2"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Sheets!B$3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Cold Storage Cost Per PB/Month"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Sheets!B$4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Warm Storage Cost Per PB/Month"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Sheets!B$5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Hot Storage Cost Per PB/Month"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "Sheets!B$6"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Transfer Cost Per TB"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "Sheets!B$7"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Cold To Warm Transfer Rate"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "Sheets!B$8"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Warm To Hot Transfer Rate"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "Sheets!B$9"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Total Data Transfer Per Month (TB)"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "Sheets!B$10"
+    }
+   ]
+  },
+  {
+   "name": "Cost Projection",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Petabyte-Scale Data Lake Storage Tier Cost Projection"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Initial Storage Capacity (PB)"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Cold Storage Capacity (PB)"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Warm Storage Capacity (PB)"
+    },
+    {
+     "ref": "F3",
+     "type": "text",
+     "value": "Hot Storage Capacity (PB)"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Cold Storage Cost"
+    },
+    {
+     "ref": "H3",
+     "type": "text",
+     "value": "Warm Storage Cost"
+    },
+    {
+     "ref": "I3",
+     "type": "text",
+     "value": "Hot Storage Cost"
+    },
+    {
+     "ref": "J3",
+     "type": "text",
+     "value": "Total Storage Cost"
+    },
+    {
+     "ref": "K3",
+     "type": "text",
+     "value": "Cold To Warm Transfer"
+    },
+    {
+     "ref": "L3",
+     "type": "text",
+     "value": "Warm To Hot Transfer"
+    },
+    {
+     "ref": "M3",
+     "type": "text",
+     "value": "Total Transfer Cost"
+    },
+    {
+     "ref": "N3",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "Inputs!B$3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "Inputs!B$4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=0"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=0"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=D4*Inputs!B$5"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=E4*Inputs!B$6"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=F4*Inputs!B$7"
+    },
+    {
+     "ref": "J4",
+     "type": "formula",
+     "value": "=G4+H4+I4"
+    },
+    {
+     "ref": "K4",
+     "type": "formula",
+     "value": "=D4*Inputs!B$9*Inputs!B$11"
+    },
+    {
+     "ref": "L4",
+     "type": "formula",
+     "value": "=E4*Inputs!B$10*Inputs!B$11"
+    },
+    {
+     "ref": "M4",
+     "type": "formula",
+     "value": "=K4+L4"
+    },
+    {
+     "ref": "N4",
+     "type": "formula",
+     "value": "=J4+M4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4*(1+Inputs!B$4)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4+D4*Inputs!B$9*Inputs!B$11"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=F4+E4*Inputs!B$10*Inputs!B$11"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=D5*Inputs!B$5"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=E5*Inputs!B$6"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=F5*Inputs!B$7"
+    },
+    {
+     "ref": "J5",
+     "type": "formula",
+     "value": "=G5+H5+I5"
+    },
+    {
+     "ref": "K5",
+     "type": "formula",
+     "value": "=D5*Inputs!B$9*Inputs!B$11"
+    },
+    {
+     "ref": "L5",
+     "type": "formula",
+     "value": "=E5*Inputs!B$10*Inputs!B$11"
+    },
+    {
+     "ref": "M5",
+     "type": "formula",
+     "value": "=K5+L5"
+    },
+    {
+     "ref": "N5",
+     "type": "formula",
+     "value": "=J5+M5"
+    },
+    {
+     "ref": "O1",
+     "type": "text",
+     "value": "Total Storage Cost"
+    },
+    {
+     "ref": "O2",
+     "type": "formula",
+     "value": "=SUM(J4:J13)"
+    },
+    {
+     "ref": "P1",
+     "type": "text",
+     "value": "Total Transfer Cost"
+    },
+    {
+     "ref": "P2",
+     "type": "formula",
+     "value": "=SUM(M4:M13)"
+    },
+    {
+     "ref": "Q1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "Q2",
+     "type": "formula",
+     "value": "=SUM(N4:N13)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "petabyte-scale data lake storage tier cost projection",
+  "model": "qwen2.5:14b",
+  "seed": 1042
+ }
+}

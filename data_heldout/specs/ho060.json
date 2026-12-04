@@ -1,0 +1,260 @@
+{
+ "title": "Mobile Push Notification Delivery Rate and Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate and Cost Assumptions"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "iOS Delivery Rate"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.95"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Android Delivery Rate"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "0.90"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "iOS Cost per Notification"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Android Cost per Notification"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "0.012"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "iOS Monthly Growth Rate"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "B9",
+     "type": "text",
+     "value": "Android Monthly Growth Rate"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "0.02"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Push Notification Delivery Rate and Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Platform"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Notifications Sent (M)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Delivered (M)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Rate"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Cost ($)"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Projected Notifications Next Month (M)"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "Projected Cost Next Month ($)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "iOS"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*$Inputs!$C$4"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3/B3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3*$Inputs!$C$6"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=1+B3*$Inputs!$C$8"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=B3*F3"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=G3*$Inputs!$C$6"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Android"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*$Inputs!$C$5"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4/B4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4*$Inputs!$C$7"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=1+B4*$Inputs!$C$9"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=B4*F4"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=G4*$Inputs!$C$7"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Totals"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(B3:B4)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(C3:C4)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=C7/B7"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(E3:E4)"
+    },
+    {
+     "ref": "F7",
+     "type": "text",
+     "value": "N/A"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=SUM(G3:G4)"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=SUM(H3:H4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "mobile push notification delivery rate and cost by platform",
+  "model": "qwen2.5:14b",
+  "seed": 1060
+ }
+}

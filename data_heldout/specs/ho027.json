@@ -1,0 +1,305 @@
+{
+ "title": "Third-Party API Spend Tracking",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Input Parameters"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "April"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "June"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "July"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "August"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "September"
+    },
+    {
+     "ref": "K2",
+     "type": "text",
+     "value": "October"
+    },
+    {
+     "ref": "L2",
+     "type": "text",
+     "value": "November"
+    },
+    {
+     "ref": "M2",
+     "type": "text",
+     "value": "December"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Maps API Rate per Request"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "SMS API Rate per Message"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Payments API Rate per Transaction"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "}=0.05"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.10"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Growth Rate per Month"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "0.03"
+    }
+   ]
+  },
+  {
+   "name": "Usage",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Monthly Usage and Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "April"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "June"
+    },
+    {
+     "ref": "H2",
+     "type": "text",
+     "value": "July"
+    },
+    {
+     "ref": "I2",
+     "type": "text",
+     "value": "August"
+    },
+    {
+     "ref": "J2",
+     "type": "text",
+     "value": "September"
+    },
+    {
+     "ref": "K2",
+     "type": "text",
+     "value": "October"
+    },
+    {
+     "ref": "L2",
+     "type": "text",
+     "value": "November"
+    },
+    {
+     "ref": "M2",
+     "type": "text",
+     "value": "December"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Maps Requests"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "SMS Messages"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Payments Transactions"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Maps API Cost"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "SMS API Cost"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Payments API Cost"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total API Cost"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "10000"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "500"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "250"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "B3*Inputs!B3"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "B4*Inputs!B4"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "B5*Inputs!B5"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B6+B7+B8"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=AVERAGE(B9:M9)"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=MAX(B9:M9)"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=MIN(B9:M9)"
+    }
+   ]
+  },
+  {
+   "name": "Totals",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Total Annual Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Total Annual API Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=SUM(Usage!B9:Usage!M9)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "third-party API spend (maps, SMS, payments) by month",
+  "model": "qwen2.5:14b",
+  "seed": 1027
+ }
+}

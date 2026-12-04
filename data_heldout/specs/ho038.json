@@ -1,0 +1,470 @@
+{
+ "title": "Employee Onboarding IT Equipment Cost Per New Hire by Role",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Role"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hardware Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Software Cost"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Depreciation Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Developer"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Designer"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Manager"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "OurCompanyHardwareCost"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "OurCompanyHardwareCost"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "OurCompanyHardwareCost"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "OurCompanySoftwareCost"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "OurCompanySoftwareCost"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "OurCompanySoftwareCost"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "OurCompanyDepreciationRate"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "OurCompanyDepreciationRate"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "OurCompanyDepreciationRate"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Hardware Cost (Developer)"
+    },
+    {
+     "ref": "C7",
+     "type": "text",
+     "value": "Software Cost (Developer)"
+    },
+    {
+     "ref": "D7",
+     "type": "text",
+     "value": "Annual Depreciation (Developer)"
+    },
+    {
+     "ref": "E7",
+     "type": "text",
+     "value": "Hardware Cost (Designer)"
+    },
+    {
+     "ref": "F7",
+     "type": "text",
+     "value": "Software Cost (Designer)"
+    },
+    {
+     "ref": "G7",
+     "type": "text",
+     "value": "Annual Depreciation (Designer)"
+    },
+    {
+     "ref": "H7",
+     "type": "text",
+     "value": "Hardware Cost (Manager)"
+    },
+    {
+     "ref": "I7",
+     "type": "text",
+     "value": "Software Cost (Manager)"
+    },
+    {
+     "ref": "J7",
+     "type": "text",
+     "value": "Annual Depreciation (Manager)"
+    },
+    {
+     "ref": "K7",
+     "type": "text",
+     "value": "Total Cost (Developer)"
+    },
+    {
+     "ref": "L7",
+     "type": "text",
+     "value": "Total Cost (Designer)"
+    },
+    {
+     "ref": "M7",
+     "type": "text",
+     "value": "Total Cost (Manager)"
+    },
+    {
+     "ref": "K10",
+     "type": "formula",
+     "value": "=B7+C7"
+    },
+    {
+     "ref": "L10",
+     "type": "formula",
+     "value": "=E7+F7"
+    },
+    {
+     "ref": "M10",
+     "type": "formula",
+     "value": "=H7+I7"
+    },
+    {
+     "ref": "K11",
+     "type": "formula",
+     "value": "=K10-D7"
+    },
+    {
+     "ref": "L11",
+     "type": "formula",
+     "value": "=L10-G7"
+    },
+    {
+     "ref": "M11",
+     "type": "formula",
+     "value": "=M10-J7"
+    },
+    {
+     "ref": "K13",
+     "type": "formula",
+     "value": "=SUM(K10:K11)"
+    },
+    {
+     "ref": "L13",
+     "type": "formula",
+     "value": "=SUM(L10:L11)"
+    },
+    {
+     "ref": "M13",
+     "type": "formula",
+     "value": "=SUM(M10:M11)"
+    },
+    {
+     "ref": "K15",
+     "type": "formula",
+     "value": "=K13"
+    },
+    {
+     "ref": "L15",
+     "type": "formula",
+     "value": "=L13"
+    },
+    {
+     "ref": "M15",
+     "type": "formula",
+     "value": "=M13"
+    },
+    {
+     "ref": "K17",
+     "type": "formula",
+     "value": "=AVERAGE(K15)"
+    },
+    {
+     "ref": "L17",
+     "type": "formula",
+     "value": "=AVERAGE(L15)"
+    },
+    {
+     "ref": "M17",
+     "type": "formula",
+     "value": "=AVERAGE(M15)"
+    }
+   ]
+  },
+  {
+   "name": "Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Employee Onboarding IT Equipment Cost Per New Hire"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Role"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Hardware Cost"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Software Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Annual Depreciation"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Developer"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Designer"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Manager"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!B7"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!B8"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!B9"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Inputs!E7"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!E8"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=Inputs!E9"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Inputs!H7"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!H8"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=Inputs!H9"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4+C4-D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=B5+C5-D5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=B6+C6-D6"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=AVERAGE(E4)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=AVERAGE(E5)"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=AVERAGE(E6)"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Summary"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Role"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Developer"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Designer"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Manager"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Calculation!G4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=Calculation!G5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=Calculation!G6"
+    },
+    {
+     "ref": "D4",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "D5",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "D6",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(Calculation!E4)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=SUM(Calculation!E5)"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(Calculation!E6)"
+    },
+    {
+     "ref": "G4",
+     "type": "text",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "G5",
+     "type": "text",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "G6",
+     "type": "text",
+     "value": "Average Cost"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=AVERAGE(Calculation!E4)"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=AVERAGE(Calculation!E5)"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=AVERAGE(Calculation!E6)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "employee onboarding IT equipment cost per new hire by role",
+  "model": "qwen2.5:14b",
+  "seed": 1038
+ }
+}

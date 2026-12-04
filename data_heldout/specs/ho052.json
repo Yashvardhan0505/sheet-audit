@@ -1,0 +1,495 @@
+{
+ "title": "Biometric Device Rollout Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Device Price"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Installation Cost Per Site"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Annual Maintenance Cost Per Device"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Number of Sites"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Average Number of Users Per Site"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Years of Maintenance Coverage"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Discount Rate"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Growth Rate of Users"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Growth Rate of Device Cost"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Growth Rate of Maintenance Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Rollout Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Number of Users"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Number of Devices"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Device Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Installation Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Maintenance Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=$Inputs!B5*(1+$Inputs!B8)^(ROW(B2)-2)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=$B2/$Inputs!B5"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=$C2*$Inputs!B1*(1+$Inputs!B9)^(ROW(D2)-2)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=$D2+$E2+$F2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=$B2*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=$B3/$Inputs!B5"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=$C3*$Inputs!B1*(1+$Inputs!B9)^1"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=$D3+$E3+$F3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=$B3*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=$B4/$Inputs!B5"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=$C4*$Inputs!B1*(1+$Inputs!B9)^2"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=$D4+$E4+$F4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=$B4*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=$B5/$Inputs!B5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=$C5*$Inputs!B1*(1+$Inputs!B9)^3"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C5"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=$D5+$E5+$F5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=$B5*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=$B6/$Inputs!B5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=$C6*$Inputs!B1*(1+$Inputs!B9)^4"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C6"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=$D6+$E6+$F6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=$B6*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=$B7/$Inputs!B5"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=$C7*$Inputs!B1*(1+$Inputs!B9)^5"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C7"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=$D7+$E7+$F7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=$B7*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=$B8/$Inputs!B5"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=$C8*$Inputs!B1*(1+$Inputs!B9)^6"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C8"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=$D8+$E8+$F8"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=$B8*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=$B9/$Inputs!B5"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=$C9*$Inputs!B1*(1+$Inputs!B9)^7"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C9"
+    },
+    {
+     "ref": "G9",
+     "type": "formula",
+     "value": "=$D9+$E9+$F9"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=$B9*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=$B10/$Inputs!B5"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=$C10*$Inputs!B1*(1+$Inputs!B9)^8"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C10"
+    },
+    {
+     "ref": "G10",
+     "type": "formula",
+     "value": "=$D10+$E10+$F10"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=$B10*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=$B11/$Inputs!B5"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=$C11*$Inputs!B1*(1+$Inputs!B9)^9"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F11",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C11"
+    },
+    {
+     "ref": "G11",
+     "type": "formula",
+     "value": "=$D11+$E11+$F11"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=$B11*(1+$Inputs!B8)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=$B12/$Inputs!B5"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=$C12*$Inputs!B1*(1+$Inputs!B9)^10"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=$Inputs!B4*$Inputs!B2"
+    },
+    {
+     "ref": "F12",
+     "type": "formula",
+     "value": "=$Inputs!B3*$C12"
+    },
+    {
+     "ref": "G12",
+     "type": "formula",
+     "value": "=$D12+$E12+$F12"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=SUM(G2:G12)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "biometric device rollout cost across office sites",
+  "model": "qwen2.5:14b",
+  "seed": 1052
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "title": "Kafka Cluster Partition and Broker Sizing Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Scenario"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Message Rate"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Message Size (Bytes)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Data Growth Rate"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Cost per GB"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Low"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "One Million"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "One Thousand"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Medium"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Five Million"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "Two Thousand"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "0.07"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "0.035"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "High"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Ten Million"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "Five Thousand"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "0.1"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "0.04"
+    }
+   ]
+  },
+  {
+   "name": "Sizing",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Scenario"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Message Rate"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Message Size (Bytes)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Data Growth Rate"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Daily Data Volume (GB)"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Monthly Data Volume (GB)"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Monthly Cost (USD)"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total Monthly Cost (USD)"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Low"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "Inputs!B2"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "Inputs!C2"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "Inputs!D2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=B2*C2*24*3600*10^-9*(1+D$2)"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=E2*30"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=F2*Inputs!$E$2"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=G2"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Medium"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "Inputs!C3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "Inputs!D3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=B3*C3*24*3600*10^-9*(1+D$3)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=E3*30"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=F3*Inputs!$E$3"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=G3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "High"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "Inputs!B4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "Inputs!C4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "Inputs!D4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=B4*C4*24*3600*10^-9*(1+D$4)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=E4*30"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=F4*Inputs!$E$4"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=G4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total Monthly Cost (USD)"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=SUM(H2:H4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "Kafka cluster partition and broker sizing for three traffic scenarios",
+  "model": "qwen2.5:14b",
+  "seed": 1000
+ }
+}

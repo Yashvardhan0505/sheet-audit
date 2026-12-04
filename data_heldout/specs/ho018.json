@@ -1,0 +1,130 @@
+{
+ "title": "Game Server Fleet Capacity for Peak Concurrent Players",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Average player connection time (hours)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Server capacity per instance (players)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Server instance cost per hour"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Expected peak concurrent players"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "While playing"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "While playing"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "While playing"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "While playing"
+    }
+   ]
+  },
+  {
+   "name": "Capacity",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Game Server Fleet Capacity"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Expected peak concurrent players"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Server capacity per instance"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Number of server instances needed"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total server instances cost per hour"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total server instances cost per day"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total server instances cost per month"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Inputs!B5"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Inputs!B3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=CEILING(B2/B3,1)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*Inputs!B4"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*24"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*30"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "game server fleet capacity for peak concurrent players",
+  "model": "qwen2.5:14b",
+  "seed": 1018
+ }
+}

@@ -1,0 +1,190 @@
+{
+ "title": "Data Centre Rack Power and Cooling Budget",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Monthly Electricity Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Cooling System Efficiency"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Growth Rate"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Cooling System Cost per kW"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Annual Maintenance Cost as % of Total Power Cost"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Power and Cooling Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Data Centre Rack Power and Cooling Budget"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Rack Number"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Power Draw (kW)"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Monthly Power Cost"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Annual Power Cost"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Cooling System Cost"
+    },
+    {
+     "ref": "F3",
+     "type": "text",
+     "value": "Annual Cooling Cost"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Total Annual Cost"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=B5*Inputs!$B$3*24*30"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*Inputs!$B$3*24*365"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=B5*Inputs!$B$6"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=E5*Inputs!$B$3*24*365"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=D5+F5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Subtotal"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=SUM(D5:D6)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(F5:F6)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=SUM(G5:G6)"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Total Annual Maintenance Cost"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=G7*Inputs!$B$7"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Grand Total Annual Cost"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=G7+B9"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "data centre rack power and cooling budget",
+  "model": "qwen2.5:14b",
+  "seed": 1032
+ }
+}

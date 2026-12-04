@@ -1,0 +1,200 @@
+{
+ "title": "Speech-to-Text API Cost by Hours of Audio per Month",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "API Rate Per Hour"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Cost Per Hour"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Monthly Hours"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "Our API Rate Per Hour"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Our Cost Per Hour"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Our Monthly Growth Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Our Monthly Hours"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=SUM(B6:B11)"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Hours"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=$Inputs!B4"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=B2*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B3*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B4*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B5*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=B6*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "=B2*$Inputs!$B$2"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=B3*$Inputs!$B$2"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=B4*$Inputs!$B$2"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=B5*$Inputs!$B$2"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=B6*$Inputs!$B$2"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=B7*$Inputs!$B$2"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "=$Inputs!B5"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=SUM(Calculations!C2:C7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "speech-to-text API cost by hours of audio per month",
+  "model": "qwen2.5:14b",
+  "seed": 1053
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "title": "IT Asset Disposal and Recycling Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Disposal and Recycling Rates"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "They should input a rate here, e.g., 0.5 for $0.50 per pound for disposal."
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Another rate for recycling, e.g., 0.3 for $0.30 per pound."
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Growth rate, e.g., 0.05 for 5% annual increase."
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Handling fee per device, e.g., 5.00 for $5.00."
+    }
+   ]
+  },
+  {
+   "name": "Disposal_Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "IT Asset Disposal Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Device Type"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Number of Units"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Weight (lbs)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Total Weight (lbs)"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Disposal Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Laptop"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Desktop"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Server"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*C5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$B$3*D3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$B$3*D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$B$3*D5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(E3:E5)"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Handling Fee"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=$B$6*B3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=$B$6*B4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=$B$6*B5"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(F3:F5)"
+    },
+    {
+     "ref": "G2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=E3+F3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=E4+F4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=E5+F5"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=SUM(G3:G5)"
+    }
+   ]
+  },
+  {
+   "name": "Recycling_Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "IT Asset Recycling Costs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Device Type"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Number of Units"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Weight (lbs)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Total Weight (lbs)"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Recycling Revenue"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Laptop"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Desktop"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Server"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "}, { "
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*C5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$B$4*D3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$B$4*D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=$B$4*D5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(E3:E5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "IT asset disposal and recycling cost by device type",
+  "model": "qwen2.5:14b",
+  "seed": 1078
+ }
+}

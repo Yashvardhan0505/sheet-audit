@@ -1,0 +1,300 @@
+{
+ "title": "Load Balancer and NAT Gateway Cost Comparison Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cloud A Load Balancer Rate"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Cloud A NAT Gateway Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Cloud B Load Balancer Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.015"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Cloud B NAT Gateway Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.025"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Load Balancer Units"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "NAT Gateway Units"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Load Balancer Growth Rate"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.1"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "NAT Gateway Growth Rate"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Years of Projection"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "name": "Cost Comparison",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Cloud A Load Balancer Cost"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cloud A NAT Gateway Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cloud B Load Balancer Cost"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Cloud B NAT Gateway Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Cloud A Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total Cloud B Cost"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Yearly Savings (Cloud A - Cloud B)"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "Cumulative Savings"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B5*Inputs!B1*Inputs!B5"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!B6*Inputs!B2*Inputs!B6"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=Inputs!B5*Inputs!B3*Inputs!B5"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=Inputs!B6*Inputs!B4*Inputs!B6"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=B2+C2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=D2+E2"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=F2-G2"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=H2"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!$B$7)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!$B$8)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*(1+Inputs!$B$7)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=E2*(1+Inputs!$B$8)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=B3+C3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=D3+E3"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=F3-G3"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=I2+H3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!$B$7)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!$B$8)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+Inputs!$B$7)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3*(1+Inputs!$B$8)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=B4+C4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=D4+E4"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=F4-G4"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=I3+H4"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5+1"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6+1"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "load balancer and NAT gateway cost comparison across two clouds",
+  "model": "qwen2.5:14b",
+  "seed": 1003
+ }
+}

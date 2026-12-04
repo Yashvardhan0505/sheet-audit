@@ -1,0 +1,215 @@
+{
+ "title": "On-Premise to Cloud Migration Cost Over Three Years",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "These inputs represent the cost rates for different aspects of the on-premise and cloud environments. Ensure to keep the values up-to-date for accurate cost projections."
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "200000"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "150000"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "Initial on-premise infrastructure cost"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "Annual on-premise maintenance cost"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "Annual growth rate for on-premise costs"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "Annual growth rate for cloud costs"
+    },
+    {
+     "ref": "G4",
+     "type": "number",
+     "value": "Discount rate for NPV calculation"
+    }
+   ]
+  },
+  {
+   "name": "Cost Comparison",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "number",
+     "value": "On-Premise to Cloud Migration Cost Over Three Years"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "On-Premise Total Cost"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Cloud Total Cost"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Net Cost Savings"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "NPV of Cost Savings"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": "2"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!C3+Inputs!D3*(1+Inputs!$E$3)^A4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!C3*(Inputs!$F$3^A4)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4-C4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4/(1+Inputs!$G$3)^A4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E5"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E6"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(E4:E7)"
+    },
+    {
+     "ref": "G3",
+     "type": "text",
+     "value": "Total NPV of Cost Savings"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "on-premise to cloud migration cost over three years",
+  "model": "qwen2.5:14b",
+  "seed": 1070
+ }
+}

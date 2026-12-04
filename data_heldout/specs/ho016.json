@@ -1,0 +1,185 @@
+{
+ "title": "Service Ownership Matrix with On-Call Load",
+ "sheets": [
+  {
+   "name": "ServiceOwnershipMatrix",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Engineer"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Service"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "On-Call Hours/Week"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "On-Call Load"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Service Ownership %"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "On-Call Hours Per Engineer"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Engineer A"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Engineer B"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Engineer C"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Service 1"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Service 2"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Service 3"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "=C2*Inputs!$B$3"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=C3*Inputs!$B$3"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=C4*Inputs!$B$3"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "40"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "40"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=D2*E2/100"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=D3*E3/100"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=D4*E4/100"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total On-Call Hours"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(F2:F4)"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Average On-Call Hours"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=AVERAGE(F2:F4)"
+    }
+   ]
+  },
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Input Variables"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "On-Call Load Factor"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "1.5"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.05"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "service ownership matrix with on-call load per engineer",
+  "model": "qwen2.5:14b",
+  "seed": 1016
+ }
+}

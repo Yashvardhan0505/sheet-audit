@@ -1,0 +1,345 @@
+{
+ "title": "Solar Panel Output and Savings Estimate for a Server Room",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "People Count"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "They use"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "Electricity cost per kWh ($)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "Current electricity usage (kWh)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "Solar panel efficiency"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "Solar panel cost per watt"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "Annual solar panel degradation rate"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "Estimated sunlight hours per day"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "Number of solar panels"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "Server room power requirement (kW)"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "Number of hours server room runs per day"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "Annual electricity cost savings target"
+    },
+    {
+     "ref": "B14",
+     "type": "number",
+     "value": "Investment payback period target (years)"
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": "Discount rate for future savings"
+    },
+    {
+     "ref": "B16",
+     "type": "number",
+     "value": "Tax credit rate"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "# of people"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "kWh/person/day"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.12"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "0.18"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "C10",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": "10"
+    },
+    {
+     "ref": "C12",
+     "type": "number",
+     "value": "24"
+    },
+    {
+     "ref": "C13",
+     "type": "number",
+     "value": "5000"
+    },
+    {
+     "ref": "C14",
+     "type": "number",
+     "value": "5"
+    },
+    {
+     "ref": "C15",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "C16",
+     "type": "number",
+     "value": "0.3"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Solar Panel Output and Savings Estimate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Current Electricity Usage"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "=$Inputs!C2 * $Inputs!C3 * 365"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "=$Inputs!C4 * $A4"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Solar Panel Setup"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "=$Inputs!C7 * $Inputs!C10"
+    },
+    {
+     "ref": "A8",
+     "type": "number",
+     "value": "=A7 * $Inputs!C6"
+    },
+    {
+     "ref": "A9",
+     "type": "number",
+     "value": "=A7 * $Inputs!C7"
+    },
+    {
+     "ref": "A10",
+     "type": "number",
+     "value": "=A8 * $Inputs!C9"
+    },
+    {
+     "ref": "A11",
+     "type": "number",
+     "value": "=$Inputs!C16 * A9"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Annual Savings from Solar"
+    },
+    {
+     "ref": "A13",
+     "type": "number",
+     "value": "=A10 * $Inputs!C4"
+    },
+    {
+     "ref": "A14",
+     "type": "number",
+     "value": "=(1-$Inputs!C16)*A13"
+    },
+    {
+     "ref": "A15",
+     "type": "number",
+     "value": "=A13 * (1 - $Inputs!C8)"
+    },
+    {
+     "ref": "A16",
+     "type": "text",
+     "value": "Payback Period"
+    },
+    {
+     "ref": "A17",
+     "type": "number",
+     "value": "=SUM(A11)"
+    },
+    {
+     "ref": "A18",
+     "type": "number",
+     "value": "=A17 / A14"
+    },
+    {
+     "ref": "A19",
+     "type": "number",
+     "value": "=A18 / 365"
+    },
+    {
+     "ref": "A20",
+     "type": "text",
+     "value": "Internal Rate of Return (IRR)"
+    },
+    {
+     "ref": "A21",
+     "type": "number",
+     "value": "=A14"
+    },
+    {
+     "ref": "A22",
+     "type": "number",
+     "value": "=A11"
+    },
+    {
+     "ref": "A23",
+     "type": "number",
+     "value": "=IRR(A22:A23)"
+    },
+    {
+     "ref": "A24",
+     "type": "number",
+     "value": "=A23 - $Inputs!C15"
+    },
+    {
+     "ref": "A25",
+     "type": "text",
+     "value": "Server Room Power Requirement"
+    },
+    {
+     "ref": "A26",
+     "type": "number",
+     "value": "=$Inputs!C11 * $Inputs!C12"
+    },
+    {
+     "ref": "A27",
+     "type": "number",
+     "value": "=A26 * $Inputs!C4"
+    },
+    {
+     "ref": "A28",
+     "type": "text",
+     "value": "Savings with Solar"
+    },
+    {
+     "ref": "A29",
+     "type": "number",
+     "value": "=A27 - A15"
+    },
+    {
+     "ref": "A30",
+     "type": "text",
+     "value": "Net Annual Savings"
+    },
+    {
+     "ref": "A31",
+     "type": "number",
+     "value": "=A14 + A29"
+    },
+    {
+     "ref": "A32",
+     "type": "text",
+     "value": "Net Present Value (NPV)"
+    },
+    {
+     "ref": "A33",
+     "type": "number",
+     "value": "=NPV($Inputs!C15, A22:A23)"
+    },
+    {
+     "ref": "A34",
+     "type": "text",
+     "value": "Break-even Analysis"
+    },
+    {
+     "ref": "A35",
+     "type": "number",
+     "value": "=A14 / $Inputs!C4"
+    },
+    {
+     "ref": "A36",
+     "type": "number",
+     "value": "=A15 / $Inputs!C4"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "solar panel output and savings estimate for a server room",
+  "model": "qwen2.5:14b",
+  "seed": 1056
+ }
+}

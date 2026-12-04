@@ -1,0 +1,375 @@
+{
+ "title": "Time-Series Database Retention and Downsampling Storage Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Monthly Storage Cost per GB"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Monthly Retention Cost per GB"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.01"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "Monthly Downsampling Cost per GB"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "0.005"
+    },
+    {
+     "ref": "B8",
+     "type": "text",
+     "value": "Initial Storage Size (GB)"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "B10",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "0.05"
+    },
+    {
+     "ref": "B12",
+     "type": "text",
+     "value": "Retention Period (months)"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "12"
+    },
+    {
+     "ref": "B14",
+     "type": "text",
+     "value": "Downsampling Period (months)"
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": "3"
+    }
+   ]
+  },
+  {
+   "name": "Monthly Storage Cost",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Monthly Storage Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Storage (GB)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Storage Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Retention Cost"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Downsampling Cost"
+    },
+    {
+     "ref": "F2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!$B$9*(1+Inputs!$B$11)^A3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!$B$5*B3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!$B$7*B3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(C3:D3)+E3"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Inputs!$B$9*(1+Inputs!$B$11)^A4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!$B$5*B4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!$B$7*B4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(C4:D4)+E4"
+    },
+    {
+     "ref": "A17",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=SUM(B3:B16)"
+    },
+    {
+     "ref": "F17",
+     "type": "formula",
+     "value": "=SUM(F3:F16)"
+    }
+   ]
+  },
+  {
+   "name": "Yearly Storage Cost",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Yearly Storage Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "0"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5+1"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6+1"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A8",
+     "type": "formula",
+     "value": "=A7+1"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A9",
+     "type": "formula",
+     "value": "=A8+1"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A10",
+     "type": "formula",
+     "value": "=A9+1"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A11",
+     "type": "formula",
+     "value": "=A10+1"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A12",
+     "type": "formula",
+     "value": "=A11+1"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A13",
+     "type": "formula",
+     "value": "=A12+1"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A14",
+     "type": "formula",
+     "value": "=A13+1"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A15",
+     "type": "formula",
+     "value": "=A14+1"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A16",
+     "type": "formula",
+     "value": "=A15+1"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "='Monthly Storage Cost'!F17"
+    },
+    {
+     "ref": "A17",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=SUM(B3:B16)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "time-series database retention and downsampling storage cost",
+  "model": "qwen2.5:14b",
+  "seed": 1064
+ }
+}

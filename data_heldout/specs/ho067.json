@@ -1,0 +1,2085 @@
+{
+ "title": "Machine Vision Camera Fleet Storage Cost Per Site",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Initial Camera Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Annual Camera Cost Increase Rate"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Initial Site Count"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Site Count Growth Rate"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Initial Camera Count Per Site"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Annual Camera Count Per Site Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Cost Breakdown",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Site Count"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Camera Count Per Site"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Camera Cost Per Site"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Total Camera Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "Inputs!B4*(1+Inputs!B5)^A2-1"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "Inputs!B6*(1+Inputs!B7)^(A2-1)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "Inputs!B2*(1+Inputs!B3)^(A2-1)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "B2*C2*D2"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "B2"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "C2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "D2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "E2"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=D4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=C5"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=D5"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E5"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=C6"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=D6"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E6"
+    },
+    {
+     "ref": "A8",
+     "type": "formula",
+     "value": "=A7"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=C7"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=D7"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=E7"
+    },
+    {
+     "ref": "A9",
+     "type": "formula",
+     "value": "=A8"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B8"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=C8"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=D8"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=E8"
+    },
+    {
+     "ref": "A10",
+     "type": "formula",
+     "value": "=A9"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B9"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=C9"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=D9"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=D9*C10"
+    },
+    {
+     "ref": "A11",
+     "type": "formula",
+     "value": "=A10"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=B10"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=C10"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=D10"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=E10"
+    },
+    {
+     "ref": "A12",
+     "type": "formula",
+     "value": "=A11"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=B11"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=C11"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=D11"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=E11"
+    },
+    {
+     "ref": "A13",
+     "type": "formula",
+     "value": "=A12"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=B12"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=C12"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=D12"
+    },
+    {
+     "ref": "E13",
+     "type": "formula",
+     "value": "=E12"
+    },
+    {
+     "ref": "A14",
+     "type": "formula",
+     "value": "=A13"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=B13"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=C13"
+    },
+    {
+     "ref": "D14",
+     "type": "formula",
+     "value": "=D13"
+    },
+    {
+     "ref": "E14",
+     "type": "formula",
+     "value": "=E13"
+    },
+    {
+     "ref": "A15",
+     "type": "formula",
+     "value": "=A14"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=B14"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=C14"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=D14"
+    },
+    {
+     "ref": "E15",
+     "type": "formula",
+     "value": "=E14"
+    },
+    {
+     "ref": "A16",
+     "type": "formula",
+     "value": "=A15"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=B15"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=C15"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=D15"
+    },
+    {
+     "ref": "E16",
+     "type": "formula",
+     "value": "=E15"
+    },
+    {
+     "ref": "A17",
+     "type": "formula",
+     "value": "=A16"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=B16"
+    },
+    {
+     "ref": "C17",
+     "type": "formula",
+     "value": "=C16"
+    },
+    {
+     "ref": "D17",
+     "type": "formula",
+     "value": "=D16"
+    },
+    {
+     "ref": "E17",
+     "type": "formula",
+     "value": "=E16"
+    },
+    {
+     "ref": "A18",
+     "type": "formula",
+     "value": "=A17"
+    },
+    {
+     "ref": "B18",
+     "type": "formula",
+     "value": "=B17"
+    },
+    {
+     "ref": "C18",
+     "type": "formula",
+     "value": "=C17"
+    },
+    {
+     "ref": "D18",
+     "type": "formula",
+     "value": "=D17"
+    },
+    {
+     "ref": "E18",
+     "type": "formula",
+     "value": "=E17"
+    },
+    {
+     "ref": "A19",
+     "type": "formula",
+     "value": "=A18"
+    },
+    {
+     "ref": "B19",
+     "type": "formula",
+     "value": "=B18"
+    },
+    {
+     "ref": "C19",
+     "type": "formula",
+     "value": "=C18"
+    },
+    {
+     "ref": "D19",
+     "type": "formula",
+     "value": "=D18"
+    },
+    {
+     "ref": "E19",
+     "type": "formula",
+     "value": "=E18"
+    },
+    {
+     "ref": "A20",
+     "type": "formula",
+     "value": "=A19"
+    },
+    {
+     "ref": "B20",
+     "type": "formula",
+     "value": "=B19"
+    },
+    {
+     "ref": "C20",
+     "type": "formula",
+     "value": "=C19"
+    },
+    {
+     "ref": "D20",
+     "type": "formula",
+     "value": "=D19"
+    },
+    {
+     "ref": "E20",
+     "type": "formula",
+     "value": "=E19"
+    },
+    {
+     "ref": "A21",
+     "type": "formula",
+     "value": "=A20"
+    },
+    {
+     "ref": "B21",
+     "type": "formula",
+     "value": "=B20"
+    },
+    {
+     "ref": "C21",
+     "type": "formula",
+     "value": "=C20"
+    },
+    {
+     "ref": "D21",
+     "type": "formula",
+     "value": "=D20"
+    },
+    {
+     "ref": "E21",
+     "type": "formula",
+     "value": "=E20"
+    },
+    {
+     "ref": "A22",
+     "type": "formula",
+     "value": "=A21"
+    },
+    {
+     "ref": "B22",
+     "type": "formula",
+     "value": "=B21"
+    },
+    {
+     "ref": "C22",
+     "type": "formula",
+     "value": "=C21"
+    },
+    {
+     "ref": "D22",
+     "type": "formula",
+     "value": "=D21"
+    },
+    {
+     "ref": "E22",
+     "type": "formula",
+     "value": "=E21"
+    },
+    {
+     "ref": "A23",
+     "type": "formula",
+     "value": "=A22"
+    },
+    {
+     "ref": "B23",
+     "type": "formula",
+     "value": "=B22"
+    },
+    {
+     "ref": "C23",
+     "type": "formula",
+     "value": "=C22"
+    },
+    {
+     "ref": "D23",
+     "type": "formula",
+     "value": "=D22"
+    },
+    {
+     "ref": "E23",
+     "type": "formula",
+     "value": "=E22"
+    },
+    {
+     "ref": "A24",
+     "type": "formula",
+     "value": "=A23"
+    },
+    {
+     "ref": "B24",
+     "type": "formula",
+     "value": "=B23"
+    },
+    {
+     "ref": "C24",
+     "type": "formula",
+     "value": "=C23"
+    },
+    {
+     "ref": "D24",
+     "type": "formula",
+     "value": "=D23"
+    },
+    {
+     "ref": "E24",
+     "type": "formula",
+     "value": "=E23"
+    },
+    {
+     "ref": "A25",
+     "type": "formula",
+     "value": "=A24"
+    },
+    {
+     "ref": "B25",
+     "type": "formula",
+     "value": "=B24"
+    },
+    {
+     "ref": "C25",
+     "type": "formula",
+     "value": "=C24"
+    },
+    {
+     "ref": "D25",
+     "type": "formula",
+     "value": "=D24"
+    },
+    {
+     "ref": "E25",
+     "type": "formula",
+     "value": "=E24"
+    },
+    {
+     "ref": "A26",
+     "type": "formula",
+     "value": "=A25"
+    },
+    {
+     "ref": "B26",
+     "type": "formula",
+     "value": "=B25"
+    },
+    {
+     "ref": "C26",
+     "type": "formula",
+     "value": "=C25"
+    },
+    {
+     "ref": "D26",
+     "type": "formula",
+     "value": "=D25"
+    },
+    {
+     "ref": "E26",
+     "type": "formula",
+     "value": "=E25"
+    },
+    {
+     "ref": "A27",
+     "type": "formula",
+     "value": "=A26"
+    },
+    {
+     "ref": "B27",
+     "type": "formula",
+     "value": "=B26"
+    },
+    {
+     "ref": "C27",
+     "type": "formula",
+     "value": "=C26"
+    },
+    {
+     "ref": "D27",
+     "type": "formula",
+     "value": "=D26"
+    },
+    {
+     "ref": "E27",
+     "type": "formula",
+     "value": "=E26"
+    },
+    {
+     "ref": "A28",
+     "type": "formula",
+     "value": "=A27"
+    },
+    {
+     "ref": "B28",
+     "type": "formula",
+     "value": "=B27"
+    },
+    {
+     "ref": "C28",
+     "type": "formula",
+     "value": "=C27"
+    },
+    {
+     "ref": "D28",
+     "type": "formula",
+     "value": "=D27"
+    },
+    {
+     "ref": "E28",
+     "type": "formula",
+     "value": "=E27"
+    },
+    {
+     "ref": "A29",
+     "type": "formula",
+     "value": "=A28"
+    },
+    {
+     "ref": "B29",
+     "type": "formula",
+     "value": "=B28"
+    },
+    {
+     "ref": "C29",
+     "type": "formula",
+     "value": "=C28"
+    },
+    {
+     "ref": "D29",
+     "type": "formula",
+     "value": "=D28"
+    },
+    {
+     "ref": "E29",
+     "type": "formula",
+     "value": "=E28"
+    },
+    {
+     "ref": "A30",
+     "type": "formula",
+     "value": "=A29"
+    },
+    {
+     "ref": "B30",
+     "type": "formula",
+     "value": "=B29"
+    },
+    {
+     "ref": "C30",
+     "type": "formula",
+     "value": "=C29"
+    },
+    {
+     "ref": "D30",
+     "type": "formula",
+     "value": "=D29"
+    },
+    {
+     "ref": "E30",
+     "type": "formula",
+     "value": "=E29"
+    },
+    {
+     "ref": "A31",
+     "type": "formula",
+     "value": "=A30"
+    },
+    {
+     "ref": "B31",
+     "type": "formula",
+     "value": "=B30"
+    },
+    {
+     "ref": "C31",
+     "type": "formula",
+     "value": "=C30"
+    },
+    {
+     "ref": "D31",
+     "type": "formula",
+     "value": "=D30"
+    },
+    {
+     "ref": "E31",
+     "type": "formula",
+     "value": "=E30"
+    },
+    {
+     "ref": "A32",
+     "type": "formula",
+     "value": "=A31"
+    },
+    {
+     "ref": "B32",
+     "type": "formula",
+     "value": "=B31"
+    },
+    {
+     "ref": "C32",
+     "type": "formula",
+     "value": "=C31"
+    },
+    {
+     "ref": "D32",
+     "type": "formula",
+     "value": "=D31"
+    },
+    {
+     "ref": "E32",
+     "type": "formula",
+     "value": "=E31"
+    },
+    {
+     "ref": "A33",
+     "type": "formula",
+     "value": "=A32"
+    },
+    {
+     "ref": "B33",
+     "type": "formula",
+     "value": "=B32"
+    },
+    {
+     "ref": "C33",
+     "type": "formula",
+     "value": "=C32"
+    },
+    {
+     "ref": "D33",
+     "type": "formula",
+     "value": "=D32"
+    },
+    {
+     "ref": "E33",
+     "type": "formula",
+     "value": "=E32"
+    },
+    {
+     "ref": "A34",
+     "type": "formula",
+     "value": "=A33"
+    },
+    {
+     "ref": "B34",
+     "type": "formula",
+     "value": "=B33"
+    },
+    {
+     "ref": "C34",
+     "type": "formula",
+     "value": "=C33"
+    },
+    {
+     "ref": "D34",
+     "type": "formula",
+     "value": "=D33"
+    },
+    {
+     "ref": "E34",
+     "type": "formula",
+     "value": "=E33"
+    },
+    {
+     "ref": "A35",
+     "type": "formula",
+     "value": "=A34"
+    },
+    {
+     "ref": "B35",
+     "type": "formula",
+     "value": "=B34"
+    },
+    {
+     "ref": "C35",
+     "type": "formula",
+     "value": "=C34"
+    },
+    {
+     "ref": "D35",
+     "type": "formula",
+     "value": "=D34"
+    },
+    {
+     "ref": "E35",
+     "type": "formula",
+     "value": "=E34"
+    },
+    {
+     "ref": "A36",
+     "type": "formula",
+     "value": "=A35"
+    },
+    {
+     "ref": "B36",
+     "type": "formula",
+     "value": "=B35"
+    },
+    {
+     "ref": "C36",
+     "type": "formula",
+     "value": "=C35"
+    },
+    {
+     "ref": "D36",
+     "type": "formula",
+     "value": "=D35"
+    },
+    {
+     "ref": "E36",
+     "type": "formula",
+     "value": "=E35"
+    },
+    {
+     "ref": "A37",
+     "type": "formula",
+     "value": "=A36"
+    },
+    {
+     "ref": "B37",
+     "type": "formula",
+     "value": "=B36"
+    },
+    {
+     "ref": "C37",
+     "type": "formula",
+     "value": "=C36"
+    },
+    {
+     "ref": "D37",
+     "type": "formula",
+     "value": "=D36"
+    },
+    {
+     "ref": "E37",
+     "type": "formula",
+     "value": "=E36"
+    },
+    {
+     "ref": "A38",
+     "type": "formula",
+     "value": "=A37"
+    },
+    {
+     "ref": "B38",
+     "type": "formula",
+     "value": "=B37"
+    },
+    {
+     "ref": "C38",
+     "type": "formula",
+     "value": "=C37"
+    },
+    {
+     "ref": "D38",
+     "type": "formula",
+     "value": "=D37"
+    },
+    {
+     "ref": "E38",
+     "type": "formula",
+     "value": "=E37"
+    },
+    {
+     "ref": "A39",
+     "type": "formula",
+     "value": "=A38"
+    },
+    {
+     "ref": "B39",
+     "type": "formula",
+     "value": "=B38"
+    },
+    {
+     "ref": "C39",
+     "type": "formula",
+     "value": "=C38"
+    },
+    {
+     "ref": "D39",
+     "type": "formula",
+     "value": "=D38"
+    },
+    {
+     "ref": "E39",
+     "type": "formula",
+     "value": "=E38"
+    },
+    {
+     "ref": "A40",
+     "type": "formula",
+     "value": "=A39"
+    },
+    {
+     "ref": "B40",
+     "type": "formula",
+     "value": "=B39"
+    },
+    {
+     "ref": "C40",
+     "type": "formula",
+     "value": "=C39"
+    },
+    {
+     "ref": "D40",
+     "type": "formula",
+     "value": "=D39"
+    },
+    {
+     "ref": "E40",
+     "type": "formula",
+     "value": "=E39"
+    },
+    {
+     "ref": "A41",
+     "type": "formula",
+     "value": "=A40"
+    },
+    {
+     "ref": "B41",
+     "type": "formula",
+     "value": "=B40"
+    },
+    {
+     "ref": "C41",
+     "type": "formula",
+     "value": "=C40"
+    },
+    {
+     "ref": "D41",
+     "type": "formula",
+     "value": "=D40"
+    },
+    {
+     "ref": "E41",
+     "type": "formula",
+     "value": "=E40"
+    },
+    {
+     "ref": "A42",
+     "type": "formula",
+     "value": "=A41"
+    },
+    {
+     "ref": "B42",
+     "type": "formula",
+     "value": "=B41"
+    },
+    {
+     "ref": "C42",
+     "type": "formula",
+     "value": "=C41"
+    },
+    {
+     "ref": "D42",
+     "type": "formula",
+     "value": "=D41"
+    },
+    {
+     "ref": "E42",
+     "type": "formula",
+     "value": "=E41"
+    },
+    {
+     "ref": "A43",
+     "type": "formula",
+     "value": "=A42"
+    },
+    {
+     "ref": "B43",
+     "type": "formula",
+     "value": "=B42"
+    },
+    {
+     "ref": "C43",
+     "type": "formula",
+     "value": "=C42"
+    },
+    {
+     "ref": "D43",
+     "type": "formula",
+     "value": "=D42"
+    },
+    {
+     "ref": "E43",
+     "type": "formula",
+     "value": "=E42"
+    },
+    {
+     "ref": "A44",
+     "type": "formula",
+     "value": "=A43"
+    },
+    {
+     "ref": "B44",
+     "type": "formula",
+     "value": "=B43"
+    },
+    {
+     "ref": "C44",
+     "type": "formula",
+     "value": "=C43"
+    },
+    {
+     "ref": "D44",
+     "type": "formula",
+     "value": "=D43"
+    },
+    {
+     "ref": "E44",
+     "type": "formula",
+     "value": "=E43"
+    },
+    {
+     "ref": "A45",
+     "type": "formula",
+     "value": "=A44"
+    },
+    {
+     "ref": "B45",
+     "type": "formula",
+     "value": "=B44"
+    },
+    {
+     "ref": "C45",
+     "type": "formula",
+     "value": "=C44"
+    },
+    {
+     "ref": "D45",
+     "type": "formula",
+     "value": "=D44"
+    },
+    {
+     "ref": "E45",
+     "type": "formula",
+     "value": "=E44"
+    },
+    {
+     "ref": "A46",
+     "type": "formula",
+     "value": "=A45"
+    },
+    {
+     "ref": "B46",
+     "type": "formula",
+     "value": "=B45"
+    },
+    {
+     "ref": "C46",
+     "type": "formula",
+     "value": "=C45"
+    },
+    {
+     "ref": "D46",
+     "type": "formula",
+     "value": "=D45"
+    },
+    {
+     "ref": "E46",
+     "type": "formula",
+     "value": "=E45"
+    },
+    {
+     "ref": "A47",
+     "type": "formula",
+     "value": "=A46"
+    },
+    {
+     "ref": "B47",
+     "type": "formula",
+     "value": "=B46"
+    },
+    {
+     "ref": "C47",
+     "type": "formula",
+     "value": "=C46"
+    },
+    {
+     "ref": "D47",
+     "type": "formula",
+     "value": "=D46"
+    },
+    {
+     "ref": "E47",
+     "type": "formula",
+     "value": "=E46"
+    },
+    {
+     "ref": "A48",
+     "type": "formula",
+     "value": "=A47"
+    },
+    {
+     "ref": "B48",
+     "type": "formula",
+     "value": "=B47"
+    },
+    {
+     "ref": "C48",
+     "type": "formula",
+     "value": "=C47"
+    },
+    {
+     "ref": "D48",
+     "type": "formula",
+     "value": "=D47"
+    },
+    {
+     "ref": "E48",
+     "type": "formula",
+     "value": "=E47"
+    },
+    {
+     "ref": "A49",
+     "type": "formula",
+     "value": "=A48"
+    },
+    {
+     "ref": "B49",
+     "type": "formula",
+     "value": "=B48"
+    },
+    {
+     "ref": "C49",
+     "type": "formula",
+     "value": "=C48"
+    },
+    {
+     "ref": "D49",
+     "type": "formula",
+     "value": "=D48"
+    },
+    {
+     "ref": "E49",
+     "type": "formula",
+     "value": "=E48"
+    },
+    {
+     "ref": "A50",
+     "type": "formula",
+     "value": "=A49"
+    },
+    {
+     "ref": "B50",
+     "type": "formula",
+     "value": "=B49"
+    },
+    {
+     "ref": "C50",
+     "type": "formula",
+     "value": "=C49"
+    },
+    {
+     "ref": "D50",
+     "type": "formula",
+     "value": "=D49"
+    },
+    {
+     "ref": "E50",
+     "type": "formula",
+     "value": "=E49"
+    },
+    {
+     "ref": "A51",
+     "type": "formula",
+     "value": "=A50"
+    },
+    {
+     "ref": "B51",
+     "type": "formula",
+     "value": "=B50"
+    },
+    {
+     "ref": "C51",
+     "type": "formula",
+     "value": "=C50"
+    },
+    {
+     "ref": "D51",
+     "type": "formula",
+     "value": "=D50"
+    },
+    {
+     "ref": "E51",
+     "type": "formula",
+     "value": "=E50"
+    },
+    {
+     "ref": "A52",
+     "type": "formula",
+     "value": "=A51"
+    },
+    {
+     "ref": "B52",
+     "type": "formula",
+     "value": "=B51"
+    },
+    {
+     "ref": "C52",
+     "type": "formula",
+     "value": "=C51"
+    },
+    {
+     "ref": "D52",
+     "type": "formula",
+     "value": "=D51"
+    },
+    {
+     "ref": "E52",
+     "type": "formula",
+     "value": "=E51"
+    },
+    {
+     "ref": "A53",
+     "type": "formula",
+     "value": "=A52"
+    },
+    {
+     "ref": "B53",
+     "type": "formula",
+     "value": "=B52"
+    },
+    {
+     "ref": "C53",
+     "type": "formula",
+     "value": "=C52"
+    },
+    {
+     "ref": "D53",
+     "type": "formula",
+     "value": "=D52"
+    },
+    {
+     "ref": "E53",
+     "type": "formula",
+     "value": "=E52"
+    },
+    {
+     "ref": "A54",
+     "type": "formula",
+     "value": "=A53"
+    },
+    {
+     "ref": "B54",
+     "type": "formula",
+     "value": "=B53"
+    },
+    {
+     "ref": "C54",
+     "type": "formula",
+     "value": "=C53"
+    },
+    {
+     "ref": "D54",
+     "type": "formula",
+     "value": "=D53"
+    },
+    {
+     "ref": "E54",
+     "type": "formula",
+     "value": "=E53"
+    },
+    {
+     "ref": "A55",
+     "type": "formula",
+     "value": "=A54"
+    },
+    {
+     "ref": "B55",
+     "type": "formula",
+     "value": "=B54"
+    },
+    {
+     "ref": "C55",
+     "type": "formula",
+     "value": "=C54"
+    },
+    {
+     "ref": "D55",
+     "type": "formula",
+     "value": "=D54"
+    },
+    {
+     "ref": "E55",
+     "type": "formula",
+     "value": "=E54"
+    },
+    {
+     "ref": "A56",
+     "type": "formula",
+     "value": "=A55"
+    },
+    {
+     "ref": "B56",
+     "type": "formula",
+     "value": "=B55"
+    },
+    {
+     "ref": "C56",
+     "type": "formula",
+     "value": "=C55"
+    },
+    {
+     "ref": "D56",
+     "type": "formula",
+     "value": "=D55"
+    },
+    {
+     "ref": "E56",
+     "type": "formula",
+     "value": "=E55"
+    },
+    {
+     "ref": "A57",
+     "type": "formula",
+     "value": "=A56"
+    },
+    {
+     "ref": "B57",
+     "type": "formula",
+     "value": "=B56"
+    },
+    {
+     "ref": "C57",
+     "type": "formula",
+     "value": "=C56"
+    },
+    {
+     "ref": "D57",
+     "type": "formula",
+     "value": "=D56"
+    },
+    {
+     "ref": "E57",
+     "type": "formula",
+     "value": "=E56"
+    },
+    {
+     "ref": "A58",
+     "type": "formula",
+     "value": "=A57"
+    },
+    {
+     "ref": "B58",
+     "type": "formula",
+     "value": "=B57"
+    },
+    {
+     "ref": "C58",
+     "type": "formula",
+     "value": "=C57"
+    },
+    {
+     "ref": "D58",
+     "type": "formula",
+     "value": "=D57"
+    },
+    {
+     "ref": "E58",
+     "type": "formula",
+     "value": "=E57"
+    },
+    {
+     "ref": "A59",
+     "type": "formula",
+     "value": "=A58"
+    },
+    {
+     "ref": "B59",
+     "type": "formula",
+     "value": "=B58"
+    },
+    {
+     "ref": "C59",
+     "type": "formula",
+     "value": "=C58"
+    },
+    {
+     "ref": "D59",
+     "type": "formula",
+     "value": "=D58"
+    },
+    {
+     "ref": "E59",
+     "type": "formula",
+     "value": "=E58"
+    },
+    {
+     "ref": "A60",
+     "type": "formula",
+     "value": "=A59"
+    },
+    {
+     "ref": "B60",
+     "type": "formula",
+     "value": "=B59"
+    },
+    {
+     "ref": "C60",
+     "type": "formula",
+     "value": "=C59"
+    },
+    {
+     "ref": "D60",
+     "type": "formula",
+     "value": "=D59"
+    },
+    {
+     "ref": "E60",
+     "type": "formula",
+     "value": "=E59"
+    },
+    {
+     "ref": "A61",
+     "type": "formula",
+     "value": "=A60"
+    },
+    {
+     "ref": "B61",
+     "type": "formula",
+     "value": "=B60"
+    },
+    {
+     "ref": "C61",
+     "type": "formula",
+     "value": "=C60"
+    },
+    {
+     "ref": "D61",
+     "type": "formula",
+     "value": "=D60"
+    },
+    {
+     "ref": "E61",
+     "type": "formula",
+     "value": "=E60"
+    },
+    {
+     "ref": "A62",
+     "type": "formula",
+     "value": "=A61"
+    },
+    {
+     "ref": "B62",
+     "type": "formula",
+     "value": "=B61"
+    },
+    {
+     "ref": "C62",
+     "type": "formula",
+     "value": "=C61"
+    },
+    {
+     "ref": "D62",
+     "type": "formula",
+     "value": "=D61"
+    },
+    {
+     "ref": "E62",
+     "type": "formula",
+     "value": "=E61"
+    },
+    {
+     "ref": "A63",
+     "type": "formula",
+     "value": "=A62"
+    },
+    {
+     "ref": "B63",
+     "type": "formula",
+     "value": "=B62"
+    },
+    {
+     "ref": "C63",
+     "type": "formula",
+     "value": "=C62"
+    },
+    {
+     "ref": "D63",
+     "type": "formula",
+     "value": "=D62"
+    },
+    {
+     "ref": "E63",
+     "type": "formula",
+     "value": "=E62"
+    },
+    {
+     "ref": "A64",
+     "type": "formula",
+     "value": "=A63"
+    },
+    {
+     "ref": "B64",
+     "type": "formula",
+     "value": "=B63"
+    },
+    {
+     "ref": "C64",
+     "type": "formula",
+     "value": "=C63"
+    },
+    {
+     "ref": "D64",
+     "type": "formula",
+     "value": "=D63"
+    },
+    {
+     "ref": "E64",
+     "type": "formula",
+     "value": "=E63"
+    },
+    {
+     "ref": "A65",
+     "type": "formula",
+     "value": "=A64"
+    },
+    {
+     "ref": "B65",
+     "type": "formula",
+     "value": "=B64"
+    },
+    {
+     "ref": "C65",
+     "type": "formula",
+     "value": "=C64"
+    },
+    {
+     "ref": "D65",
+     "type": "formula",
+     "value": "=D64"
+    },
+    {
+     "ref": "E65",
+     "type": "formula",
+     "value": "=E64"
+    },
+    {
+     "ref": "A66",
+     "type": "formula",
+     "value": "=A65"
+    },
+    {
+     "ref": "B66",
+     "type": "formula",
+     "value": "=B65"
+    },
+    {
+     "ref": "C66",
+     "type": "formula",
+     "value": "=C65"
+    },
+    {
+     "ref": "D66",
+     "type": "formula",
+     "value": "=D65"
+    },
+    {
+     "ref": "E66",
+     "type": "formula",
+     "value": "=E65"
+    },
+    {
+     "ref": "A67",
+     "type": "formula",
+     "value": "=A66"
+    },
+    {
+     "ref": "B67",
+     "type": "formula",
+     "value": "=B66"
+    },
+    {
+     "ref": "C67",
+     "type": "formula",
+     "value": "=C66"
+    },
+    {
+     "ref": "D67",
+     "type": "formula",
+     "value": "=D66"
+    },
+    {
+     "ref": "E67",
+     "type": "formula",
+     "value": "=E66"
+    },
+    {
+     "ref": "A68",
+     "type": "formula",
+     "value": "=A67"
+    },
+    {
+     "ref": "B68",
+     "type": "formula",
+     "value": "=B67"
+    },
+    {
+     "ref": "C68",
+     "type": "formula",
+     "value": "=C67"
+    },
+    {
+     "ref": "D68",
+     "type": "formula",
+     "value": "=D67"
+    },
+    {
+     "ref": "E68",
+     "type": "formula",
+     "value": "=E67"
+    },
+    {
+     "ref": "A69",
+     "type": "formula",
+     "value": "=A68"
+    },
+    {
+     "ref": "B69",
+     "type": "formula",
+     "value": "=B68"
+    },
+    {
+     "ref": "C69",
+     "type": "formula",
+     "value": "=C68"
+    },
+    {
+     "ref": "D69",
+     "type": "formula",
+     "value": "=D68"
+    },
+    {
+     "ref": "E69",
+     "type": "formula",
+     "value": "=E68"
+    },
+    {
+     "ref": "A70",
+     "type": "formula",
+     "value": "=A69"
+    },
+    {
+     "ref": "B70",
+     "type": "formula",
+     "value": "=B69"
+    },
+    {
+     "ref": "C70",
+     "type": "formula",
+     "value": "=C69"
+    },
+    {
+     "ref": "D70",
+     "type": "formula",
+     "value": "=D69"
+    },
+    {
+     "ref": "E70",
+     "type": "formula",
+     "value": "=E69"
+    },
+    {
+     "ref": "A71",
+     "type": "formula",
+     "value": "=A70"
+    },
+    {
+     "ref": "B71",
+     "type": "formula",
+     "value": "=B70"
+    },
+    {
+     "ref": "C71",
+     "type": "formula",
+     "value": "=C70"
+    },
+    {
+     "ref": "D71",
+     "type": "formula",
+     "value": "=D70"
+    },
+    {
+     "ref": "E71",
+     "type": "formula",
+     "value": "=E70"
+    },
+    {
+     "ref": "A72",
+     "type": "formula",
+     "value": "=A71"
+    },
+    {
+     "ref": "B72",
+     "type": "formula",
+     "value": "=B71"
+    },
+    {
+     "ref": "C72",
+     "type": "formula",
+     "value": "=C71"
+    },
+    {
+     "ref": "D72",
+     "type": "formula",
+     "value": "=D71"
+    },
+    {
+     "ref": "E72",
+     "type": "formula",
+     "value": "=E71"
+    },
+    {
+     "ref": "A73",
+     "type": "formula",
+     "value": "=A72"
+    },
+    {
+     "ref": "B73",
+     "type": "formula",
+     "value": "=B72"
+    },
+    {
+     "ref": "C73",
+     "type": "formula",
+     "value": "=C72"
+    },
+    {
+     "ref": "D73",
+     "type": "formula",
+     "value": "=D72"
+    },
+    {
+     "ref": "E73",
+     "type": "formula",
+     "value": "=E72"
+    },
+    {
+     "ref": "A74",
+     "type": "formula",
+     "value": "=A73"
+    },
+    {
+     "ref": "B74",
+     "type": "formula",
+     "value": "=B73"
+    },
+    {
+     "ref": "C74",
+     "type": "formula",
+     "value": "=C73"
+    },
+    {
+     "ref": "D74",
+     "type": "formula",
+     "value": "=D73"
+    },
+    {
+     "ref": "E74",
+     "type": "formula",
+     "value": "=E73"
+    },
+    {
+     "ref": "A75",
+     "type": "formula",
+     "value": "=A74"
+    },
+    {
+     "ref": "B75",
+     "type": "formula",
+     "value": "=B74"
+    },
+    {
+     "ref": "C75",
+     "type": "formula",
+     "value": "=C74"
+    },
+    {
+     "ref": "D75",
+     "type": "formula",
+     "value": "=D74"
+    },
+    {
+     "ref": "E75",
+     "type": "formula",
+     "value": "=E74"
+    },
+    {
+     "ref": "A76",
+     "type": "formula",
+     "value": "=A75"
+    },
+    {
+     "ref": "B76",
+     "type": "formula",
+     "value": "=B75"
+    },
+    {
+     "ref": "C76",
+     "type": "formula",
+     "value": "=C75"
+    },
+    {
+     "ref": "D76",
+     "type": "formula",
+     "value": "=D75"
+    },
+    {
+     "ref": "E76",
+     "type": "formula",
+     "value": "=E75"
+    },
+    {
+     "ref": "A77",
+     "type": "formula",
+     "value": "=A76"
+    },
+    {
+     "ref": "B77",
+     "type": "formula",
+     "value": "=B76"
+    },
+    {
+     "ref": "C77",
+     "type": "formula",
+     "value": "=C76"
+    },
+    {
+     "ref": "D77",
+     "type": "formula",
+     "value": "=D76"
+    },
+    {
+     "ref": "E77",
+     "type": "formula",
+     "value": "=E76"
+    },
+    {
+     "ref": "A78",
+     "type": "formula",
+     "value": "=A77"
+    },
+    {
+     "ref": "B78",
+     "type": "formula",
+     "value": "=B77"
+    },
+    {
+     "ref": "C78",
+     "type": "formula",
+     "value": "=C77"
+    },
+    {
+     "ref": "D78",
+     "type": "formula",
+     "value": "=D77"
+    },
+    {
+     "ref": "E78",
+     "type": "formula",
+     "value": "=E77"
+    },
+    {
+     "ref": "A79",
+     "type": "formula",
+     "value": "=A78"
+    },
+    {
+     "ref": "B79",
+     "type": "formula",
+     "value": "=B78"
+    },
+    {
+     "ref": "C79",
+     "type": "formula",
+     "value": "=C78"
+    },
+    {
+     "ref": "D79",
+     "type": "formula",
+     "value": "=D78"
+    },
+    {
+     "ref": "E79",
+     "type": "formula",
+     "value": "=E78"
+    },
+    {
+     "ref": "A80",
+     "type": "formula",
+     "value": "=A79"
+    },
+    {
+     "ref": "B80",
+     "type": "formula",
+     "value": "=B79"
+    },
+    {
+     "ref": "C80",
+     "type": "formula",
+     "value": "=C79"
+    },
+    {
+     "ref": "D80",
+     "type": "formula",
+     "value": "=D79"
+    },
+    {
+     "ref": "E80",
+     "type": "formula",
+     "value": "=E79"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "machine vision camera fleet storage cost per site",
+  "model": "qwen2.5:14b",
+  "seed": 1067
+ }
+}

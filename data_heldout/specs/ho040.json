@@ -1,0 +1,285 @@
+{
+ "title": "API Latency SLO Compliance Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "API Endpoint"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Baseline Latency (ms)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "SLO Target Latency (ms)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Week 1"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Week 2"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Week 3"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Week 4"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Average Latency"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "Compliance %"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "API1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "For example, 100"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "For example, 150"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "For example, 120"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "For example, 130"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "For example, 140"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "For example, 110"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "API2"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "For example, 200"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "For example, 250"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "For example, 210"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "For example, 220"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "For example, 230"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "For example, 205"
+    }
+   ]
+  },
+  {
+   "name": "Calculations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "API Endpoint"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Baseline Latency"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "SLO Target Latency"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Week 1 Latency"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Week 2 Latency"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Week 3 Latency"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Week 4 Latency"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Average Latency"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "Compliance %"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "API1"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Inputs!B2"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!C2"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=Inputs!D2"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=Inputs!E2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=Inputs!F2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=Inputs!G2"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=AVERAGE(D2:G2)"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=(H2/C2)*100"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "API2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!C3"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!D3"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!E3"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!F3"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=Inputs!G3"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=AVERAGE(D3:G3)"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=(H3/C3)*100"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=SUM(H2:H3)"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=(H4/C$2)*100"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "API latency SLO compliance by endpoint per week",
+  "model": "qwen2.5:14b",
+  "seed": 1040
+ }
+}

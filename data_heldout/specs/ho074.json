@@ -1,0 +1,190 @@
+{
+ "title": "Satellite Ground Station Data Download Cost Per Pass",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Data Download Rate (GB/pass)"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Cost Per GB ($)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Annual Growth Rate of Data Rate (%) (as a fraction)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Annual Growth Rate of Cost Per GB (%) (as a fraction)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Cost Per Pass",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cost Per Pass Calculation"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Data Rate (GB/pass)"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Cost Per GB ($)"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Total Cost Per Pass ($)"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Inputs!B2*(1+Inputs!$B$4)^(A3-1)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!B3*(1+Inputs!$B$5)^(A3-1)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*C3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*C4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=B5*C5"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Cost Per Pass Over Years"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(D3:D5)"
+    },
+    {
+     "ref": "C7",
+     "type": "text",
+     "value": "Average Cost Per Pass Over Years"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=AVERAGE(D3:D5)"
+    },
+    {
+     "ref": "E7",
+     "type": "text",
+     "value": "Minimum Cost Per Pass Over Years"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=MIN(D3:D5)"
+    },
+    {
+     "ref": "G7",
+     "type": "text",
+     "value": "Maximum Cost Per Pass Over Years"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=MAX(D3:D5)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "satellite ground station data download cost per pass",
+  "model": "qwen2.5:14b",
+  "seed": 1074
+ }
+}

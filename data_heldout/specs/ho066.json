@@ -1,0 +1,530 @@
+{
+ "title": "Wiki and Documentation Hosting Cost by Team",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Monthly Hosting Cost per GB"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "Our rate here, e.g., 0.05"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Average Monthly GB Usage per Team"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "20"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Monthly Growth Rate (decimal)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Number of Teams"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "10"
+    }
+   ]
+  },
+  {
+   "name": "Cost Analysis",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Cost Analysis"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Team"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Monthly GB Usage"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Monthly Hosting Cost"
+    },
+    {
+     "ref": "D3",
+     "type": "text",
+     "value": "Yearly Hosting Cost"
+    },
+    {
+     "ref": "E3",
+     "type": "text",
+     "value": "Total Hosting Cost"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "1"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=$B$4"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4*12"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=D4"
+    },
+    {
+     "ref": "A5",
+     "type": "formula",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B5"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=C5*12"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=E4+D5"
+    },
+    {
+     "ref": "A6",
+     "type": "formula",
+     "value": "=A5+1"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=B5*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B6"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=C6*12"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=E5+D6"
+    },
+    {
+     "ref": "A7",
+     "type": "formula",
+     "value": "=A6+1"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=B6*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B7"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=C7*12"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=E6+D7"
+    },
+    {
+     "ref": "A8",
+     "type": "formula",
+     "value": "=A7+1"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=B7*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B8"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=C8*12"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=E7+D8"
+    },
+    {
+     "ref": "A9",
+     "type": "formula",
+     "value": "=A8+1"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=B8*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B9"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=C9*12"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=E8+D9"
+    },
+    {
+     "ref": "A10",
+     "type": "formula",
+     "value": "=A9+1"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=B9*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B10"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=C10*12"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=E9+D10"
+    },
+    {
+     "ref": "A11",
+     "type": "formula",
+     "value": "=A10+1"
+    },
+    {
+     "ref": "B11",
+     "type": "formula",
+     "value": "=B10*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C11",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B11"
+    },
+    {
+     "ref": "D11",
+     "type": "formula",
+     "value": "=C11*12"
+    },
+    {
+     "ref": "E11",
+     "type": "formula",
+     "value": "=E10+D11"
+    },
+    {
+     "ref": "A12",
+     "type": "formula",
+     "value": "=A11+1"
+    },
+    {
+     "ref": "B12",
+     "type": "formula",
+     "value": "=B11*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C12",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B12"
+    },
+    {
+     "ref": "D12",
+     "type": "formula",
+     "value": "=C12*12"
+    },
+    {
+     "ref": "E12",
+     "type": "formula",
+     "value": "=E11+D12"
+    },
+    {
+     "ref": "A13",
+     "type": "formula",
+     "value": "=A12+1"
+    },
+    {
+     "ref": "B13",
+     "type": "formula",
+     "value": "=B12*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C13",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B13"
+    },
+    {
+     "ref": "D13",
+     "type": "formula",
+     "value": "=C13*12"
+    },
+    {
+     "ref": "E13",
+     "type": "formula",
+     "value": "=E12+D13"
+    },
+    {
+     "ref": "A14",
+     "type": "formula",
+     "value": "=A13+1"
+    },
+    {
+     "ref": "B14",
+     "type": "formula",
+     "value": "=B13*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C14",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B14"
+    },
+    {
+     "ref": "D14",
+     "type": "formula",
+     "value": "=C14*12"
+    },
+    {
+     "ref": "E14",
+     "type": "formula",
+     "value": "=E13+D14"
+    },
+    {
+     "ref": "A15",
+     "type": "formula",
+     "value": "=A14+1"
+    },
+    {
+     "ref": "B15",
+     "type": "formula",
+     "value": "=B14*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C15",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B15"
+    },
+    {
+     "ref": "D15",
+     "type": "formula",
+     "value": "=C15*12"
+    },
+    {
+     "ref": "E15",
+     "type": "formula",
+     "value": "=E14+D15"
+    },
+    {
+     "ref": "A16",
+     "type": "formula",
+     "value": "=A15+1"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=B15*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B16"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=C16*12"
+    },
+    {
+     "ref": "E16",
+     "type": "formula",
+     "value": "=E15+D16"
+    },
+    {
+     "ref": "A17",
+     "type": "formula",
+     "value": "=A16+1"
+    },
+    {
+     "ref": "B17",
+     "type": "formula",
+     "value": "=B16*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C17",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B17"
+    },
+    {
+     "ref": "D17",
+     "type": "formula",
+     "value": "=C17*12"
+    },
+    {
+     "ref": "E17",
+     "type": "formula",
+     "value": "=E16+D17"
+    },
+    {
+     "ref": "A18",
+     "type": "formula",
+     "value": "=A17+1"
+    },
+    {
+     "ref": "B18",
+     "type": "formula",
+     "value": "=B17*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C18",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B18"
+    },
+    {
+     "ref": "D18",
+     "type": "formula",
+     "value": "=C18*12"
+    },
+    {
+     "ref": "E18",
+     "type": "formula",
+     "value": "=E17+D18"
+    },
+    {
+     "ref": "A19",
+     "type": "formula",
+     "value": "=A18+1"
+    },
+    {
+     "ref": "B19",
+     "type": "formula",
+     "value": "=B18*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C19",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B19"
+    },
+    {
+     "ref": "D19",
+     "type": "formula",
+     "value": "=C19*12"
+    },
+    {
+     "ref": "E19",
+     "type": "formula",
+     "value": "=E18+D19"
+    },
+    {
+     "ref": "A20",
+     "type": "formula",
+     "value": "=A19+1"
+    },
+    {
+     "ref": "B20",
+     "type": "formula",
+     "value": "=B19*(1+Inputs!$B$5)"
+    },
+    {
+     "ref": "C20",
+     "type": "formula",
+     "value": "=Inputs!$B$3*B20"
+    },
+    {
+     "ref": "D20",
+     "type": "formula",
+     "value": "=C20*12"
+    },
+    {
+     "ref": "E20",
+     "type": "formula",
+     "value": "=E19+D20"
+    },
+    {
+     "ref": "A22",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "B22",
+     "type": "formula",
+     "value": "=E20"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "wiki and documentation hosting cost by team",
+  "model": "qwen2.5:14b",
+  "seed": 1066
+ }
+}

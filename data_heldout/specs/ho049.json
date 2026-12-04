@@ -1,0 +1,240 @@
+{
+ "title": "Cost Analysis for Secrets Manager and KMS Key Usage",
+ "sheets": [
+  {
+   "name": "Assumptions",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Rate per Secret in Secrets Manager"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "Why don't you provide a specific value?"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Rate per KMS Key"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "0.13"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Rate per KMS API Request"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "0.03"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Percentage Growth in Usage"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "0.05"
+    }
+   ]
+  },
+  {
+   "name": "Secrets Manager Usage",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Secrets Manager Usage Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Number of Secrets"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "100"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=Inputs!C$2*C2"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!C$2*C3"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!C$2*C4"
+    },
+    {
+     "ref": "D6",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(D2:D4)"
+    }
+   ]
+  },
+  {
+   "name": "KMS Key Usage",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "KMS Key Usage Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Number of Keys"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Number of API Requests"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "1000"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=Inputs!C$3*C2 + Inputs!C$4*D2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!C$3*C3 + Inputs!C$4*D3"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!C$3*C4 + Inputs!C$4*D4"
+    },
+    {
+     "ref": "E6",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(E2:E4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "secrets manager and KMS key usage cost by service",
+  "model": "qwen2.5:14b",
+  "seed": 1049
+ }
+}

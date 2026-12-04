@@ -1,0 +1,845 @@
+{
+ "title": "VPN and Zero-Trust Access License Cost by Headcount Growth",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B14",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B15",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B16",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B17",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B18",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B19",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B20",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B21",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B22",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B23",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B24",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B25",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B26",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B27",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B28",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B29",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B30",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B31",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B32",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B33",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B34",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B35",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B36",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B37",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B38",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B39",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B40",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B41",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B42",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B43",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B44",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B45",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B46",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B47",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B48",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B49",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B50",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B51",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B52",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B53",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B54",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B55",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B56",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B57",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B58",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B59",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B60",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B61",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B62",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B63",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B64",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B65",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B66",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B67",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B68",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B69",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B70",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B71",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B72",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B73",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B74",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B75",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B76",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B77",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B78",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B79",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "B80",
+     "type": "number",
+     "value": "value"
+    }
+   ]
+  },
+  {
+   "name": "Calculation",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Year"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Initial Headcount"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Headcount Growth Rate"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total Headcount"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "VPN License Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Zero-Trust Access License Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Total License Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "number",
+     "value": "value"
+    },
+    {
+     "ref": "A3",
+     "type": "number",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "A4",
+     "type": "number",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "A5",
+     "type": "number",
+     "value": "=A4+1"
+    },
+    {
+     "ref": "A6",
+     "type": "number",
+     "value": "=A5+1"
+    },
+    {
+     "ref": "A7",
+     "type": "number",
+     "value": "=A6+1"
+    },
+    {
+     "ref": "A8",
+     "type": "number",
+     "value": "=A7+1"
+    },
+    {
+     "ref": "A9",
+     "type": "number",
+     "value": "=A8+1"
+    },
+    {
+     "ref": "A10",
+     "type": "number",
+     "value": "=A9+1"
+    },
+    {
+     "ref": "A11",
+     "type": "number",
+     "value": "=A10+1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "Inputs!$B$3"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=B2*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B3*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B4*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B5*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=B6*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "=B7*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "=B8*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "=B9*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "=B10*(1+Inputs!$B$4)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "Inputs!$B$4"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C10",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "Inputs!$B$3"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=B3"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=B4"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=B5"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=B6"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=B7"
+    },
+    {
+     "ref": "D8",
+     "type": "number",
+     "value": "=B8"
+    },
+    {
+     "ref": "D9",
+     "type": "number",
+     "value": "=B9"
+    },
+    {
+     "ref": "D10",
+     "type": "number",
+     "value": "=B10"
+    },
+    {
+     "ref": "D11",
+     "type": "number",
+     "value": "=B11"
+    },
+    {
+     "ref": "E2",
+     "type": "number",
+     "value": "=D2*Inputs!$B$5"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=D3*Inputs!$B$5"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=D4*Inputs!$B$5"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=D5*Inputs!$B$5"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=D6*Inputs!$B$5"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=D7*Inputs!$B$5"
+    },
+    {
+     "ref": "E8",
+     "type": "number",
+     "value": "=D8*Inputs!$B$5"
+    },
+    {
+     "ref": "E9",
+     "type": "number",
+     "value": "=D9*Inputs!$B$5"
+    },
+    {
+     "ref": "E10",
+     "type": "number",
+     "value": "=D10*Inputs!$B$5"
+    },
+    {
+     "ref": "E11",
+     "type": "number",
+     "value": "=D11*Inputs!$B$5"
+    },
+    {
+     "ref": "F2",
+     "type": "number",
+     "value": "=D2*Inputs!$B$6"
+    },
+    {
+     "ref": "F3",
+     "type": "number",
+     "value": "=D3*Inputs!$B$6"
+    },
+    {
+     "ref": "F4",
+     "type": "number",
+     "value": "=D4*Inputs!$B$6"
+    },
+    {
+     "ref": "F5",
+     "type": "number",
+     "value": "=D5*Inputs!$B$6"
+    },
+    {
+     "ref": "F6",
+     "type": "number",
+     "value": "=D6*Inputs!$B$6"
+    },
+    {
+     "ref": "F7",
+     "type": "number",
+     "value": "=D7*Inputs!$B$6"
+    },
+    {
+     "ref": "F8",
+     "type": "number",
+     "value": "=D8*Inputs!$B$6"
+    },
+    {
+     "ref": "F9",
+     "type": "number",
+     "value": "=D9*Inputs!$B$6"
+    },
+    {
+     "ref": "F10",
+     "type": "number",
+     "value": "=D10*Inputs!$B$6"
+    },
+    {
+     "ref": "F11",
+     "type": "number",
+     "value": "=D11*Inputs!$B$6"
+    },
+    {
+     "ref": "G2",
+     "type": "number",
+     "value": "=E2+F2"
+    },
+    {
+     "ref": "G3",
+     "type": "number",
+     "value": "=E3+F3"
+    },
+    {
+     "ref": "G4",
+     "type": "number",
+     "value": "=E4+F4"
+    },
+    {
+     "ref": "G5",
+     "type": "number",
+     "value": "=E5+F5"
+    },
+    {
+     "ref": "G6",
+     "type": "number",
+     "value": "=E6+F6"
+    },
+    {
+     "ref": "G7",
+     "type": "number",
+     "value": "=E7+F7"
+    },
+    {
+     "ref": "G8",
+     "type": "number",
+     "value": "=E8+F8"
+    },
+    {
+     "ref": "G9",
+     "type": "number",
+     "value": "=E9+F9"
+    },
+    {
+     "ref": "G10",
+     "type": "number",
+     "value": "=E10+F10"
+    },
+    {
+     "ref": "G11",
+     "type": "number",
+     "value": "=E11+F11"
+    },
+    {
+     "ref": "H2",
+     "type": "number",
+     "value": "=SUM(E2:E11)"
+    },
+    {
+     "ref": "H3",
+     "type": "number",
+     "value": "=SUM(F2:F11)"
+    },
+    {
+     "ref": "H4",
+     "type": "number",
+     "value": "=SUM(G2:G11)"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Total Annual License Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Total Annual VPN License Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Total Annual Zero-Trust Access License Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": "=Calculation!H4"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "=Calculation!H2"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Calculation!H3"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "VPN and zero-trust access licence cost by headcount growth",
+  "model": "qwen2.5:14b",
+  "seed": 1011
+ }
+}

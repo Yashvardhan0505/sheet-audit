@@ -1,0 +1,350 @@
+{
+ "title": "Engineering Hotfix Release Tracker",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Hotfix Rate (hours/fix)"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "How many hours it takes to release one hotfix"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Hourly Rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "50"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Month Growth Rate"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "0.02"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Initial Hotfix Count"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "50"
+    }
+   ]
+  },
+  {
+   "name": "Hotfixes",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Hotfix Release Tracker"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Hotfix Count"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Engineering Hours"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!B5"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!B2*B3"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!B3*C3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=B3*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!B2*B4"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!B3*C4"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=B4*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!B2*B5"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=Inputs!B3*C5"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=B5*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=Inputs!B2*B6"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=Inputs!B3*C6"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=B6*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=Inputs!B2*B7"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=Inputs!B3*C7"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": "=B7*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C8",
+     "type": "number",
+     "value": "=Inputs!B2*B8"
+    },
+    {
+     "ref": "D8",
+     "type": "number",
+     "value": "=Inputs!B3*C8"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Jul"
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": "=B8*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C9",
+     "type": "number",
+     "value": "=Inputs!B2*B9"
+    },
+    {
+     "ref": "D9",
+     "type": "number",
+     "value": "=Inputs!B3*C9"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Aug"
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": "=B9*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C10",
+     "type": "number",
+     "value": "=Inputs!B2*B10"
+    },
+    {
+     "ref": "D10",
+     "type": "number",
+     "value": "=Inputs!B3*C10"
+    },
+    {
+     "ref": "A11",
+     "type": "text",
+     "value": "Sep"
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": "=B10*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C11",
+     "type": "number",
+     "value": "=Inputs!B2*B11"
+    },
+    {
+     "ref": "D11",
+     "type": "number",
+     "value": "=Inputs!B3*C11"
+    },
+    {
+     "ref": "A12",
+     "type": "text",
+     "value": "Oct"
+    },
+    {
+     "ref": "B12",
+     "type": "number",
+     "value": "=B11*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C12",
+     "type": "number",
+     "value": "=Inputs!B2*B12"
+    },
+    {
+     "ref": "D12",
+     "type": "number",
+     "value": "=Inputs!B3*C12"
+    },
+    {
+     "ref": "A13",
+     "type": "text",
+     "value": "Nov"
+    },
+    {
+     "ref": "B13",
+     "type": "number",
+     "value": "=B12*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C13",
+     "type": "number",
+     "value": "=Inputs!B2*B13"
+    },
+    {
+     "ref": "D13",
+     "type": "number",
+     "value": "=Inputs!B3*C13"
+    },
+    {
+     "ref": "A14",
+     "type": "text",
+     "value": "Dec"
+    },
+    {
+     "ref": "B14",
+     "type": "number",
+     "value": "=B13*(1+Inputs!B4)"
+    },
+    {
+     "ref": "C14",
+     "type": "number",
+     "value": "=Inputs!B2*B14"
+    },
+    {
+     "ref": "D14",
+     "type": "number",
+     "value": "=Inputs!B3*C14"
+    },
+    {
+     "ref": "A16",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B16",
+     "type": "formula",
+     "value": "=SUM(B3:B14)"
+    },
+    {
+     "ref": "C16",
+     "type": "formula",
+     "value": "=SUM(C3:C14)"
+    },
+    {
+     "ref": "D16",
+     "type": "formula",
+     "value": "=SUM(D3:D14)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "release hotfix count and engineering hours by month",
+  "model": "qwen2.5:14b",
+  "seed": 1044
+ }
+}

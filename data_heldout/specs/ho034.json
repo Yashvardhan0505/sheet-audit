@@ -1,0 +1,150 @@
+{
+ "title": "Chaos Engineering Experiment Schedule with Engineer Hours",
+ "sheets": [
+  {
+   "name": "Experiment Schedule",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Experiment"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Start Date"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "End Date"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Total Hours"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Experiment 1"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "2023-10-01"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "2023-10-07"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=(C2-B2)*24*0.8"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=$D$2*Inputs!$B$3"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Experiment 2"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "2023-10-08"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "2023-10-14"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=(C3-B3)*24*0.8"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=$D$3*Inputs!$B$3"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Experiment 3"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "2023-10-15"
+    },
+    {
+     "ref": "C4",
+     "type": "text",
+     "value": "2023-10-21"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=(C4-B4)*24*0.8"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=$D$4*Inputs!$B$3"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=SUM(E2:E4)"
+    }
+   ]
+  },
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rate"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Price"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "One engineer's hourly rate"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "150"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "chaos engineering experiment schedule with engineer hours",
+  "model": "qwen2.5:14b",
+  "seed": 1034
+ }
+}

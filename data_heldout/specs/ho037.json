@@ -1,0 +1,815 @@
+{
+ "title": "Batch Job Runtime and Compute Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Rates and Assumptions"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B8",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B9",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B10",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B11",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Compute Cost per Hour"
+    },
+    {
+     "ref": "C3",
+     "type": "text",
+     "value": "Daily Job Runtime"
+    },
+    {
+     "ref": "C4",
+     "type": "text",
+     "value": "Job Frequency per Day"
+    },
+    {
+     "ref": "C5",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "C6",
+     "type": "text",
+     "value": "Compute Efficiency Improvement Rate"
+    },
+    {
+     "ref": "C7",
+     "type": "text",
+     "value": "Job Count Growth Rate"
+    },
+    {
+     "ref": "C8",
+     "type": "text",
+     "value": "Daily Job Cost"
+    },
+    {
+     "ref": "C9",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "C10",
+     "type": "text",
+     "value": "Number of Jobs"
+    },
+    {
+     "ref": "C11",
+     "type": "text",
+     "value": "Job Runtime (Hours)"
+    }
+   ]
+  },
+  {
+   "name": "Runtime",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Batch Job Runtime and Compute Cost"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Number of Jobs"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Job Runtime (Hours)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Daily Job Runtime"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Job Frequency per Day"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Daily Job Cost"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "I1",
+     "type": "text",
+     "value": "Monthly Growth Rate"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "B3",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "B4",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "B5",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "B6",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "B7",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=Inputs!$B$10*(1+Inputs!$B$7)^0"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=Inputs!$B$10*(1+Inputs!$B$7)^1"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=Inputs!$B$10*(1+Inputs!$B$7)^2"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=Inputs!$B$10*(1+Inputs!$B$7)^3"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=Inputs!$B$10*(1+Inputs!$B$7)^4"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=Inputs!$B$10*(1+Inputs!$B$7)^5"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=Inputs!$B$11"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=Inputs!$B$11*(1-Inputs!$B$6)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=Inputs!$B$11*(1-Inputs!$B$6)^2"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=Inputs!$B$11*(1-Inputs!$B$6)^3"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=Inputs!$B$11*(1-Inputs!$B$6)^4"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=Inputs!$B$11*(1-Inputs!$B$6)^5"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=Inputs!$B$4"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5"
+    },
+    {
+     "ref": "I2",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "I3",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "I4",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "I5",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "I6",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    },
+    {
+     "ref": "I7",
+     "type": "formula",
+     "value": "=Inputs!$B$5"
+    }
+   ]
+  },
+  {
+   "name": "Summary",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Summary of Monthly Costs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Jan"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Feb"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Mar"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Apr"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "May"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Jun"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Number of Jobs"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Job Runtime (Hours)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Daily Job Runtime"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Job Frequency per Day"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Daily Job Cost"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "Total Monthly Cost"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Average Monthly Cost"
+    },
+    {
+     "ref": "A9",
+     "type": "text",
+     "value": "Max Monthly Cost"
+    },
+    {
+     "ref": "A10",
+     "type": "text",
+     "value": "Min Monthly Cost"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=SUM(Runtime!C2:C7)"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=SUM(Runtime!D2:D7)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=SUM(Runtime!E2:E7)"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=SUM(Runtime!F2:F7)"
+    },
+    {
+     "ref": "B6",
+     "type": "formula",
+     "value": "=SUM(Runtime!G2:G7)"
+    },
+    {
+     "ref": "B7",
+     "type": "formula",
+     "value": "=SUM(Runtime!H2:H7)"
+    },
+    {
+     "ref": "B8",
+     "type": "formula",
+     "value": "=AVERAGE(B7:G7)"
+    },
+    {
+     "ref": "B9",
+     "type": "formula",
+     "value": "=MAX(B7:G7)"
+    },
+    {
+     "ref": "B10",
+     "type": "formula",
+     "value": "=MIN(B7:G7)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=SUM(Runtime!C2:C7)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=SUM(Runtime!D2:D7)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=SUM(Runtime!E2:E7)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=SUM(Runtime!F2:F7)"
+    },
+    {
+     "ref": "C6",
+     "type": "formula",
+     "value": "=SUM(Runtime!G2:G7)"
+    },
+    {
+     "ref": "C7",
+     "type": "formula",
+     "value": "=SUM(Runtime!H2:H7)"
+    },
+    {
+     "ref": "C8",
+     "type": "formula",
+     "value": "=AVERAGE(C7:G7)"
+    },
+    {
+     "ref": "C9",
+     "type": "formula",
+     "value": "=MAX(C7:G7)"
+    },
+    {
+     "ref": "C10",
+     "type": "formula",
+     "value": "=MIN(C7:G7)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=SUM(Runtime!C2:C7)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=SUM(Runtime!D2:D7)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=SUM(Runtime!E2:E7)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=SUM(Runtime!F2:F7)"
+    },
+    {
+     "ref": "D6",
+     "type": "formula",
+     "value": "=SUM(Runtime!G2:G7)"
+    },
+    {
+     "ref": "D7",
+     "type": "formula",
+     "value": "=SUM(Runtime!H2:H7)"
+    },
+    {
+     "ref": "D8",
+     "type": "formula",
+     "value": "=AVERAGE(D7:G7)"
+    },
+    {
+     "ref": "D9",
+     "type": "formula",
+     "value": "=MAX(D7:G7)"
+    },
+    {
+     "ref": "D10",
+     "type": "formula",
+     "value": "=MIN(D7:G7)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=SUM(Runtime!C2:C7)"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=SUM(Runtime!D2:D7)"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=SUM(Runtime!E2:E7)"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=SUM(Runtime!F2:F7)"
+    },
+    {
+     "ref": "E6",
+     "type": "formula",
+     "value": "=SUM(Runtime!G2:G7)"
+    },
+    {
+     "ref": "E7",
+     "type": "formula",
+     "value": "=SUM(Runtime!H2:H7)"
+    },
+    {
+     "ref": "E8",
+     "type": "formula",
+     "value": "=AVERAGE(E7:G7)"
+    },
+    {
+     "ref": "E9",
+     "type": "formula",
+     "value": "=MAX(E7:G7)"
+    },
+    {
+     "ref": "E10",
+     "type": "formula",
+     "value": "=MIN(E7:G7)"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=SUM(Runtime!C2:C7)"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=SUM(Runtime!D2:D7)"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=SUM(Runtime!E2:E7)"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=SUM(Runtime!F2:F7)"
+    },
+    {
+     "ref": "F6",
+     "type": "formula",
+     "value": "=SUM(Runtime!G2:G7)"
+    },
+    {
+     "ref": "F7",
+     "type": "formula",
+     "value": "=SUM(Runtime!H2:H7)"
+    },
+    {
+     "ref": "F8",
+     "type": "formula",
+     "value": "=AVERAGE(F7:G7)"
+    },
+    {
+     "ref": "F9",
+     "type": "formula",
+     "value": "=MAX(F7:G7)"
+    },
+    {
+     "ref": "F10",
+     "type": "formula",
+     "value": "=MIN(F7:G7)"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=SUM(Runtime!C2:C7)"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=SUM(Runtime!D2:D7)"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=SUM(Runtime!E2:E7)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=SUM(Runtime!F2:F7)"
+    },
+    {
+     "ref": "G6",
+     "type": "formula",
+     "value": "=SUM(Runtime!G2:G7)"
+    },
+    {
+     "ref": "G7",
+     "type": "formula",
+     "value": "=SUM(Runtime!H2:H7)"
+    },
+    {
+     "ref": "G8",
+     "type": "formula",
+     "value": "=AVERAGE(G7)"
+    },
+    {
+     "ref": "G9",
+     "type": "formula",
+     "value": "=MAX(G7)"
+    },
+    {
+     "ref": "G10",
+     "type": "formula",
+     "value": "=MIN(G7)"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=SUM(B2:G2)"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=SUM(B3:G3)"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=SUM(B4:G4)"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=SUM(B5:G5)"
+    },
+    {
+     "ref": "H6",
+     "type": "formula",
+     "value": "=SUM(B6:G6)"
+    },
+    {
+     "ref": "H7",
+     "type": "formula",
+     "value": "=SUM(B7:G7)"
+    },
+    {
+     "ref": "H8",
+     "type": "formula",
+     "value": "=AVERAGE(H7)"
+    },
+    {
+     "ref": "H9",
+     "type": "formula",
+     "value": "=MAX(H7)"
+    },
+    {
+     "ref": "H10",
+     "type": "formula",
+     "value": "=MIN(H7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "batch job runtime and compute cost by nightly pipeline",
+  "model": "qwen2.5:14b",
+  "seed": 1037
+ }
+}

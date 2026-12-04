@@ -1,0 +1,250 @@
+{
+ "title": "Hackathon Budget",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Inputs"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Cost per Team"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Prize"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "That would vary based on the prize tier, but let's say $150 for 1st place, $100 for 2nd place, and $50 for 3rd place"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Venue Cost per Team"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "We can assume $50 for a space and split it among teams"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Food Cost per Person"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "While it may vary, let's say an average of $20 per person for meals"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "Number of Teams"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "To illustrate, let's assume there are 5 teams"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "People per Team"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "On average, each team has 4 people"
+    }
+   ]
+  },
+  {
+   "name": "Budget",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Hackathon Budget"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Team"
+    },
+    {
+     "ref": "B2",
+     "type": "text",
+     "value": "Prize"
+    },
+    {
+     "ref": "C2",
+     "type": "text",
+     "value": "Venue Cost"
+    },
+    {
+     "ref": "D2",
+     "type": "text",
+     "value": "Food Cost"
+    },
+    {
+     "ref": "E2",
+     "type": "text",
+     "value": "Total Cost per Team"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "1"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "=Inputs!B5 * Inputs!B7"
+    },
+    {
+     "ref": "E3",
+     "type": "number",
+     "value": "=SUM(B3:D3)"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "2"
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C4",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D4",
+     "type": "number",
+     "value": "=Inputs!B5 * Inputs!B7"
+    },
+    {
+     "ref": "E4",
+     "type": "number",
+     "value": "=SUM(B4:D4)"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "3"
+    },
+    {
+     "ref": "B5",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C5",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D5",
+     "type": "number",
+     "value": "=Inputs!B5 * Inputs!B7"
+    },
+    {
+     "ref": "E5",
+     "type": "number",
+     "value": "=SUM(B5:D5)"
+    },
+    {
+     "ref": "A6",
+     "type": "text",
+     "value": "4"
+    },
+    {
+     "ref": "B6",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C6",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D6",
+     "type": "number",
+     "value": "=Inputs!B5 * Inputs!B7"
+    },
+    {
+     "ref": "E6",
+     "type": "number",
+     "value": "=SUM(B6:D6)"
+    },
+    {
+     "ref": "A7",
+     "type": "text",
+     "value": "5"
+    },
+    {
+     "ref": "B7",
+     "type": "number",
+     "value": "=Inputs!B3"
+    },
+    {
+     "ref": "C7",
+     "type": "number",
+     "value": "=Inputs!B4"
+    },
+    {
+     "ref": "D7",
+     "type": "number",
+     "value": "=Inputs!B5 * Inputs!B7"
+    },
+    {
+     "ref": "E7",
+     "type": "number",
+     "value": "=SUM(B7:D7)"
+    },
+    {
+     "ref": "A8",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "E8",
+     "type": "number",
+     "value": "=SUM(E3:E7)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "hackathon budget with prizes, food and venue per team",
+  "model": "qwen2.5:14b",
+  "seed": 1047
+ }
+}

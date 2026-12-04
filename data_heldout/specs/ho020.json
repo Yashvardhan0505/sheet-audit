@@ -1,0 +1,265 @@
+{
+ "title": "Engineering Escalation Tickets Tracking",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Escalation Rate"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Growth Rate"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Support Cost per Ticket"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Engineering Cost per Ticket"
+    },
+    {
+     "ref": "B1",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    }
+   ]
+  },
+  {
+   "name": "Escalations",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Product Area"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "February"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "March"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Product A"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Product B"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Product C"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B4",
+     "type": "number",
+     "value": ""
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=SUM(B2:B4)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=SUM(C2:C4)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=C2*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=C3*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=C4*(1+Inputs!$B$2)"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=SUM(D2:D4)"
+    }
+   ]
+  },
+  {
+   "name": "Costs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Product Area"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Escalation Tickets"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Support Cost"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Engineering Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "Product A"
+    },
+    {
+     "ref": "A3",
+     "type": "text",
+     "value": "Product B"
+    },
+    {
+     "ref": "A4",
+     "type": "text",
+     "value": "Product C"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "B2",
+     "type": "formula",
+     "value": "=Escalations!B2"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=Escalations!B3"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=Escalations!B4"
+    },
+    {
+     "ref": "B5",
+     "type": "formula",
+     "value": "=SUM(B2:B4)"
+    },
+    {
+     "ref": "C2",
+     "type": "formula",
+     "value": "=B2*Inputs!$B$3"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=B3*Inputs!$B$3"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=B4*Inputs!$B$3"
+    },
+    {
+     "ref": "C5",
+     "type": "formula",
+     "value": "=SUM(C2:C4)"
+    },
+    {
+     "ref": "D2",
+     "type": "formula",
+     "value": "=B2*Inputs!$B$4"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=B3*Inputs!$B$4"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=B4*Inputs!$B$4"
+    },
+    {
+     "ref": "D5",
+     "type": "formula",
+     "value": "=SUM(D2:D4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "support ticket escalations to engineering by product area per month",
+  "model": "qwen2.5:14b",
+  "seed": 1020
+ }
+}

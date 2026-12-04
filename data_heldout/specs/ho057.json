@@ -1,0 +1,255 @@
+{
+ "title": "Observability Data Ingestion Cost Spreadsheet",
+ "sheets": [
+  {
+   "name": "Inputs",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Assumptions"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Cost Per GB"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Cost Per 1M Metrics"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Cost Per 1M Traces"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "B3",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "C3",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "D3",
+     "type": "number",
+     "value": "PeopleSoft"
+    }
+   ]
+  },
+  {
+   "name": "Data Volume",
+   "cells": [
+    {
+     "ref": "A1",
+     "type": "text",
+     "value": "Month"
+    },
+    {
+     "ref": "B1",
+     "type": "text",
+     "value": "Log Volume (GB)"
+    },
+    {
+     "ref": "C1",
+     "type": "text",
+     "value": "Metric Volume (1M)"
+    },
+    {
+     "ref": "D1",
+     "type": "text",
+     "value": "Trace Volume (1M)"
+    },
+    {
+     "ref": "E1",
+     "type": "text",
+     "value": "Log Cost"
+    },
+    {
+     "ref": "F1",
+     "type": "text",
+     "value": "Metric Cost"
+    },
+    {
+     "ref": "G1",
+     "type": "text",
+     "value": "Trace Cost"
+    },
+    {
+     "ref": "H1",
+     "type": "text",
+     "value": "Total Cost"
+    },
+    {
+     "ref": "A2",
+     "type": "text",
+     "value": "January"
+    },
+    {
+     "ref": "A3",
+     "type": "formula",
+     "value": "=A2+1"
+    },
+    {
+     "ref": "A4",
+     "type": "formula",
+     "value": "=A3+1"
+    },
+    {
+     "ref": "B2",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "B3",
+     "type": "formula",
+     "value": "=B2*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "B4",
+     "type": "formula",
+     "value": "=B3*(1+$Inputs!B3)"
+    },
+    {
+     "ref": "C2",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "C3",
+     "type": "formula",
+     "value": "=C2*(1+$Inputs!C3)"
+    },
+    {
+     "ref": "C4",
+     "type": "formula",
+     "value": "=C3*(1+$Inputs!C3)"
+    },
+    {
+     "ref": "D2",
+     "type": "number",
+     "value": "PeopleSoft"
+    },
+    {
+     "ref": "D3",
+     "type": "formula",
+     "value": "=D2*(1+$Inputs!D3)"
+    },
+    {
+     "ref": "D4",
+     "type": "formula",
+     "value": "=D3*(1+$Inputs!D3)"
+    },
+    {
+     "ref": "E2",
+     "type": "formula",
+     "value": "=$B2*$Inputs!$B$2"
+    },
+    {
+     "ref": "F2",
+     "type": "formula",
+     "value": "=$C2*$Inputs!$C$2"
+    },
+    {
+     "ref": "G2",
+     "type": "formula",
+     "value": "=$D2*$Inputs!$D$2"
+    },
+    {
+     "ref": "H2",
+     "type": "formula",
+     "value": "=$E2+$F2+$G2"
+    },
+    {
+     "ref": "E3",
+     "type": "formula",
+     "value": "=E2"
+    },
+    {
+     "ref": "F3",
+     "type": "formula",
+     "value": "=F2"
+    },
+    {
+     "ref": "G3",
+     "type": "formula",
+     "value": "=G2"
+    },
+    {
+     "ref": "H3",
+     "type": "formula",
+     "value": "=H2"
+    },
+    {
+     "ref": "E4",
+     "type": "formula",
+     "value": "=E3"
+    },
+    {
+     "ref": "F4",
+     "type": "formula",
+     "value": "=F3"
+    },
+    {
+     "ref": "G4",
+     "type": "formula",
+     "value": "=G3"
+    },
+    {
+     "ref": "H4",
+     "type": "formula",
+     "value": "=H3"
+    },
+    {
+     "ref": "A5",
+     "type": "text",
+     "value": "Total"
+    },
+    {
+     "ref": "E5",
+     "type": "formula",
+     "value": "=SUM(E2:E4)"
+    },
+    {
+     "ref": "F5",
+     "type": "formula",
+     "value": "=SUM(F2:F4)"
+    },
+    {
+     "ref": "G5",
+     "type": "formula",
+     "value": "=SUM(G2:G4)"
+    },
+    {
+     "ref": "H5",
+     "type": "formula",
+     "value": "=SUM(H2:H4)"
+    }
+   ]
+  }
+ ],
+ "_meta": {
+  "topic": "observability data ingestion cost by log, metric and trace volume",
+  "model": "qwen2.5:14b",
+  "seed": 1057
+ }
+}
