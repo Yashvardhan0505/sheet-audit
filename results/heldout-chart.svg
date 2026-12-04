@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" role="img" aria-labelledby="t d" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">Catch rate vs precision on the held-out set</title>
+<desc id="d">Rules: 64% caught, 79% precision. Hybrid with a 14B judge: 56% caught, 89% precision. Union of rules and 7B: 68% caught, 73% precision. AI alone, 7B: 23% caught, 15% precision. Bars are 95% intervals.</desc>
+<style>
+.bg{fill:#ffffff}.tx{fill:#191919}.t2{fill:#666666}.grid{stroke:#e5e5e5;stroke-width:1}.ax{stroke:#bdbdbd;stroke-width:1}
+.ci{stroke:#257de0;stroke-width:2;stroke-linecap:round;opacity:.45}.pt{fill:#257de0;stroke:#ffffff;stroke-width:2}
+@media (prefers-color-scheme: dark){.bg{fill:#191919}.tx{fill:#efefef}.t2{fill:#9c9c9c}.grid{stroke:#333333}.ax{stroke:#555555}
+.ci{stroke:#338ced}.pt{fill:#338ced;stroke:#191919}}
+</style>
+<rect class="bg" width="720" height="460" rx="8"/>
+<text class="tx" x="72" y="26" font-size="16" font-weight="600">Held-out set: what each reviewer catches vs how often it is right</text>
+<text class="t2" x="72" y="44" font-size="12">200 planted errors in 19 unseen AI-generated workbooks · precision from hand labels · bars are 95% intervals</text>
+<line class="grid" x1="72" x2="696" y1="396" y2="396"/>
+<text class="t2" x="64" y="400" font-size="11" text-anchor="end">0%</text>
+<text class="t2" x="72" y="414" font-size="11" text-anchor="middle">0%</text>
+<line class="grid" x1="72" x2="696" y1="311.0" y2="311.0"/>
+<text class="t2" x="64" y="315.0" font-size="11" text-anchor="end">25%</text>
+<text class="t2" x="228.0" y="414" font-size="11" text-anchor="middle">25%</text>
+<line class="grid" x1="72" x2="696" y1="226.0" y2="226.0"/>
+<text class="t2" x="64" y="230.0" font-size="11" text-anchor="end">50%</text>
+<text class="t2" x="384.0" y="414" font-size="11" text-anchor="middle">50%</text>
+<line class="grid" x1="72" x2="696" y1="141.0" y2="141.0"/>
+<text class="t2" x="64" y="145.0" font-size="11" text-anchor="end">75%</text>
+<text class="t2" x="540.0" y="414" font-size="11" text-anchor="middle">75%</text>
+<line class="grid" x1="72" x2="696" y1="56" y2="56"/>
+<text class="t2" x="64" y="60" font-size="11" text-anchor="end">100%</text>
+<text class="t2" x="696" y="414" font-size="11" text-anchor="middle">100%</text>
+<line class="ax" x1="72" x2="696" y1="396" y2="396"/>
+<text class="tx" x="384.0" y="442" font-size="12" text-anchor="middle">Planted errors caught (recall)</text>
+<text class="tx" transform="translate(18,226.0) rotate(-90)" font-size="12" text-anchor="middle">Precision on untouched workbooks</text>
+<line class="ci" x1="408.96000000000004" x2="527.52" y1="127.39999999999999" y2="127.39999999999999"/>
+<line class="ci" x1="471.36" x2="471.36" y1="161.40000000000003" y2="103.6"/>
+<line class="ci" x1="377.76" x2="471.36" y1="93.4" y2="93.4"/>
+<line class="ci" x1="421.44000000000005" x2="421.44000000000005" y1="123.99999999999999" y2="76.40000000000002"/>
+<line class="ci" x1="433.91999999999996" x2="552.48" y1="147.8" y2="147.8"/>
+<line class="ci" x1="496.32000000000005" x2="496.32000000000005" y1="178.39999999999998" y2="120.59999999999998"/>
+<line class="ci" x1="140.64" x2="296.64" y1="345.0" y2="345.0"/>
+<line class="ci" x1="215.52" x2="215.52" y1="379.0" y2="273.6"/>
+<circle class="pt" cx="471.36" cy="127.39999999999999" r="6"><title>Rules: 64% caught (54–73%), precision 79% (69–86%)</title></circle>
+<circle class="pt" cx="421.44000000000005" cy="93.4" r="6"><title>Hybrid (14B judge): 56% caught (49–64%), precision 89% (80–94%)</title></circle>
+<circle class="pt" cx="496.32000000000005" cy="147.8" r="6"><title>Union (rules + 7B): 68% caught (58–77%), precision 73% (64–81%)</title></circle>
+<circle class="pt" cx="215.52" cy="345.0" r="6"><title>AI alone (7B): 23% caught (11–36%), precision 15% (5–36%)</title></circle>
+<text class="tx" x="369.76" y="91.4" font-size="12" font-weight="600" text-anchor="end">Hybrid (14B judge)</text>
+<text class="t2" x="369.76" y="105.4" font-size="11" text-anchor="end">56% caught · 89% right</text>
+<text class="tx" x="535.52" y="125.39999999999999" font-size="12" font-weight="600" text-anchor="start">Rules</text>
+<text class="t2" x="535.52" y="139.39999999999998" font-size="11" text-anchor="start">64% caught · 79% right</text>
+<text class="tx" x="496.32000000000005" y="194.39999999999998" font-size="12" font-weight="600" text-anchor="middle">Union (rules + 7B)</text>
+<text class="t2" x="496.32000000000005" y="208.39999999999998" font-size="11" text-anchor="middle">68% caught · 73% right</text>
+<text class="tx" x="304.64" y="343.0" font-size="12" font-weight="600" text-anchor="start">AI alone (7B)</text>
+<text class="t2" x="304.64" y="357.0" font-size="11" text-anchor="start">23% caught · 15% right</text>
+</svg>

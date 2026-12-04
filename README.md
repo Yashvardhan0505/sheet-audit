@@ -6,8 +6,33 @@ When an AI model builds a spreadsheet, what goes wrong, and what catches it best
 a rules-based checker, an AI reviewer, or both together?
 
 This repo builds a test set of AI-generated engineering spreadsheets, plants
-known errors in them, and (in later stages) measures how many each reviewer
-catches.
+known errors in them, and measures how many errors each reviewer catches and how
+often its flags are right.
+
+## Results (held-out set)
+
+These are 19 workbooks the code never saw, with 200 planted errors. The models
+are local and free (qwen2.5 7B and 14B). Each figure has a 95% interval. The full
+write-up is [results/heldout-v3.0.0.md](results/heldout-v3.0.0.md).
+
+| Reviewer | Caught | Precision (hand labels) |
+|---|---|---|
+| rules | 64% (54–73%) | 79% (69–86%) |
+| **hybrid**: rules, with a 14B model judging the uncertain findings | 56% (49–64%) | **89% (80–94%)** |
+| union: rules plus 7B findings | **68% (58–77%)** | 73% (64–81%) |
+| AI alone (7B) | 23% (11–36%) | 15% (5–36%) |
+
+![Catch rate vs precision for each reviewer](results/heldout-chart.svg)
+
+- **Rules beat a local model by 40 points** (paired, −51 to −28 for the model).
+  They catch the same share as on the development set, so they generalise.
+- **The hybrid trades 7 points of recall for 10 points of precision.** It drops
+  11 false alarms and 3 real mistakes.
+- **13 of 19 workbooks are silently wrong.** Every formula computes, but the
+  numbers are wrong: empty inputs, a missing bracket, the wrong input in a
+  consistent column.
+- Precision rests on the author's labels. A blind second pass for Cohen's
+  kappa is pending ([protocol](results/heldout-protocol.md)).
 
 ## Status
 
@@ -16,7 +41,7 @@ catches.
 | 1 | Generate spreadsheets, plant errors with ground truth | **done** |
 | 2 | Rules-based checker and scoring | **done**; first real numbers in [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md) |
 | 3 | AI reviewer, hybrid reviewer, hand labels | **done** on the development set: [results](results/dev-set-v2.0.0.md) |
-| 4 | Held-out evaluation with confidence intervals, write-up | tools ready; protocol fixed in [results/heldout-protocol.md](results/heldout-protocol.md) |
+| 4 | Held-out evaluation with confidence intervals, write-up | **done**: [write-up](results/heldout-v3.0.0.md), following the [protocol](results/heldout-protocol.md); label-agreement pass pending |
 
 ## How it works
 
@@ -90,7 +115,7 @@ is what the AI reviewer (week 3) will be tested on.
 These numbers are optimistic: the same person wrote the fixtures and the
 rules. The real measurement is on the generated corpus.
 
-## Results so far (development set)
+## Development-set results
 
 137 planted errors in 11 AI-generated workbooks; precision from hand labels of
 what each reviewer flags on the untouched workbooks.
@@ -108,7 +133,8 @@ $0). Details and caveats: [results/dev-set-v2.0.0.md](results/dev-set-v2.0.0.md)
 These are **development-set** numbers: the rules were tuned on these
 workbooks, so they are optimistic. The numbers to quote come from a held-out
 set of 80 new topics, scored once with the code frozen beforehand
-([protocol](results/heldout-protocol.md)).
+([protocol](results/heldout-protocol.md)); see [Results](#results-held-out-set) above.
+Dev table with intervals: [results/dev-set-compare.md](results/dev-set-compare.md).
 
 ## Reviewers
 
