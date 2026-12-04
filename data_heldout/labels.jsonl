@@ -1,0 +1,235 @@
+{"file": "ho003.xlsx", "sheet": "Cost Comparison", "cell": "I2", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first row of running total"}
+{"file": "ho003.xlsx", "sheet": "Cost Comparison", "cell": "A5", "label": "mistake", "rule": "ref_to_empty", "note": "year missing in A4 so years restart at 1"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B4", "label": "false_alarm", "rule": "inconsistent_formula", "note": "hotel is nightly rate x nights"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B7", "label": "false_alarm", "rule": "inconsistent_formula", "note": "meals per day x days"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B6", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B7", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B7", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho015.xlsx", "sheet": "Budget", "cell": "B8", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho016.xlsx", "sheet": "ServiceOwnershipMatrix", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "on-call hours column left empty"}
+{"file": "ho016.xlsx", "sheet": "ServiceOwnershipMatrix", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "on-call hours column left empty"}
+{"file": "ho016.xlsx", "sheet": "ServiceOwnershipMatrix", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "on-call hours column left empty"}
+{"file": "ho016.xlsx", "sheet": "ServiceOwnershipMatrix", "cell": "E2", "label": "false_alarm", "rule": "ai", "note": "ai claim wrong"}
+{"file": "ho016.xlsx", "sheet": "ServiceOwnershipMatrix", "cell": "F2", "label": "false_alarm", "rule": "ai", "note": "ai claim wrong"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "A3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Calculations", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs and first month left empty"}
+{"file": "ho017.xlsx", "sheet": "Summary", "cell": "B2", "label": "false_alarm", "rule": "ai", "note": "ai says no change needed"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "january tickets left empty"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "B2", "label": "mistake", "rule": "ref_to_empty", "note": "january tickets left empty"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "january tickets left empty"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "january tickets left empty"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "january tickets left empty"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "january tickets left empty"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C5", "label": "false_alarm", "rule": "ai", "note": "c5 is a normal column total, not self reference"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "D5", "label": "false_alarm", "rule": "ai", "note": "c5 is a normal column total, not self reference"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "B5", "label": "false_alarm", "rule": "ai", "note": "total of its own column is correct"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "C5", "label": "false_alarm", "rule": "ai", "note": "total of its own column is correct"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "D5", "label": "false_alarm", "rule": "ai", "note": "total of its own column is correct"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "B5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho026.xlsx", "sheet": "Metrics", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet completely empty"}
+{"file": "ho028.xlsx", "sheet": "Evaluation", "cell": "B2", "label": "mistake", "rule": "ref_to_empty", "note": "baseline scores left empty"}
+{"file": "ho028.xlsx", "sheet": "Evaluation", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "baseline scores left empty"}
+{"file": "ho028.xlsx", "sheet": "Evaluation", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "baseline scores left empty"}
+{"file": "ho028.xlsx", "sheet": "Evaluation", "cell": "E2", "label": "mistake", "rule": "ref_to_empty", "note": "baseline scores left empty"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "rack power draw left empty"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "D5", "label": "mistake", "rule": "ref_to_empty", "note": "rack power draw left empty"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "rack power draw left empty"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "D5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "F5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho032.xlsx", "sheet": "Power and Cooling Budget", "cell": "B9", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho037.xlsx", "sheet": "Summary", "cell": "F8", "label": "mistake", "rule": "inconsistent_formula", "note": "summary rows use shrinking ranges"}
+{"file": "ho037.xlsx", "sheet": "Summary", "cell": "F9", "label": "mistake", "rule": "inconsistent_formula", "note": "summary rows use shrinking ranges"}
+{"file": "ho037.xlsx", "sheet": "Summary", "cell": "F10", "label": "mistake", "rule": "inconsistent_formula", "note": "summary rows use shrinking ranges"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "F2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "F3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "F4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "F5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "F6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "E7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "F7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "I2", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "I3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "I4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "I5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "I6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "I7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D4", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D5", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D6", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "D7", "label": "mistake", "rule": "ref_to_empty", "note": "input labels in column C, no values anywhere"}
+{"file": "ho037.xlsx", "sheet": "Summary", "cell": "H8", "label": "mistake", "rule": "ai", "note": "H column average/max/min of the total is meaningless"}
+{"file": "ho037.xlsx", "sheet": "Summary", "cell": "H9", "label": "mistake", "rule": "ai", "note": "H column average/max/min of the total is meaningless"}
+{"file": "ho037.xlsx", "sheet": "Summary", "cell": "H10", "label": "mistake", "rule": "ai", "note": "H column average/max/min of the total is meaningless"}
+{"file": "ho064.xlsx", "sheet": "Monthly Storage Cost", "cell": "F3", "label": "false_alarm", "rule": "range_omits_cell", "note": "E is added separately with +E3"}
+{"file": "ho064.xlsx", "sheet": "Monthly Storage Cost", "cell": "F4", "label": "false_alarm", "rule": "range_omits_cell", "note": "E is added separately with +E3"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "D3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E4", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E4", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E5", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E6", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E6", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho065.xlsx", "sheet": "Floor Costs", "cell": "E6", "label": "mistake", "rule": "ref_to_empty", "note": "floors 2-4 rows left empty"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "B2", "label": "mistake", "rule": "inconsistent_formula", "note": "missing brackets ^A2-1 should be ^(A2-1)"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "E2", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first row product is correct"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "A3", "label": "false_alarm", "rule": "inconsistent_formula", "note": "year 2 correct, rows below are the problem"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "E10", "label": "mistake", "rule": "inconsistent_formula", "note": "stray formula breaks the column"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "B2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "B2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "C2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho067.xlsx", "sheet": "Cost Breakdown", "cell": "D2", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho070.xlsx", "sheet": "Cost Comparison", "cell": "B4", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first year formula is correct"}
+{"file": "ho070.xlsx", "sheet": "Cost Comparison", "cell": "D4", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first year formula is correct"}
+{"file": "ho070.xlsx", "sheet": "Cost Comparison", "cell": "E4", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first year formula is correct"}
+{"file": "ho070.xlsx", "sheet": "Cost Comparison", "cell": "A5", "label": "false_alarm", "rule": "hardcoded_number", "note": "typed year labels are fine"}
+{"file": "ho070.xlsx", "sheet": "Cost Comparison", "cell": "A6", "label": "false_alarm", "rule": "hardcoded_number", "note": "typed year labels are fine"}
+{"file": "ho070.xlsx", "sheet": "Cost Comparison", "cell": "A7", "label": "false_alarm", "rule": "hardcoded_number", "note": "typed year labels are fine"}
+{"file": "ho071.xlsx", "sheet": "Revenue", "cell": "D1", "label": "false_alarm", "rule": "inconsistent_formula", "note": "header text written as formula"}
+{"file": "ho071.xlsx", "sheet": "Revenue", "cell": "F1", "label": "false_alarm", "rule": "inconsistent_formula", "note": "header text written as formula"}
+{"file": "ho071.xlsx", "sheet": "Revenue", "cell": "G1", "label": "false_alarm", "rule": "inconsistent_formula", "note": "header text written as formula"}
+{"file": "ho071.xlsx", "sheet": "Revenue", "cell": "B2", "label": "mistake", "rule": "inconsistent_formula", "note": "new subscribers is 1 instead of Inputs B3"}
+{"file": "ho071.xlsx", "sheet": "Revenue", "cell": "C2", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first month churn on initial base is correct"}
+{"file": "ho071.xlsx", "sheet": "Costs", "cell": "D1", "label": "false_alarm", "rule": "inconsistent_formula", "note": "header text written as formula"}
+{"file": "ho071.xlsx", "sheet": "Costs", "cell": "F1", "label": "false_alarm", "rule": "inconsistent_formula", "note": "header text written as formula"}
+{"file": "ho071.xlsx", "sheet": "Costs", "cell": "C2", "label": "mistake", "rule": "inconsistent_formula", "note": "month-1 churn 0 here but -250 on revenue sheet"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "B3", "label": "false_alarm", "rule": "inconsistent_formula", "note": "first row of growth series"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "B4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "B5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "B3", "label": "mistake", "rule": "ref_to_empty", "note": "year missing in A3"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "year missing in A3"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "A4", "label": "mistake", "rule": "ref_to_empty", "note": "year missing in A3"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "C3", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "C4", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho074.xlsx", "sheet": "Cost Per Pass", "cell": "C5", "label": "mistake", "rule": "ref_to_empty", "note": "inputs sheet has labels but no values"}
+{"file": "ho016.xlsx", "sheet": "ServiceOwnershipMatrix", "cell": "D2", "label": "false_alarm", "rule": "ai", "note": "ai claim wrong"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "C2", "label": "false_alarm", "rule": "ai", "note": "no self reference"}
+{"file": "ho020.xlsx", "sheet": "Escalations", "cell": "D2", "label": "false_alarm", "rule": "ai", "note": "no self reference"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "C2", "label": "false_alarm", "rule": "ai", "note": "B2 already is Escalations!B2"}
+{"file": "ho020.xlsx", "sheet": "Costs", "cell": "D2", "label": "false_alarm", "rule": "ai", "note": "B2 already is Escalations!B2"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "C2", "label": "false_alarm", "rule": "ai", "note": "fix only adds *(1+x)^0"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "G2", "label": "false_alarm", "rule": "ai", "note": "fix only adds *(1+x)^0"}
+{"file": "ho037.xlsx", "sheet": "Runtime", "cell": "H2", "label": "false_alarm", "rule": "ai", "note": "fix only adds *(1+x)^0"}
+{"file": "ho071.xlsx", "sheet": "Revenue", "cell": "C2", "label": "false_alarm", "rule": "ai", "note": "minus sign is there"}
