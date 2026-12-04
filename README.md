@@ -268,6 +268,15 @@ skips it, and records every repair under `spec_issues` in
 - Statistics: Wilson at 0/n and n/n, a bootstrap that resamples workbooks and not single
   errors, paired differences, and Cohen's kappa including the undefined case.
 
+## How this was built
+
+- **Me:** I chose the problem and ran every generation and review on my own laptop (an 8 GB GPU,
+  local models only). I hand-labelled every finding the reviewers raised, using suggested answers
+  from an AI assistant and checking each one myself, and I checked the results.
+- **Claude Code** (an AI coding assistant): helped design the evaluation, wrote most of the code
+  and tests, and drafted the write-ups with me.
+- **Commits:** the ones it helped with carry a `Co-Authored-By: Claude` line.
+
 ## Known limitations
 
 - Spreadsheets come from a 14B local model, so they are simpler than
