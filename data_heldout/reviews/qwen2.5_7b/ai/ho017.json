@@ -1,0 +1,37 @@
+{
+ "key": "55f23ce9d64b98d0",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1, but it is =B2*Inputs!B1.",
+    "fix": "Change the formula to =B2*Inputs!$B$1.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "Formula should be =Inputs!$B$2, but it is =Inputs!B2.",
+    "fix": "Change the formula to =Inputs!$B$2.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!B3",
+    "problem": "Formula should be =B2*(1+Inputs!$B$3), but it is =B2*(1+Inputs!B3).",
+    "fix": "Change the formula to =B2*(1+Inputs!$B$3).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!C3",
+    "problem": "Formula should be =B3*Inputs!$B$1, but it is =B3*Inputs!B1.",
+    "fix": "Change the formula to =B3*Inputs!$B$1.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "Formula should be =AVERAGE(Calculations!E:E), but it is =AVERAGE(Calculations!E:E).",
+    "fix": "No change needed, but ensure the formula is correct and complete.",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

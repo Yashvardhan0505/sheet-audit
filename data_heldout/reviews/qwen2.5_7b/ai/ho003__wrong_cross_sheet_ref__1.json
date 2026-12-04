@@ -1,0 +1,25 @@
+{
+ "key": "3a17bae2a22b1f30",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Comparison!A5",
+    "problem": "This cell should not be present. The correct formula should start from A2, incrementing by 1 for each year.",
+    "fix": "Remove this cell and let the formula start from A2: =A2+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!A6",
+    "problem": "This cell should not be present. The correct formula should start from A2, incrementing by 1 for each year.",
+    "fix": "Remove this cell and let the formula start from A2: =A2+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!A7",
+    "problem": "This cell should not be present. The correct formula should start from A2, incrementing by 1 for each year.",
+    "fix": "Remove this cell and let the formula start from A2: =A2+1",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "key": "4d97f54938919c0e",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1, but it is =B2*Inputs!B1. The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "Formula should be =Inputs!$B$2, but it is =Inputs!B2. The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "Formula should be =AVERAGE(Calculations!E:E) to calculate the average, but it is =SUM(Calculations!E:E) to calculate the sum.",
+    "fix": "Change the formula to =AVERAGE(Calculations!E:E)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "Formula should be =MAX(Calculations!E:E) to find the highest cost, but it is =MIN(Calculations!E:E) to find the lowest cost.",
+    "fix": "Change the formula to =MAX(Calculations!E:E)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "Formula should be =MIN(Calculations!E:E) to find the lowest cost, but it is =MAX(Calculations!E:E) to find the highest cost.",
+    "fix": "Change the formula to =MIN(Calculations!E:E)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

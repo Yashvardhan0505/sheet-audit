@@ -1,0 +1,55 @@
+{
+ "key": "9f275f1d0fe98146",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1, but it is =B2*Inputs!B1. The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "Formula should be =Inputs!$B$2, but it is =Inputs!B2. The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E2",
+    "problem": "Formula should be =C2+D2, but it is =C2-D2. There is a sign error.",
+    "fix": "Change the formula to =C2+D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!A3",
+    "problem": "Formula should be =A2+1, but it is =A2+1. This formula is correct, but the cell should be in the 'Month' column, not the 'Send Volume (in 1,000s)' column.",
+    "fix": "Move the formula to Calculations!B3",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Calculations!B3",
+    "problem": "Formula should be =B2*(1+Inputs!$B$3), but it is =B2*(1+Inputs!B3). The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =B2*(1+Inputs!$B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "Formula should be =AVERAGE(Calculations!E:E), but it is =AVERAGE(Calculations!E:E). This formula is correct, but the cell should be in the 'Average Monthly Cost' column, not the 'Summary' column.",
+    "fix": "Move the formula to Summary!B1",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "Formula should be =MAX(Calculations!E:E), but it is =MAX(Calculations!E:E). This formula is correct, but the cell should be in the 'Highest Monthly Cost' column, not the 'Summary' column.",
+    "fix": "Move the formula to Summary!C1",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "Formula should be =MIN(Calculations!E:E), but it is =MIN(Calculations!E:E). This formula is correct, but the cell should be in the 'Lowest Monthly Cost' column, not the 'Summary' column.",
+    "fix": "Move the formula to Summary!D1",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

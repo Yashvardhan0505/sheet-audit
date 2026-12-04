@@ -1,0 +1,73 @@
+{
+ "key": "4893bf19bbc4317d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "The formula should be =B2*Inputs!$B$1, but it is =B2*Inputs!B1. The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "The formula should be =Inputs!$B$2, but it is =Inputs!B2. The dollar sign is missing, which will cause the formula to change when copied to other rows.",
+    "fix": "Change the formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E2",
+    "problem": "The formula should be =C2+D2, but it is =C2+D2. This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!A3",
+    "problem": "The formula should be =A2+1, but it is =A2+1. This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!B3",
+    "problem": "The formula should be =B2*(1+Inputs!$B$1), but it is =B2*(1+Inputs!B5). The reference to B5 is incorrect.",
+    "fix": "Change the formula to =B2*(1+Inputs!$B$1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!C3",
+    "problem": "The formula should be =B3*Inputs!$B$1, but it is =B3*Inputs!$B$1. This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D3",
+    "problem": "The formula should be =Inputs!$B$2, but it is =Inputs!$B$2. This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E3",
+    "problem": "The formula should be =C3+D3, but it is =C3+D3. This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =AVERAGE(Calculations!E:E), but it is =AVERAGE(Calculations!E:E). This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "The formula should be =MAX(Calculations!E:E), but it is =MAX(Calculations!E:E). This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "The formula should be =MIN(Calculations!E:E), but it is =MIN(Calculations!E:E). This is redundant and unnecessary.",
+    "fix": "Remove the formula or ensure it is used elsewhere in the sheet.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

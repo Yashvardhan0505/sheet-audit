@@ -1,0 +1,13 @@
+{
+ "key": "e2cb1c18efef708f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!D6",
+    "problem": "The formula in D6 should reference D5 with an absolute reference to ensure it always points to the subtotal, not the total.",
+    "fix": "=SUM(D2:D4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

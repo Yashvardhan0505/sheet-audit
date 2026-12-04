@@ -1,0 +1,31 @@
+{
+ "key": "9cd11b6eae138d52",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs. It should be =Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0 to correctly calculate the initial number of jobs.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is missing the initial job runtime. It should be =Inputs!$B$11*(1-Inputs!$B$6)^0 to correctly calculate the initial job runtime.",
+    "fix": "=Inputs!$B$11*(1-Inputs!$B$6)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the initial number of jobs. It should be =Inputs!$B$2*Inputs!$B$10*(1+Inputs!$B$7)^0*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5 to correctly calculate the initial daily job cost.",
+    "fix": "=Inputs!$B$2*Inputs!$B$10*(1+Inputs!$B$7)^0*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!H2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$10*(1+Inputs!$B$7)^0*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5, but it is missing the initial number of jobs. It should be =Inputs!$B$2*Inputs!$B$10*(1+Inputs!$B$7)^0*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5 to correctly calculate the initial total monthly cost.",
+    "fix": "=Inputs!$B$2*Inputs!$B$10*(1+Inputs!$B$7)^0*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

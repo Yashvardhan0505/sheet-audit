@@ -1,0 +1,25 @@
+{
+ "key": "feed7c7ed2f0e067",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G5",
+    "problem": "The formula should be =F5*Inputs!B4, but it should be =F5*Inputs!$B$3 to ensure it doesn't change when copied.",
+    "fix": "=F5*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H5",
+    "problem": "The formula should be =G5*Inputs!$C$3, but it should be =G5*Inputs!$C$3 to ensure it doesn't change when copied.",
+    "fix": "=G5*Inputs!$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I5",
+    "problem": "The formula should be =G5+H5, but it should be =G5+H5 to ensure it doesn't change when copied.",
+    "fix": "=G5+H5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

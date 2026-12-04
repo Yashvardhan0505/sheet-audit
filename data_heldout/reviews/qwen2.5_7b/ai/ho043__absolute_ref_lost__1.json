@@ -1,0 +1,25 @@
+{
+ "key": "6354178e13e5c8eb",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Team Utilization!D2",
+    "problem": "The formula should be an absolute reference to the total GPUs, not a relative one. It should be =($B2*24)-C2.",
+    "fix": "=($B$2*24)-C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!E3",
+    "problem": "The growth rate is given as a percentage, but it is not converted to a decimal in the formula. The correct formula should be (C3*Inputs!$B$2*Inputs!$B$4)+(D3*Inputs!$B$3).",
+    "fix": "(C3*Inputs!$B$2*Inputs!$B$4)+(D3*Inputs!$B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!E4",
+    "problem": "The growth rate is given as a percentage, but it is not converted to a decimal in the formula. The correct formula should be (C4*Inputs!$B$2*Inputs!$B$4)+(D4*Inputs!$B$3).",
+    "fix": "(C4*Inputs!$B$2*Inputs!$B$4)+(D4*Inputs!$B$3)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

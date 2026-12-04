@@ -1,0 +1,22 @@
+{
+ "key": "3b095971776f3877",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in B4 correctly calculates the on-premise total cost for year 0, and B5 should simply reference B4 as the cost remains the same for the next year according to the given pattern.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in D4 correctly calculates the net cost savings for year 0, and D5 should reference D4 as the net cost savings remain the same for the next year according to the given pattern.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in E4 correctly calculates the NPV of cost savings for year 0, and E5 should reference E4 as the NPV of cost savings remain the same for the next year according to the given pattern.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

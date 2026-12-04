@@ -1,0 +1,12 @@
+{
+ "key": "f7650574b21d4f9b",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F4 uses AVERAGE instead of SUM, which is a different aggregation method and not necessarily a mistake. The pattern in F3 is SUM, but F4 uses AVERAGE as per the formula, which is a valid change in aggregation method.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "key": "b0bd301596317921",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1",
+    "fix": "Change formula to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "Formula should be =Inputs!$B$2",
+    "fix": "Change formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E2",
+    "problem": "Formula should be =C2+D2",
+    "fix": "Change formula to =C2+D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!C3",
+    "problem": "Formula should be =B3*Inputs!$B$1",
+    "fix": "Change formula to =B3*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D3",
+    "problem": "Formula should be =Inputs!$B$2",
+    "fix": "Change formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E3",
+    "problem": "Formula should be =C3+D3",
+    "fix": "Change formula to =C3+D3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "Formula should be =AVERAGE(Calculations!E:E)",
+    "fix": "Change formula to =AVERAGE(Calculations!E:E)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "Formula should be =MAX(Calculations!E:E)",
+    "fix": "Change formula to =MAX(Calculations!E:E)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "Formula should be =MIN(Calculations!E:E)",
+    "fix": "Change formula to =MIN(Calculations!E:E)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

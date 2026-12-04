@@ -1,0 +1,31 @@
+{
+ "key": "c898e5367c2327b5",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Evaluation!B2",
+    "problem": "The formula should be =Inputs!$B$2*(1+Inputs!$C$2) instead of =Inputs!$B$2*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$2*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F2",
+    "problem": "The formula should be =SUM(B2,E2) instead of =SUM(B2:E2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B2,E2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!A5",
+    "problem": "The formula should be =A4+1 instead of =A5+1. The -> 5 is unnecessary and incorrect.",
+    "fix": "=A4+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F5",
+    "problem": "The formula should be =AVERAGE(B5,D5,E5) instead of =AVERAGE(B5:E5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=AVERAGE(B5,D5,E5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

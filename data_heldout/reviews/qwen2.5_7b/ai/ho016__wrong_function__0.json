@@ -1,0 +1,31 @@
+{
+ "key": "2c59c24da8522ca1",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!G2",
+    "problem": "The SUM formula in G2 is missing the value for F3 and F4. It should be =SUM(F2:F4).",
+    "fix": "=SUM(F2:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!H2",
+    "problem": "The AVERAGE formula in H2 is missing the value for F3 and F4. It should be =AVERAGE(F2:F4).",
+    "fix": "=AVERAGE(F2:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D2, D3, D4",
+    "problem": "The formulas in D2, D3, and D4 are using relative references to Inputs!$B$3, which will shift when copied. They should be absolute references.",
+    "fix": "=C2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!E2, E3, E4",
+    "problem": "The values in E2, E3, and E4 are hardcoded percentages, but the formulas in D2, D3, and D4 are using a factor from Inputs!$B$3. This might be intended, but it's unclear if the percentages in E2, E3, and E4 should be adjusted based on the factor in Inputs!$B$3.",
+    "fix": "If the percentages in E2, E3, and E4 should be adjusted, use =C2*Inputs!$B$3/100. If they are intended as is, no change is needed.",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

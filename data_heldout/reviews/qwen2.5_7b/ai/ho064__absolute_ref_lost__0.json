@@ -1,0 +1,115 @@
+{
+ "key": "bff23aac64709ecc",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!C3",
+    "problem": "The formula uses a relative reference to the storage size, which will shift when copied. It should be an absolute reference to Inputs!$B$9.",
+    "fix": "=Inputs!$B$9*(1+Inputs!$B$11)^A3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Monthly Storage Cost!C4",
+    "problem": "The formula uses a relative reference to the storage size, which will shift when copied. It should be an absolute reference to Inputs!$B$9.",
+    "fix": "=Inputs!$B$9*(1+Inputs!$B$11)^A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Monthly Storage Cost!F17",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B3",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B4",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B5",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B6",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B7",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B8",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B9",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B10",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B11",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B12",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B13",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B14",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B15",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B16",
+    "problem": "The formula references a non-existent cell in the 'Monthly Storage Cost' sheet. It should reference the total cost for the last month instead of the first month.",
+    "fix": "=Monthly Storage Cost!F16",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B17",
+    "problem": "The formula sums a range that includes an empty cell (B3). It should start from B4.",
+    "fix": "=SUM(B4:B16)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

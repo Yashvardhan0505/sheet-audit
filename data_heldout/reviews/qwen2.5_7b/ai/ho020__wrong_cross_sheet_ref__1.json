@@ -1,0 +1,31 @@
+{
+ "key": "d9faa6e76d87e8c0",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula should reference Inputs!$A$2 for 'Growth Rate' instead of Inputs!$B$2.",
+    "fix": "Change the formula to =B2*(1+Inputs!$A$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula should reference Escalations!C3 instead of Escalations!B3.",
+    "fix": "Change the formula to =Escalations!C3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C5",
+    "problem": "The formula should sum the support costs for all products, but it references the wrong range.",
+    "fix": "Change the formula to =SUM(C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D5",
+    "problem": "The formula should sum the engineering costs for all products, but it references the wrong range.",
+    "fix": "Change the formula to =SUM(D2:D4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

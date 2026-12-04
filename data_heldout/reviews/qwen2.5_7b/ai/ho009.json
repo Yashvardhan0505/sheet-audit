@@ -1,0 +1,25 @@
+{
+ "key": "fbbb27678efbd2d4",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!C2",
+    "problem": "Reference should be absolute ($B$2) to ensure it doesn't change when copied.",
+    "fix": "=Inputs!\u0192B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C3",
+    "problem": "Reference should be absolute ($B$3) to ensure it doesn't change when copied.",
+    "fix": "=Inputs!\u0192B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C4",
+    "problem": "Reference should be absolute ($B$4) to ensure it doesn't change when copied.",
+    "fix": "=Inputs!\u0192B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "key": "514b4ff3d5f21699",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula references the previous month's value, but the initial value is 0, which will result in 0 for all subsequent months unless the initial value is corrected.",
+    "fix": "Change the formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C4",
+    "problem": "The formula references the wrong input cell. It should reference Inputs!$B$3 for support cost per ticket.",
+    "fix": "Change the formula to =B4*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D4",
+    "problem": "The formula references the wrong input cell. It should reference Inputs!$B$4 for engineering cost per ticket.",
+    "fix": "Change the formula to =B4*Inputs!$B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

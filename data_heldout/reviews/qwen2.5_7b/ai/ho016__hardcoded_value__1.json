@@ -1,0 +1,25 @@
+{
+ "key": "d3087e6186454656",
+ "answer": {
+  "findings": [
+   {
+    "cell": "A2!F2",
+    "problem": "The formula should be =D2*E2/100, but it is =D2*E2/100 -> 0. The -> 0 is unnecessary and could be a typo.",
+    "fix": "Remove the -> 0",
+    "confidence": "high"
+   },
+   {
+    "cell": "A3!D3",
+    "problem": "The formula should reference the correct cell in the 'On-Call Hours/Week' column, which is C3, but it references C3*Inputs!$B$3, which is incorrect.",
+    "fix": "Change the formula to =C3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "A4!D4",
+    "problem": "Similar to A3!D3, the formula should reference the correct cell in the 'On-Call Hours/Week' column, which is C4, but it references C4*Inputs!$B$3, which is incorrect.",
+    "fix": "Change the formula to =C4*Inputs!$B$3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

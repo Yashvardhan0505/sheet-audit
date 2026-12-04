@@ -1,0 +1,19 @@
+{
+ "key": "f07c2eaa48706776",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G5",
+    "problem": "The formula should be =F5*Inputs!$B$3 instead of =F5*Inputs!$C$4",
+    "fix": "Change Inputs!$C$4 to Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I5",
+    "problem": "The formula should be =G5+H5 instead of =G5+H5 (redundant)",
+    "fix": "Remove the redundant formula",
+    "confidence": "high"
+   }
+  ]
+ }
+}

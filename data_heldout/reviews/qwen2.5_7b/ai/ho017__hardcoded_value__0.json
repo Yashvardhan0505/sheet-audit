@@ -1,0 +1,73 @@
+{
+ "key": "729b7f9a397e472e",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "The formula should be =B2*Inputs!$B$1, but it is =B2*Inputs!$B$1. This is a typo and should be corrected.",
+    "fix": "Change =B2*Inputs!$B$1 to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "The formula should be =Inputs!$B$2, but it is =Inputs!$B$2. This is a typo and should be corrected.",
+    "fix": "Change =Inputs!$B$2 to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E2",
+    "problem": "The formula should be =C2+D2, but it is =C2+D2. This is a typo and should be corrected.",
+    "fix": "Change =C2+D2 to =C2+D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!A3",
+    "problem": "The formula should be =A2+1, but it is =A2+1. This is a typo and should be corrected.",
+    "fix": "Change =A2+1 to =A2+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!B3",
+    "problem": "The formula should be =B2*(1+Inputs!$B$3), but it is =B2*(1+Inputs!$B$3). This is a typo and should be corrected.",
+    "fix": "Change =B2*(1+Inputs!$B$3) to =B2*(1+Inputs!$B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!C3",
+    "problem": "The formula should be =B3*Inputs!$B$1, but it is =B3*Inputs!$B$1. This is a typo and should be corrected.",
+    "fix": "Change =B3*Inputs!$B$1 to =B3*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D3",
+    "problem": "The formula should be =Inputs!$B$2, but it is =Inputs!$B$2. This is a typo and should be corrected.",
+    "fix": "Change =Inputs!$B$2 to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!E3",
+    "problem": "The formula should be =C3+D3, but it is =C3+D3. This is a typo and should be corrected.",
+    "fix": "Change =C3+D3 to =C3+D3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =AVERAGE(Calculations!E:E), but it is =MAX(Calculations!E:E). This is incorrect and should be corrected.",
+    "fix": "Change =MAX(Calculations!E:E) to =AVERAGE(Calculations!E:E)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "The formula should be =MAX(Calculations!E:E), but it is =MAX(Calculations!E:E). This is correct.",
+    "fix": "No change needed",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "The formula should be =MIN(Calculations!E:E), but it is =MIN(Calculations!E:E). This is correct.",
+    "fix": "No change needed",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

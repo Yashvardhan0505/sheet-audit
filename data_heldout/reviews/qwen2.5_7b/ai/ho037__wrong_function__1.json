@@ -1,0 +1,403 @@
+{
+ "key": "048fa29bda125417",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is incorrectly set to 0.",
+    "fix": "=Inputs!$B$11",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the job count growth rate.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H2",
+    "problem": "The formula should be =SUM(B2:G2), but it is set to 0.",
+    "fix": "=SUM(B2:G2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is set to 0.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is set to 0.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is set to 0.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is set to 0.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is set to 0.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is set to 0.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H3",
+    "problem": "The formula should be =SUM(B3:G3), but it is set to 0.",
+    "fix": "=SUM(B3:G3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is set to 0.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is set to 0.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is set to 0.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E4",
+    "problem": "The formula should be =AVERAGE(Runtime!E2:E7), but it is set to 0.",
+    "fix": "=AVERAGE(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is set to 0.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is set to 0.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H4",
+    "problem": "The formula should be =SUM(B4:G4), but it is set to 0.",
+    "fix": "=SUM(B4:G4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is set to 0.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is set to 0.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is set to 0.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is set to 0.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is set to 0.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is set to 0.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H5",
+    "problem": "The formula should be =SUM(B5:G5), but it is set to 0.",
+    "fix": "=SUM(B5:G5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is set to 0.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is set to 0.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is set to 0.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is set to 0.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is set to 0.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is set to 0.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H6",
+    "problem": "The formula should be =SUM(B6:G6), but it is set to 0.",
+    "fix": "=SUM(B6:G6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is set to 0.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is set to 0.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is set to 0.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is set to 0.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is set to 0.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is set to 0.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H7",
+    "problem": "The formula should be =SUM(B7:G7), but it is set to 0.",
+    "fix": "=SUM(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B8",
+    "problem": "The formula should be =AVERAGE(B7:G7), but it is set to 0.",
+    "fix": "=AVERAGE(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C8",
+    "problem": "The formula should be =AVERAGE(C7:G7), but it is set to 0.",
+    "fix": "=AVERAGE(C7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D8",
+    "problem": "The formula should be =AVERAGE(D7:G7), but it is set to 0.",
+    "fix": "=AVERAGE(D7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E8",
+    "problem": "The formula should be =AVERAGE(E7:G7), but it is set to 0.",
+    "fix": "=AVERAGE(E7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F8",
+    "problem": "The formula should be =AVERAGE(F7:G7), but it is set to 0.",
+    "fix": "=AVERAGE(F7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G8",
+    "problem": "The formula should be =AVERAGE(G7), but it is set to 0.",
+    "fix": "=AVERAGE(G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H8",
+    "problem": "The formula should be =AVERAGE(H7), but it is set to 0.",
+    "fix": "=AVERAGE(H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B9",
+    "problem": "The formula should be =MAX(B7:G7), but it is set to 0.",
+    "fix": "=MAX(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C9",
+    "problem": "The formula should be =MAX(C7:G7), but it is set to 0.",
+    "fix": "=MAX(C7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D9",
+    "problem": "The formula should be =MAX(D7:G7), but it is set to 0.",
+    "fix": "=MAX(D7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E9",
+    "problem": "The formula should be =MAX(E7:G7), but it is set to 0.",
+    "fix": "=MAX(E7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F9",
+    "problem": "The formula should be =MAX(F7:G7), but it is set to 0.",
+    "fix": "=MAX(F7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G9",
+    "problem": "The formula should be =MAX(G7), but it is set to 0.",
+    "fix": "=MAX(G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H9",
+    "problem": "The formula should be =MAX(H7), but it is set to 0.",
+    "fix": "=MAX(H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B10",
+    "problem": "The formula should be =MIN(B7:G7), but it is set to 0.",
+    "fix": "=MIN(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!C10",
+    "problem": "The formula should be =MIN(C7:G7), but it is set to 0.",
+    "fix": "=MIN(C7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D10",
+    "problem": "The formula should be =MIN(D7:G7), but it is set to 0.",
+    "fix": "=MIN(D7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!E10",
+    "problem": "The formula should be =MIN(E7:G7), but it is set to 0.",
+    "fix": "=MIN(E7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!F10",
+    "problem": "The formula should be =MIN(F7:G7), but it is set to 0.",
+    "fix": "=MIN(F7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!G10",
+    "problem": "The formula should be =MIN(G7), but it is set to 0.",
+    "fix": "=MIN(G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H10",
+    "problem": "The formula should be =MIN(H7), but it is set to 0.",
+    "fix": "=MIN(H7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

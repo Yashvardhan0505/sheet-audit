@@ -1,0 +1,55 @@
+{
+ "key": "d5092bf0cf4ea897",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula should be =B2*(1+Inputs!$B$2) instead of =B2*(1+Inputs!$B$2) -> 0",
+    "fix": "=B2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D4",
+    "problem": "The formula should be =C4*(1-Inputs!$B$2) instead of =C4*(1-Inputs!$B$2) -> 0",
+    "fix": "=C4*(1-Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D5",
+    "problem": "The formula should be =SUM(C2:C4) instead of =SUM(D2:D4) -> 0",
+    "fix": "=SUM(C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula should be =Escalations!B2 instead of =Escalations!B2 -> 0",
+    "fix": "=Escalations!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B3",
+    "problem": "The formula should be =Escalations!B3 instead of =Escalations!B3 -> 0",
+    "fix": "=Escalations!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B4",
+    "problem": "The formula should be =Escalations!B4 instead of =Escalations!B4 -> 0",
+    "fix": "=Escalations!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C5",
+    "problem": "The formula should be =SUM(C2:C4) instead of =SUM(C2:C4) -> 0",
+    "fix": "=SUM(C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D5",
+    "problem": "The formula should be =SUM(D2:D4) instead of =SUM(D2:D4) -> 0",
+    "fix": "=SUM(D2:D4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

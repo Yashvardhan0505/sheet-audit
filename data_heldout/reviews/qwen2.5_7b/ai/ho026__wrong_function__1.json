@@ -1,0 +1,19 @@
+{
+ "key": "3f708469bad28231",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!D2",
+    "problem": "The formula in D2 is calculating the average of the deployment frequency, but the intended calculation is likely to be the sum of the change failure rates. The formula should be corrected to =SUM(C2:C5).",
+    "fix": "=SUM(C2:C5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D3",
+    "problem": "The formula in D3 is summing the change failure rates, but the intended calculation is likely to be the average of the deployment frequency. The formula should be corrected to =AVERAGE(B2:B5).",
+    "fix": "=AVERAGE(B2:B5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

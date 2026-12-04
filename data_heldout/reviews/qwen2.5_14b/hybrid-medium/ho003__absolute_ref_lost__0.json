@@ -1,0 +1,12 @@
+{
+ "key": "b912b2911c54c08f",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in I2 is correctly set to copy the value from H2, as it is the first cumulative savings value and does not need to reference the previous cumulative savings. The pattern starts correctly in I3.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

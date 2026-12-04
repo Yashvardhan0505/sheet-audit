@@ -1,0 +1,43 @@
+{
+ "key": "c8cd2a54dc42c6b6",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Budget!B3",
+    "problem": "The formula should reference the input cell for Flight Cost, which is Inputs!B2, not Inputs!B3.",
+    "fix": "Change the formula to =Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B4",
+    "problem": "The formula should multiply the Hotel Cost per Night by the Number of Nights, which is Inputs!B9, not the Number of Conference Days, which is Inputs!B7.",
+    "fix": "Change the formula to =Inputs!B3*Inputs!B9",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B5",
+    "problem": "The formula should reference the input cell for Conference Fee, which is Inputs!B4, not Inputs!B5.",
+    "fix": "Change the formula to =Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B6",
+    "problem": "The formula should reference the input cell for Meals per Day, which is Inputs!B6, not Inputs!B7.",
+    "fix": "Change the formula to =Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B7",
+    "problem": "The formula should reference the input cell for Miscellaneous Expenses, which is Inputs!B7, not Inputs!B8.",
+    "fix": "Change the formula to =Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B10",
+    "problem": "The formula should sum the costs from B3 to B8, inclusive, not miss B8.",
+    "fix": "Change the formula to =SUM(B3:B8)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

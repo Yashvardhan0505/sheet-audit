@@ -1,0 +1,19 @@
+{
+ "key": "fbf067064cba894f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!C5",
+    "problem": "The formula references the wrong cell. It should be Inputs!$B$5 instead of Inputs!B7.",
+    "fix": "Change the formula to =C4*(1+Inputs!$B$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The formula uses the wrong function. It should be MIN instead of AVERAGE.",
+    "fix": "Change the formula to =MIN(D3:D5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

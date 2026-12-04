@@ -1,0 +1,97 @@
+{
+ "key": "f1642880a1c6bf12",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula should be =B2*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=B2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D2",
+    "problem": "The formula should be =C2*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=C2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C3",
+    "problem": "The formula should be =B3*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=B3*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D3",
+    "problem": "The formula should be =C3*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=C3*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C4",
+    "problem": "The formula should be =B4*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=B4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D4",
+    "problem": "The formula should be =C4*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=C4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula should be =Escalations!B2*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=Escalations!B2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C2",
+    "problem": "The formula should be =B2*Inputs!$B$3 to match the pattern in other cells.",
+    "fix": "=B2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D2",
+    "problem": "The formula should be =B2*Inputs!$B$4 to match the pattern in other cells.",
+    "fix": "=B2*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B3",
+    "problem": "The formula should be =Escalations!B3*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=Escalations!B3*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C3",
+    "problem": "The formula should be =B3*Inputs!$B$3 to match the pattern in other cells.",
+    "fix": "=B3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D3",
+    "problem": "The formula should be =B3*Inputs!$B$4 to match the pattern in other cells.",
+    "fix": "=B3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B4",
+    "problem": "The formula should be =Escalations!B4*(1+Inputs!$B$2) to match the pattern in other cells.",
+    "fix": "=Escalations!B4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C4",
+    "problem": "The formula should be =B4*Inputs!$B$3 to match the pattern in other cells.",
+    "fix": "=B4*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D4",
+    "problem": "The formula should be =B4*Inputs!$B$4 to match the pattern in other cells.",
+    "fix": "=B4*Inputs!$B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

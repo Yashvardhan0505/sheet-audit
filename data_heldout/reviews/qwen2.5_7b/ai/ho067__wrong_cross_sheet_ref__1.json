@@ -1,0 +1,31 @@
+{
+ "key": "556aaa10ef86d280",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Breakdown!B2",
+    "problem": "The formula should be =Inputs!B4*(1+Inputs!B5)^A2-1, but it is missing the growth rate calculation.",
+    "fix": "=Inputs!B4*(1+Inputs!B5)^A2-1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!C2",
+    "problem": "The formula should be =Inputs!B6*(1+Inputs!B7)^(A2-1), but it is missing the growth rate calculation.",
+    "fix": "=Inputs!B6*(1+Inputs!B7)^(A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!D2",
+    "problem": "The formula should be =Inputs!B3*(1+Inputs!B4)^(A2-1), but it is missing the growth rate calculation.",
+    "fix": "=Inputs!B3*(1+Inputs!B4)^(A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!E2",
+    "problem": "The formula should be =B2*C2*D2, but it is missing the growth rate calculations.",
+    "fix": "=B2*C2*D2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

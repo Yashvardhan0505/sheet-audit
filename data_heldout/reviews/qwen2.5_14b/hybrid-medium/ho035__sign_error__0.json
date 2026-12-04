@@ -1,0 +1,12 @@
+{
+ "key": "b3f5ad59cf2381bd",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in I5 is different from the pattern in I4, but it seems intentional to correct an error in the overhead calculation. The overhead should be subtracted from the labor cost in I5, not added.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

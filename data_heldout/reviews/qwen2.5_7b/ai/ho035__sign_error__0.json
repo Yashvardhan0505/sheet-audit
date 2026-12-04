@@ -1,0 +1,25 @@
+{
+ "key": "38643a4ccf9a9176",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G5",
+    "problem": "The formula should be =F5*Inputs!$B$3, not =F5*Inputs!$C$3. The reference to Inputs!$C$3 should be Inputs!$B$3.",
+    "fix": "Change the formula to =F5*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H5",
+    "problem": "The formula should be =G5*Inputs!$C$3, not =G5*Inputs!$C$3. The reference to Inputs!$C$3 should be Inputs!$B$3.",
+    "fix": "Change the formula to =G5*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I5",
+    "problem": "The formula should be =G5+H5, not =G5-H5. The subtraction sign should be a plus sign.",
+    "fix": "Change the formula to =G5+H5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

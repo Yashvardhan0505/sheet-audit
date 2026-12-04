@@ -1,0 +1,47 @@
+{
+ "key": "82c74b10f533e549",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "D1 is a header row and does not follow the same pattern as D2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "F1 is a header row and does not follow the same pattern as F2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "G1 is a header row and does not follow the same pattern as G2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "B2 is the first month's value and does not follow the same pattern as B3, which is the second month's value with growth rate applied.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "D1 is a header row and does not follow the same pattern as D2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "F1 is a header row and does not follow the same pattern as F2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "C2 is the first month's churned subscribers and is set to 0 as there are no churned subscribers in the first month, while C3 follows the churn rate applied to the subscriber base.",
+    "verdict": "intended"
+   },
+   {
+    "id": 7,
+    "reason": "E2 calculates the initial subscriber base minus the net change in the first month, while E3 calculates the subscriber base plus the net change in the second month.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

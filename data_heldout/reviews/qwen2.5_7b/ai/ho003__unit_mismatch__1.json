@@ -1,0 +1,49 @@
+{
+ "key": "d9212b9a181e3677",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Comparison!A5",
+    "problem": "This cell should not be here as the formula should start from A2.",
+    "fix": "Remove this cell or correct the formula to start from A2.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!A6",
+    "problem": "This cell should not be here as the formula should start from A2.",
+    "fix": "Remove this cell or correct the formula to start from A2.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!A7",
+    "problem": "This cell should not be here as the formula should start from A2.",
+    "fix": "Remove this cell or correct the formula to start from A2.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!B4",
+    "problem": "The formula should reference the correct cell from the 'Inputs' sheet.",
+    "fix": "Change the formula to =Inputs!B3*(1+Inputs!$B$7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!C4",
+    "problem": "The formula should reference the correct cell from the 'Inputs' sheet.",
+    "fix": "Change the formula to =Inputs!B2*(1+Inputs!$B$8)*Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!D4",
+    "problem": "The formula should reference the correct cell from the 'Inputs' sheet.",
+    "fix": "Change the formula to =Inputs!B3*(1+Inputs!$B$7)*Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!E4",
+    "problem": "The formula should reference the correct cell from the 'Inputs' sheet.",
+    "fix": "Change the formula to =Inputs!B4*(1+Inputs!$B$8)*Inputs!B6",
+    "confidence": "high"
+   }
+  ]
+ }
+}

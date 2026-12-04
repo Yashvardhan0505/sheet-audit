@@ -1,0 +1,31 @@
+{
+ "key": "a1d5879ff1a3720c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula should reference the correct input cell for the monthly power cost calculation. It should be =B5*Inputs!$B$4*24*30 instead of =B5*Inputs!$B$3*24*30.",
+    "fix": "=B5*Inputs!$B$4*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D5",
+    "problem": "The formula should reference the correct input cell for the annual power cost calculation. It should be =B5*Inputs!$B$4*24*365 instead of =B5*Inputs!$B$3*24*365.",
+    "fix": "=B5*Inputs!$B$4*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!E5",
+    "problem": "The formula should reference the correct input cell for the cooling system cost calculation. It should be =B5*Inputs!$B$6 instead of =B5*Inputs!$B$3*24*365.",
+    "fix": "=B5*Inputs!$B$6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F5",
+    "problem": "The formula should reference the correct input cell for the annual cooling cost calculation. It should be =E5*Inputs!$B$3*24*365 instead of =E5*Inputs!$B$3*24*365.",
+    "fix": "=E5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   }
+  ]
+ }
+}

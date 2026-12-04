@@ -1,0 +1,31 @@
+{
+ "key": "e52aebcbed407671",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "SUM range is incorrect. It should be =SUM(G3:G5) instead of =SUM(G3:G6).",
+    "fix": "Change the formula to =SUM(G3:G5).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I6",
+    "problem": "SUM range is incorrect. It should be =SUM(I3:I5) instead of =SUM(I3:I5).",
+    "fix": "Change the formula to =SUM(I3:I5).",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I1",
+    "problem": "The formula should be =G1+H1 instead of =G3+H3.",
+    "fix": "Change the formula to =G1+H1.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!F3",
+    "problem": "The formula should be =D3*E3 instead of =D3*E3.",
+    "fix": "This is correct, no change needed.",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

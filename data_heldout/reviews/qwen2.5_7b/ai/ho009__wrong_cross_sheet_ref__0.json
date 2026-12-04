@@ -1,0 +1,19 @@
+{
+ "key": "fdc73f8d25f2e894",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!C3",
+    "problem": "The formula should reference the 'QA check rate' instead of the 'Annotation rate'.",
+    "fix": "Change the formula to =Inputs!B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C4",
+    "problem": "The formula should reference the 'Data preparation rate' instead of the 'Annotation rate'.",
+    "fix": "Change the formula to =Inputs!B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

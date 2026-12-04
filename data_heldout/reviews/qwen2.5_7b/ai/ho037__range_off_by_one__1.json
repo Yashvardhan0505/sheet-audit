@@ -1,0 +1,67 @@
+{
+ "key": "b4fdd8911d38685b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is missing the initial job runtime.",
+    "fix": "=Inputs!$B$11",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!E2",
+    "problem": "The formula should be =Inputs!$B$3*Inputs!$B$4, but it is missing the job frequency per day.",
+    "fix": "=Inputs!$B$3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the job frequency per day.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is missing the initial number of jobs.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is missing the initial job runtime.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is missing the initial daily job runtime.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is missing the initial job frequency per day.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is missing the initial daily job cost.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is missing the initial total monthly cost.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

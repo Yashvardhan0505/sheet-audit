@@ -1,0 +1,19 @@
+{
+ "key": "38036c9726680a9d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Breakdown!B2",
+    "problem": "The formula should be =Inputs!B4*(1+Inputs!B5)^A2, but it is incorrectly set to =Inputs!B4*(1+Inputs!B5)^A2-1, which results in -1 for the first year. This is likely a mistake.",
+    "fix": "=Inputs!B4*(1+Inputs!B5)^A2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!E2",
+    "problem": "The formula should be =B2*C2*D2, but it is incorrectly set to =B2*C2*D2, which results in 0 for the first year. This is likely a mistake.",
+    "fix": "=B2*C2*D2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

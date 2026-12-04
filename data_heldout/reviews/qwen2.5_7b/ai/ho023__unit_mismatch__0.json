@@ -1,0 +1,25 @@
+{
+ "key": "ed39d868d031b302",
+ "answer": {
+  "findings": [
+   {
+    "cell": "B3",
+    "problem": "The value is a formula (}=0.15) instead of a number. It should be 0.15 directly.",
+    "fix": "Change to 0.15 directly.",
+    "confidence": "high"
+   },
+   {
+    "cell": "B8",
+    "problem": "The formula should be (D6-D5)/D5 to calculate the uplift, but it is currently (D6-D5)/D5, which is correct. However, the cell A8 should be labeled as 'Uplift Calculation' or similar to avoid confusion.",
+    "fix": "No change needed for the formula, but consider renaming A8 to 'Uplift Calculation'.",
+    "confidence": "medium"
+   },
+   {
+    "cell": "B12",
+    "problem": "The formula should be =IF(B8>=B10,",
+    "fix": "Change to =IF(B8>=B10,",
+    "confidence": "high"
+   }
+  ]
+ }
+}

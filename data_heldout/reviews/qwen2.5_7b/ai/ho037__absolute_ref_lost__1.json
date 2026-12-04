@@ -1,0 +1,85 @@
+{
+ "key": "ec4e30dac1c0be4b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs. It should be =Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0 to correctly calculate the number of jobs for January.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is missing the initial job runtime. It should be =Inputs!$B$11 to correctly calculate the job runtime for January.",
+    "fix": "=Inputs!$B$11",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!E2",
+    "problem": "The formula should be =Inputs!$B$3*Inputs!$B$4, but it is missing the job runtime. It should be =Inputs!$B$3*Inputs!$B$4*(1+Inputs!$B$5)^0 to correctly calculate the daily job runtime for January.",
+    "fix": "=Inputs!$B$3*Inputs!$B$4*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the initial daily job cost. It should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*(1+Inputs!$B$5)^0 to correctly calculate the total monthly cost for January.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is missing the initial number of jobs. It should be =SUM(Runtime!C2:C7) to correctly calculate the total number of jobs for all months.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is missing the initial job runtime. It should be =SUM(Runtime!D2:D7) to correctly calculate the total job runtime for all months.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is missing the initial daily job runtime. It should be =SUM(Runtime!E2:E7) to correctly calculate the total daily job runtime for all months.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is missing the initial job frequency per day. It should be =SUM(Runtime!F2:F7) to correctly calculate the total job frequency per day for all months.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is missing the initial daily job cost. It should be =SUM(Runtime!G2:G7) to correctly calculate the total daily job cost for all months.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is missing the initial total monthly cost. It should be =SUM(Runtime!H2:H7) to correctly calculate the total monthly cost for all months.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B8",
+    "problem": "The formula should be =AVERAGE(B7:G7), but it is missing the initial average monthly cost. It should be =AVERAGE(B7:G7) to correctly calculate the average monthly cost for all months.",
+    "fix": "=AVERAGE(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B9",
+    "problem": "The formula should be =MAX(B7:G7), but it is missing the initial maximum monthly cost. It should be =MAX(B7:G7) to correctly calculate the maximum monthly cost for all months.",
+    "fix": "=MAX(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B10",
+    "problem": "The formula should be =MIN(B7:G7), but it is missing the initial minimum monthly cost. It should be =MIN(B7:G7) to correctly calculate the minimum monthly cost for all months.",
+    "fix": "=MIN(B7:G7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

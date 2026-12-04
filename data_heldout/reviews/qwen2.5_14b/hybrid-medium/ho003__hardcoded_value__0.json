@@ -1,0 +1,12 @@
+{
+ "key": "3f9e4c7ef9ecffa1",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in I2 is correctly set to copy the value from H2, as it is the first cumulative savings value and should not use the previous cumulative savings (which doesn't exist).",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

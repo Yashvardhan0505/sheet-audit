@@ -1,0 +1,67 @@
+{
+ "key": "c51fb583bf36a1d9",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula should reference the correct input cell for the monthly electricity rate, which is Inputs!B4, not Inputs!$B$3.",
+    "fix": "Change the formula to =B5*Inputs!$B$4*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D5",
+    "problem": "The formula should reference the correct input cell for the monthly electricity rate, which is Inputs!B4, not Inputs!$B$3.",
+    "fix": "Change the formula to =B5*Inputs!$B$4*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!E5",
+    "problem": "The formula should reference the correct input cell for the cooling system cost per kW, which is Inputs!B6, not Inputs!$B$3.",
+    "fix": "Change the formula to =B5*Inputs!$B$6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F5",
+    "problem": "The formula should reference the correct input cell for the monthly electricity rate, which is Inputs!B4, not Inputs!$B$3.",
+    "fix": "Change the formula to =E5*Inputs!$B$4*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G5",
+    "problem": "The formula should reference the correct input cell for the monthly electricity rate, which is Inputs!B4, not Inputs!$B$3.",
+    "fix": "Change the formula to =D5+F5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "The SUM range should include the correct row, which is D5:D7, not D5:D6.",
+    "fix": "Change the formula to =SUM(D5:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "The value is 0, but the formula should be the same as D7, which is =SUM(F5:F7).",
+    "fix": "Change the formula to =SUM(F5:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "The formula should reference the correct input cell for the monthly electricity rate, which is Inputs!B4, not Inputs!$B$3.",
+    "fix": "Change the formula to =SUM(G5:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!B9",
+    "problem": "The formula should reference the correct input cell for the annual maintenance cost as a percentage of total power cost, which is Inputs!B7, not Inputs!$B$7.",
+    "fix": "Change the formula to =G7*Inputs!$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!B11",
+    "problem": "The formula should reference the correct input cell for the annual maintenance cost, which is B9, not 0.",
+    "fix": "Change the formula to =G7+B9",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "key": "1394d05d3b94a0c3",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula references the previous month's value, but it should reference the current month's value from the previous row.",
+    "fix": "Change the formula to =Escalations!B2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D2",
+    "problem": "The formula references the previous month's value, but it should reference the current month's value from the previous row.",
+    "fix": "Change the formula to =Escalations!C2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C2",
+    "problem": "The formula references the wrong cell. It should reference the number of escalation tickets for the current product area.",
+    "fix": "Change the formula to =B2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D4",
+    "problem": "The formula references the wrong cell. It should reference the number of escalation tickets for the current product area.",
+    "fix": "Change the formula to =B4*Inputs!$B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

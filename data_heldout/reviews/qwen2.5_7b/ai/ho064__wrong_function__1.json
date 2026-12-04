@@ -1,0 +1,19 @@
+{
+ "key": "f13bc5d0540473d3",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!F17",
+    "problem": "The formula should be the sum of the total costs for the retention and downsampling periods, not just the last month's total cost.",
+    "fix": "=SUM(F3:F16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B17",
+    "problem": "The formula should calculate the total yearly cost, not the average of the monthly costs.",
+    "fix": "=SUM(B3:B16)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

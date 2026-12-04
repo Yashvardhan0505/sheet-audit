@@ -1,0 +1,19 @@
+{
+ "key": "a6bcdac582f022ca",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Inputs!B3",
+    "problem": "The value should be a number, not a formula. It should be 0.15 directly.",
+    "fix": "0.15",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Results!D8",
+    "problem": "The formula should be (D6-D5)/D5, not (D6-D5)/D5. The formula is redundant and unnecessary.",
+    "fix": "= (D6-D5)/D5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

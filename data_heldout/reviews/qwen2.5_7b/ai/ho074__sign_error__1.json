@@ -1,0 +1,37 @@
+{
+ "key": "0062c31193e34b3d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!B2",
+    "problem": "The formula references Inputs!B2, but the initial value for B2 in Inputs sheet is 0, which will result in a total cost of 0 for all years.",
+    "fix": "Ensure that the initial value for B2 in Inputs sheet is set to a non-zero value or adjust the formula in Cost Per Pass sheet accordingly.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D2",
+    "problem": "The formula references Inputs!B3 and Inputs!C3, but these cells are not defined in the Inputs sheet. It should reference Inputs!B2 and Inputs!C2 instead.",
+    "fix": "Change the formula to =Inputs!B2*(1+Inputs!$B$4)^(A3+1) -> 0 and =Inputs!C2*(1+Inputs!$B$5)^(A3-1) -> 0.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D3",
+    "problem": "The formula references Inputs!B3 and Inputs!C3, but these cells are not defined in the Inputs sheet. It should reference Inputs!B2 and Inputs!C2 instead.",
+    "fix": "Change the formula to =Inputs!B2*(1+Inputs!$B$4)^(A3+1) -> 0 and =Inputs!C2*(1+Inputs!$B$5)^(A3-1) -> 0.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D4",
+    "problem": "The formula references Inputs!B3 and Inputs!C3, but these cells are not defined in the Inputs sheet. It should reference Inputs!B2 and Inputs!C2 instead.",
+    "fix": "Change the formula to =Inputs!B2*(1+Inputs!$B$4)^(A3+1) -> 0 and =Inputs!C2*(1+Inputs!$B$5)^(A3-1) -> 0.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D5",
+    "problem": "The formula references Inputs!B3 and Inputs!C3, but these cells are not defined in the Inputs sheet. It should reference Inputs!B2 and Inputs!C2 instead.",
+    "fix": "Change the formula to =Inputs!B2*(1+Inputs!$B$4)^(A3+1) -> 0 and =Inputs!C2*(1+Inputs!$B$5)^(A3-1) -> 0.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

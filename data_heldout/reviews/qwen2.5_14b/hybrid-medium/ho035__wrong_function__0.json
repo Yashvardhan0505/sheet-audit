@@ -1,0 +1,12 @@
+{
+ "key": "c580b9616490a698",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "G6 uses AVERAGE to calculate the average labor cost across the repositories, while H6 uses SUM to calculate the total overhead cost. These are different calculations and serve different purposes, so the difference in formulas is intentional.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

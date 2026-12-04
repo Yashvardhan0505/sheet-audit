@@ -1,0 +1,37 @@
+{
+ "key": "4a5c0e1e5696f5a7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Comparison!C4",
+    "problem": "The formula uses a relative reference to the initial on-premise infrastructure cost, which will shift when copied. It should be an absolute reference to Inputs!C3.",
+    "fix": "=Inputs!C3*(Inputs!$F$4^A4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!C5:C7",
+    "problem": "The formula in C4 uses a relative reference, which will shift when copied. It should be an absolute reference to Inputs!F3.",
+    "fix": "=Inputs!C3*(Inputs!$F$4^A4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!D4:D7",
+    "problem": "The formula in D4 uses a relative reference, which will shift when copied. It should be an absolute reference to Inputs!E3.",
+    "fix": "=B4-Inputs!C3*(Inputs!$F$4^A4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!E4:E7",
+    "problem": "The formula in E4 uses a relative reference, which will shift when copied. It should be an absolute reference to Inputs!G3.",
+    "fix": "=D4/(1+Inputs!$G$3)^A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!F4",
+    "problem": "The formula in F4 uses a relative reference, which will shift when copied. It should be an absolute reference to Inputs!G3.",
+    "fix": "=SUM(E$4:E$7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

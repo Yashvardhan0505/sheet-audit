@@ -1,0 +1,31 @@
+{
+ "key": "e40e948196824add",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Floor Costs!B3",
+    "problem": "The formula references Inputs!B1, but B1 is 'Rate of Printer' and should be a numerical value. The correct formula should reference Inputs!A2 instead.",
+    "fix": "=Inputs!A2*Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!C3",
+    "problem": "The formula references Inputs!B2, but B2 is 'Rate of Print-Server' and should be a numerical value. The correct formula should reference Inputs!A3 instead.",
+    "fix": "=Inputs!A3*Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!D3",
+    "problem": "The formula is incorrect. It should sum the costs of printers and print-servers for each floor, not multiply by the number of printers.",
+    "fix": "=Inputs!A2*Inputs!B5 + Inputs!A3*Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!F3",
+    "problem": "The formula is incorrect. It should sum the total costs for all floors, not just the first three, and then divide by the number of floors.",
+    "fix": "=SUM(E3:E6)/Inputs!A6",
+    "confidence": "high"
+   }
+  ]
+ }
+}

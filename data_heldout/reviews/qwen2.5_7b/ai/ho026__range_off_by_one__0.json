@@ -1,0 +1,19 @@
+{
+ "key": "ad900aa551cff9a3",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!D2",
+    "problem": "The formula in D2 is calculating the average of C2:C5, but it should be calculating the average of B2:B5.",
+    "fix": "Change the formula in D2 to =AVERAGE(B2:B5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D3",
+    "problem": "The formula in D3 is calculating the average of C2:C5, but it should be calculating the average of B2:B5.",
+    "fix": "Change the formula in D3 to =AVERAGE(B2:B5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

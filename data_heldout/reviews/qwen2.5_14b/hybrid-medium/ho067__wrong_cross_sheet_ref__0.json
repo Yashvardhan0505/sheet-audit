@@ -1,0 +1,22 @@
+{
+ "key": "bb0d5122fa8fb6f9",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 uses the product of B2, C2, and D2, which is different from the formula in E3 that simply references E2. This is likely intended to calculate the total camera cost for the first year based on the initial values.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in A3 increments the year by 1, while the formula in A4 simply references A3. This is likely intended to correctly increment the year for each row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in E10 references D9 and C10, while E9 references E8. This is likely intended to correctly calculate the total camera cost for the 10th year based on the previous year's values.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

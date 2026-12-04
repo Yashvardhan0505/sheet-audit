@@ -1,0 +1,37 @@
+{
+ "key": "7ad9ef694aff6579",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference B3 instead.",
+    "fix": "Change the formula to =B3*Inputs!$B$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference B3 instead.",
+    "fix": "Change the formula to =B3*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!E5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference B3 instead.",
+    "fix": "Change the formula to =B3*Inputs!$B$6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference B3 instead.",
+    "fix": "Change the formula to =B3*Inputs!$B$6*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference B3 instead.",
+    "fix": "Change the formula to =B3*Inputs!$B$3*24*30 + B3*Inputs!$B$6*24*365",
+    "confidence": "high"
+   }
+  ]
+ }
+}

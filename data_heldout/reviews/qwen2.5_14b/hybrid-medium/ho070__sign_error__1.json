@@ -1,0 +1,22 @@
+{
+ "key": "8dd7a20349ff52c1",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in B4 correctly calculates the on-premise total cost for year 0, which is the initial cost plus the first year's maintenance cost adjusted for the growth rate. B5 should simply reference B4 because the cost remains the same for subsequent years as per the given pattern.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in D4 correctly calculates the net cost savings for year 0 by subtracting the cloud cost from the on-premise cost. D5 should reference D4 because the cost savings pattern is consistent for subsequent years as per the given data.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in E4 correctly calculates the NPV of cost savings for year 0 using the discount rate. E5 should reference E4 because the NPV calculation for subsequent years is consistent with the pattern.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "key": "170cbc81d98528df",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!B2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!B2.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!C2.",
+    "fix": "=Inputs!C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!B2*Inputs!C2.",
+    "fix": "=Inputs!B2*Inputs!C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!B3",
+    "problem": "The formula should reference the previous year's data rate, not the input cell. It should be =B2*(1+Inputs!$B$4).",
+    "fix": "=B2*(1+Inputs!$B$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C3",
+    "problem": "The formula should reference the previous year's cost per GB, not the input cell. It should be =C2*(1+Inputs!$B$5).",
+    "fix": "=C2*(1+Inputs!$B$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D3",
+    "problem": "The formula should reference the previous year's data rate and cost per GB, not the input cell. It should be =B3*C3.",
+    "fix": "=B3*C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!B4",
+    "problem": "The formula should reference the previous year's data rate, not the input cell. It should be =B3*(1+Inputs!$B$4).",
+    "fix": "=B3*(1+Inputs!$B$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C4",
+    "problem": "The formula should reference the previous year's cost per GB, not the input cell. It should be =C3*(1+Inputs!$B$5).",
+    "fix": "=C3*(1+Inputs!$B$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D4",
+    "problem": "The formula should reference the previous year's data rate and cost per GB, not the input cell. It should be =B4*C4.",
+    "fix": "=B4*C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!B5",
+    "problem": "The formula should reference the previous year's data rate, not the input cell. It should be =B4*(1+Inputs!$B$4).",
+    "fix": "=B4*(1+Inputs!$B$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C5",
+    "problem": "The formula should reference the previous year's cost per GB, not the input cell. It should be =C4*(1+Inputs!$B$5).",
+    "fix": "=C4*(1+Inputs!$B$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D5",
+    "problem": "The formula should reference the previous year's data rate and cost per GB, not the input cell. It should be =B5*C5.",
+    "fix": "=B5*C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The formula should reference the correct range, not just D3:D5. It should be =AVERAGE(D3:D5).",
+    "fix": "=AVERAGE(D3:D5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

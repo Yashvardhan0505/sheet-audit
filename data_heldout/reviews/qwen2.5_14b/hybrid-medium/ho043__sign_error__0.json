@@ -1,0 +1,12 @@
+{
+ "key": "4de75dcf072fd106",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D4 is correct as it reflects the scenario where Team C has more idle hours than the product of GPUs and 24 minus hours of use, indicating a positive idle time.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

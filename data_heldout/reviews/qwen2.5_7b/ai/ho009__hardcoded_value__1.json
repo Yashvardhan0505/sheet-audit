@@ -1,0 +1,25 @@
+{
+ "key": "378e3a13130a4570",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!C2",
+    "problem": "The formula should reference the 'Annotation rate' from the Inputs sheet, which is in cell B2, not B$2. This is likely a typo.",
+    "fix": "Change the formula to =Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C3",
+    "problem": "The formula should reference the 'QA check rate' from the Inputs sheet, which is in cell B3, not B$3. This is likely a typo.",
+    "fix": "Change the formula to =Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C4",
+    "problem": "The formula should reference the 'Data preparation rate' from the Inputs sheet, which is in cell B4, not B$4. This is likely a typo.",
+    "fix": "Change the formula to =Inputs!B4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

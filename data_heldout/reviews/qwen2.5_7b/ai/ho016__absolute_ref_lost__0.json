@@ -1,0 +1,37 @@
+{
+ "key": "f4ffe8fa383647e7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!G2",
+    "problem": "The SUM range is missing the last row (F4). It should be =SUM(F2:F4)",
+    "fix": "Change the formula to =SUM(F2:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!H2",
+    "problem": "The AVERAGE range is missing the last row (F4). It should be =AVERAGE(F2:F4)",
+    "fix": "Change the formula to =AVERAGE(F2:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D2",
+    "problem": "The formula uses a relative reference to C2, which will shift when copied. It should be absolute (C$2).",
+    "fix": "Change the formula to =C$2*Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D3",
+    "problem": "The formula uses a relative reference to C3, which will shift when copied. It should be absolute (C$3).",
+    "fix": "Change the formula to =C$3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D4",
+    "problem": "The formula uses a relative reference to C4, which will shift when copied. It should be absolute (C$4).",
+    "fix": "Change the formula to =C$4*Inputs!$B$3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,103 @@
+{
+ "key": "235f96495b0043dc",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula should be =B2*(1+Inputs!$B$2) instead of =B2*(1+Inputs!$B$2) -> 0",
+    "fix": "=B2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C3",
+    "problem": "The formula should be =B3*(1+Inputs!$B$2) instead of =B3*(1+Inputs!$B$2) -> 0",
+    "fix": "=B3*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C4",
+    "problem": "The formula should be =B4*(1+Inputs!$B$2) instead of =B4*(1+Inputs!$B$2) -> 0",
+    "fix": "=B4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D2",
+    "problem": "The formula should be =C2*(1+Inputs!$B$2) instead of =C2*(1+Inputs!$B$2) -> 0",
+    "fix": "=C2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D3",
+    "problem": "The formula should be =C3*(1+Inputs!$B$2) instead of =C3*(1+Inputs!$B$2) -> 0",
+    "fix": "=C3*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D4",
+    "problem": "The formula should be =C4*(1+Inputs!$B$2) instead of =C4*(1+Inputs!$B$2) -> 0",
+    "fix": "=C4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C5",
+    "problem": "The formula should be =AVERAGE(C2:C4) instead of =AVERAGE(C2:C4) -> 0",
+    "fix": "=AVERAGE(C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula should be =Escalations!B2 instead of =Escalations!B2 -> 0",
+    "fix": "=Escalations!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B3",
+    "problem": "The formula should be =Escalations!B3 instead of =Escalations!B3 -> 0",
+    "fix": "=Escalations!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B4",
+    "problem": "The formula should be =Escalations!B4 instead of =Escalations!B4 -> 0",
+    "fix": "=Escalations!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C2",
+    "problem": "The formula should be =B2*Inputs!$B$3 instead of =B2*Inputs!$B$3 -> 0",
+    "fix": "=B2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C3",
+    "problem": "The formula should be =B3*Inputs!$B$3 instead of =B3*Inputs!$B$3 -> 0",
+    "fix": "=B3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C4",
+    "problem": "The formula should be =B4*Inputs!$B$3 instead of =B4*Inputs!$B$3 -> 0",
+    "fix": "=B4*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D2",
+    "problem": "The formula should be =B2*Inputs!$B$4 instead of =B2*Inputs!$B$4 -> 0",
+    "fix": "=B2*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D3",
+    "problem": "The formula should be =B3*Inputs!$B$4 instead of =B3*Inputs!$B$4 -> 0",
+    "fix": "=B3*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D4",
+    "problem": "The formula should be =B4*Inputs!$B$4 instead of =B4*Inputs!$B$4 -> 0",
+    "fix": "=B4*Inputs!$B$4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

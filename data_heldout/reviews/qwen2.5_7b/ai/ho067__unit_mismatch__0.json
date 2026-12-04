@@ -1,0 +1,31 @@
+{
+ "key": "9f8c2275efa4dfb1",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!B2",
+    "problem": "The formula should be =Inputs!B4*(1+Inputs!B5)^A2-1, but it is hardcoded to -1.",
+    "fix": "=Inputs!B4*(1+Inputs!B5)^A2-1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!C2",
+    "problem": "The formula should be =Inputs!B6*(1+Inputs!B7)^(A2-1), but it is hardcoded to 0.",
+    "fix": "=Inputs!B6*(1+Inputs!B7)^(A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D2",
+    "problem": "The formula should be =Inputs!B2*(1+Inputs!B3)^(A2-1), but it is hardcoded to 0.",
+    "fix": "=Inputs!B2*(1+Inputs!B3)^(A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!E2",
+    "problem": "The formula should be =B2*C2*D2, but it is hardcoded to 0.",
+    "fix": "=B2*C2*D2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

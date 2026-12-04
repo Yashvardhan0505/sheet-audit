@@ -1,0 +1,37 @@
+{
+ "key": "5628bc08af2679d5",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet:ServiceOwnershipMatrix!F2",
+    "problem": "The formula should be =D2*E2/100, but it is missing the division by 100.",
+    "fix": "=D2*E2/100",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:ServiceOwnershipMatrix!F3",
+    "problem": "The formula should be =D3*E3/100, but it is missing the division by 100.",
+    "fix": "=D3*E3/100",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:ServiceOwnershipMatrix!F4",
+    "problem": "The formula should be =D4*E4/100, but it is missing the division by 100.",
+    "fix": "=D4*E4/100",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:ServiceOwnershipMatrix!G2",
+    "problem": "The formula should be =SUM(F2:F4), but it is missing the division by 100.",
+    "fix": "=SUM(F2:F4)/100",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet:ServiceOwnershipMatrix!H2",
+    "problem": "The formula should be =AVERAGE(F2:F4), but it is missing the division by 100.",
+    "fix": "=AVERAGE(F2:F4)/100",
+    "confidence": "high"
+   }
+  ]
+ }
+}

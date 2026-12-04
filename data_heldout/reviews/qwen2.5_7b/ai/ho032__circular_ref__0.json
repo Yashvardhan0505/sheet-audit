@@ -1,0 +1,37 @@
+{
+ "key": "d9ee347f1de61bfe",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "SUM range misses a row. The formula should be =SUM(D5:D7) instead of =SUM(D5:D6).",
+    "fix": "=SUM(D5:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "SUM range misses a row. The formula should be =SUM(F5:F7) instead of =SUM(F5:F6).",
+    "fix": "=SUM(F5:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "SUM range misses a row. The formula should be =SUM(G5:G7) instead of =SUM(G5:G7).",
+    "fix": "=SUM(G5:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!A9",
+    "problem": "The formula references a cell that is not defined. The formula should be =B7*Inputs!$B$7 instead of =G7*Inputs!$B$7.",
+    "fix": "=B7*Inputs!$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!A11",
+    "problem": "The formula references a cell that is not defined. The formula should be =G7+B9 instead of =G7+B9, but B9 is incorrect as mentioned above.",
+    "fix": "=G7+B7*Inputs!$B$7",
+    "confidence": "high"
+   }
+  ]
+ }
+}

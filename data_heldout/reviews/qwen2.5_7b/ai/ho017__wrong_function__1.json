@@ -1,0 +1,25 @@
+{
+ "key": "55e5587cd5c3d246",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1, but it is =B2*Inputs!B1.",
+    "fix": "Change the formula to =B2*Inputs!$B$1.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "Formula should be =Inputs!$B$2, but it is =Inputs!B2.",
+    "fix": "Change the formula to =Inputs!$B$2.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "Formula should be =MIN(Calculations!E:E), but it is =MAX(Calculations!E:E).",
+    "fix": "Change the formula to =MIN(Calculations!E:E).",
+    "confidence": "high"
+   }
+  ]
+ }
+}

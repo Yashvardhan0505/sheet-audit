@@ -1,0 +1,22 @@
+{
+ "key": "0d4cb232702aa311",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in E2 is correct as it calculates the total camera cost for the first year based on the initial values provided in the Inputs sheet. The subsequent rows follow a pattern that builds upon the previous row's values, and E2 is the base case.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in A3 is correct as it increments the year by 1 from the previous year (A2). This is the correct pattern to follow for each subsequent row to calculate the cost breakdown for each year.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in E10 is correct as it references the previous year's values (D9 and C10) to calculate the total camera cost for the 10th year. This is consistent with the pattern of calculating the total cost based on the previous year's cost and the current year's camera count per site.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

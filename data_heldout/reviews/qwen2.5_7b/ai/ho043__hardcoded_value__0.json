@@ -1,0 +1,19 @@
+{
+ "key": "54abd7ea1a95fb7c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Team Utilization!D2",
+    "problem": "The formula should be an absolute reference to the total GPUs, not a relative one. It should be =($B2*24)-C2.",
+    "fix": "=($B$2*24)-C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!D4",
+    "problem": "The formula should be an absolute reference to the total GPUs, not a relative one. It should be =($B4*24)-C4.",
+    "fix": "=($B$4*24)-C4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

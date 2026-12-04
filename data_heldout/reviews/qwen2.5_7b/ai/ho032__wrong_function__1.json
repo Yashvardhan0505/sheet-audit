@@ -1,0 +1,67 @@
+{
+ "key": "e80167526b002305",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!E5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =E5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$3*24*30 + E5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "The SUM range is incorrect. It should include D5 and D6.",
+    "fix": "Change the formula to =SUM(D5:D6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "The SUM range is incorrect. It should include F5 and F6.",
+    "fix": "Change the formula to =SUM(F5:F6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "The AVERAGE range is incorrect. It should include G5 and G6.",
+    "fix": "Change the formula to =AVERAGE(G5:G6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!B9",
+    "problem": "The formula references G7, which is not defined in the Power and Cooling Budget sheet. It should reference Inputs!B7.",
+    "fix": "Change the formula to =G7*Inputs!$B$7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!B11",
+    "problem": "The formula references G7, which is not defined in the Power and Cooling Budget sheet. It should reference Inputs!B7.",
+    "fix": "Change the formula to =G7*Inputs!$B$7 + B9",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "key": "71c6b91db5447481",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D3 is correct for the given context. Team B has 30 GPUs and uses 1800 hours, implying that the total possible idle hours (30 GPUs * 24 hours/day) plus the usage hours results in 2520 hours, which is consistent with the formula.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "key": "b6bde84db93a9795",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Revenue!C2",
+    "problem": "The formula should be = -Inputs!$B$5 * E2, but it is missing the negative sign.",
+    "fix": "Change the formula to = -Inputs!$B$5 * E2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Costs!B3",
+    "problem": "The formula should be = Inputs!$B$3 * (1 + Inputs!$B$6), but it is missing the parentheses.",
+    "fix": "Change the formula to = Inputs!$B$3 * (1 + Inputs!$B$6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

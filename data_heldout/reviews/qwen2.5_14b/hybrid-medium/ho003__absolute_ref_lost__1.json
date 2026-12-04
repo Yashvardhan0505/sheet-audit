@@ -1,0 +1,12 @@
+{
+ "key": "dbbe24faf7781472",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in I2 is correct as it initializes the cumulative savings for the first year, while I3 correctly calculates cumulative savings by adding the yearly savings of the second year to the cumulative savings of the first year.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

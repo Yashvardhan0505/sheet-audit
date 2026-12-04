@@ -1,0 +1,19 @@
+{
+ "key": "f2af5cbff34ffbad",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Budget!B6",
+    "problem": "Incorrect reference. The formula should be =Inputs!B5*Inputs!B8 to account for the number of conference days.",
+    "fix": "=Inputs!B5*Inputs!B8",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B10",
+    "problem": "Incorrect formula. The formula should sum all the expenses, but it's currently summing only B3 to B8, missing B9.",
+    "fix": "=SUM(B3:B9)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

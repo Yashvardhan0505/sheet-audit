@@ -1,0 +1,31 @@
+{
+ "key": "ffc7ceeb548cddf7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula references itself, which is incorrect. It should reference Escalations!A2 instead.",
+    "fix": "Change the formula to =Escalations!A2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula references the wrong cell. It should reference Escalations!C2 instead of Escalations!B2.",
+    "fix": "Change the formula to =Escalations!C2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B3",
+    "problem": "The formula references the wrong cell. It should reference Escalations!C3 instead of Escalations!B2.",
+    "fix": "Change the formula to =Escalations!C3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B4",
+    "problem": "The formula references the wrong cell. It should reference Escalations!C4 instead of Escalations!B4.",
+    "fix": "Change the formula to =Escalations!C4*Inputs!$B$3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

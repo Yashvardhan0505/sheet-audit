@@ -1,0 +1,37 @@
+{
+ "key": "8dfd04db5d097d1b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Evaluation!B2",
+    "problem": "The formula should be =Inputs!$B$2*(1+Inputs!$C$2) instead of =Inputs!$B$2*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$2*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!C2",
+    "problem": "The formula should be =Inputs!$B$3*(1+Inputs!$C$3) instead of =Inputs!$B$3*(1+Inputs!$C$3) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$3*(1+Inputs!$C$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!D2",
+    "problem": "The formula should be =Inputs!$B$4*(1+Inputs!$C$4) instead of =Inputs!$B$4*(1+Inputs!$C$4) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$4*(1+Inputs!$C$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!E2",
+    "problem": "The formula should be =Inputs!$B$5*(1+Inputs!$C$5) instead of =Inputs!$B$5*(1+Inputs!$C$5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$5*(1+Inputs!$C$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F2",
+    "problem": "The formula should be =SUM(B2:E2) instead of =SUM(B2:E2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B2:E2)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

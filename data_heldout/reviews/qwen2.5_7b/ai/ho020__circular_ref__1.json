@@ -1,0 +1,31 @@
+{
+ "key": "4e0a70b2d1e52d26",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula should reference the correct cell in the 'January' column, which is B2, not B3.",
+    "fix": "Change the formula to =B2*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C3",
+    "problem": "The formula should reference the correct cell in the 'January' column, which is B3, not B4.",
+    "fix": "Change the formula to =B3*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C4",
+    "problem": "The formula should reference the correct cell in the 'January' column, which is B4, not B5.",
+    "fix": "Change the formula to =B4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C5",
+    "problem": "The formula references a non-existent cell B5, which is not defined in the 'Escalations' sheet.",
+    "fix": "Change the formula to =SUM(C2:C4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "key": "89acf54c6ab87c1d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1, not =B2*Inputs!$B$2",
+    "fix": "Change formula to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D2",
+    "problem": "Formula should be =Inputs!$B$2, not =Inputs!$B$2",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Calculations!E2",
+    "problem": "Formula should be =C2+D2, not =C2+D2",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Calculations!C3",
+    "problem": "Formula should be =B3*Inputs!$B$1, not =B3*Inputs!$B$2",
+    "fix": "Change formula to =B3*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!D3",
+    "problem": "Formula should be =Inputs!$B$2, not =Inputs!$B$2",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Calculations!E3",
+    "problem": "Formula should be =C3+D3, not =C3+D3",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "Formula should be =AVERAGE(Calculations!E:E), not =AVERAGE(Calculations!E:E)",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Summary!C2",
+    "problem": "Formula should be =MAX(Calculations!E:E), not =MAX(Calculations!E:E)",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Summary!D2",
+    "problem": "Formula should be =MIN(Calculations!E:E), not =MIN(Calculations!E:E)",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

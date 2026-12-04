@@ -1,0 +1,25 @@
+{
+ "key": "662837ad8dddc581",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Budget!B3",
+    "problem": "The formula should reference Inputs!B2, not Inputs!B3.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B6",
+    "problem": "The formula should reference Inputs!B5, not Inputs!B5.",
+    "fix": "=Inputs!B5",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Budget!B10",
+    "problem": "The formula should include all relevant rows, which means it should be =SUM(B3:B8).",
+    "fix": "=SUM(B3:B8)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

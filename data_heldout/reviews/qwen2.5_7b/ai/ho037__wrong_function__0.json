@@ -1,0 +1,61 @@
+{
+ "key": "47fb6dc1088fe03b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is incorrectly set to 0.",
+    "fix": "=Inputs!$B$11",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the job count growth rate.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is set to 0.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H2",
+    "problem": "The formula should be =SUM(B2:G2), but it is set to 0.",
+    "fix": "=SUM(B2:G2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H7",
+    "problem": "The formula should be =SUM(B7:G7), but it is set to 0.",
+    "fix": "=SUM(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H8",
+    "problem": "The formula should be =AVERAGE(B7:G7), but it is set to 0.",
+    "fix": "=AVERAGE(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H9",
+    "problem": "The formula should be =MAX(B7:G7), but it is set to 0.",
+    "fix": "=MAX(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H10",
+    "problem": "The formula should be =MIN(B7:G7), but it is set to 0.",
+    "fix": "=MIN(B7:G7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

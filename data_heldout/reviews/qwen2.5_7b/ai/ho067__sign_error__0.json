@@ -1,0 +1,19 @@
+{
+ "key": "c26a05bf43a97b69",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Breakdown!B2",
+    "problem": "Formula should be =Inputs!B4*(1+Inputs!B5)^A2, but it is =Inputs!B4*(1+Inputs!B5)^A2-1",
+    "fix": "=Inputs!B4*(1+Inputs!B5)^A2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!E2",
+    "problem": "Formula should be =B2*C2*D2, but it is =B2*C2*D2",
+    "fix": "No change needed, but the formula is redundant as it is the same as the previous row",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

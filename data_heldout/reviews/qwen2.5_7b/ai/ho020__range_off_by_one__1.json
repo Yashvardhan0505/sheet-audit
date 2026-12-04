@@ -1,0 +1,37 @@
+{
+ "key": "d020a815ab6dfec8",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =Inputs!$B$2 if the intention is to use the initial value, or reference the previous month's value if the escalation rate should be applied cumulatively.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula references the wrong cell in the Escalations sheet. It should reference the correct month's value.",
+    "fix": "Change the formula to =Escalations!C2 if the intention is to use the February value, or adjust as needed based on the correct month.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B3",
+    "problem": "The formula references the wrong cell in the Escalations sheet. It should reference the correct month's value.",
+    "fix": "Change the formula to =Escalations!C3 if the intention is to use the February value, or adjust as needed based on the correct month.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B4",
+    "problem": "The formula references the wrong cell in the Escalations sheet. It should reference the correct month's value.",
+    "fix": "Change the formula to =Escalations!C4 if the intention is to use the February value, or adjust as needed based on the correct month.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B5",
+    "problem": "The formula references the wrong cells in the Escalations sheet. It should reference the correct months' values.",
+    "fix": "Change the formula to =SUM(Escalations!C2:C4) if the intention is to sum the February values, or adjust as needed based on the correct months.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

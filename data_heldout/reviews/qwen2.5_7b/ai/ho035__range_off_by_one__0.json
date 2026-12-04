@@ -1,0 +1,43 @@
+{
+ "key": "78be95839c28d6ea",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G3",
+    "problem": "The formula should be =F3*Inputs!$B$3, but it is missing the 'F' part, making it =D3*Inputs!$B$3.",
+    "fix": "=F3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H3",
+    "problem": "The formula should be =G3*Inputs!$C$3, but it is missing the 'G' part, making it =F3*Inputs!$C$3.",
+    "fix": "=G3*Inputs!$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I3",
+    "problem": "The formula should be =G3+H3, but it is missing the 'H' part, making it =F3+G3.",
+    "fix": "=G3+H3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "The formula should be =SUM(G3:G5), but it is missing the last row, making it =SUM(G3:G4).",
+    "fix": "=SUM(G3:G5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H6",
+    "problem": "The formula should be =SUM(H3:H5), but it is missing the last row, making it =SUM(H3:H4).",
+    "fix": "=SUM(H3:H5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I6",
+    "problem": "The formula should be =SUM(I3:I5), but it is missing the last row, making it =SUM(I3:I4).",
+    "fix": "=SUM(I3:I5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

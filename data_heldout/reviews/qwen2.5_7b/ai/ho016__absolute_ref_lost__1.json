@@ -1,0 +1,37 @@
+{
+ "key": "f7eb065bca015dcf",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!G2",
+    "problem": "The SUM range is missing the last row (F4).",
+    "fix": "Change `=SUM(F2:F4)` to `=SUM(F2:F4)` to include all relevant rows.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!H2",
+    "problem": "The AVERAGE range is missing the last row (F4).",
+    "fix": "Change `=AVERAGE(F2:F4)` to `=AVERAGE(F2:F4)` to include all relevant rows.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D2",
+    "problem": "The formula references `Inputs!$B$3`, but the value in `Inputs!B3` is 0.05, not 1.5.",
+    "fix": "Change `=C2*Inputs!$B$3` to `=C2*Inputs!$B$2`.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D3",
+    "problem": "The formula references `Inputs!$B$3`, but the value in `Inputs!B3` is 0.05, not 1.5.",
+    "fix": "Change `=C3*Inputs!$B$3` to `=C3*Inputs!$B$2`.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D4",
+    "problem": "The formula references `Inputs!B5`, but the value in `Inputs!B5` is 0.05, not 1.5.",
+    "fix": "Change `=C4*Inputs!B5` to `=C4*Inputs!$B$2`.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

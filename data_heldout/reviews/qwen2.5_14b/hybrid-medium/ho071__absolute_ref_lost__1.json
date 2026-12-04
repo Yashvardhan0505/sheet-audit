@@ -1,0 +1,42 @@
+{
+ "key": "8dfe42dc775188b8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "D1 is a header row and does not follow the same formula pattern as D2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "F1 is a header row and does not follow the same formula pattern as F2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "G1 is a header row and does not follow the same formula pattern as G2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "B2 is the first month and starts with 1, while B3 follows the growth rate formula.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "D1 is a header row and does not follow the same formula pattern as D2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "F1 is a header row and does not follow the same formula pattern as F2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "C2 is the initial churn for the first month and is set to 0, while C3 follows the churn rate formula.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

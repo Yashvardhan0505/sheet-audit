@@ -1,0 +1,25 @@
+{
+ "key": "baaac7fa1d16b0e4",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Team Utilization!D2",
+    "problem": "The formula should be an absolute reference to the total GPUs, not a relative one.",
+    "fix": "=($B$2*24)-C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!E2",
+    "problem": "The formula should use the correct reference to the hourly GPU cost and idle cost per GPU hour.",
+    "fix": "=C2*Inputs!$B$2+(D2*Inputs!$B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!G2",
+    "problem": "The formula should sum the costs for all teams, not just the current row.",
+    "fix": "=SUM(E2:E4)",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

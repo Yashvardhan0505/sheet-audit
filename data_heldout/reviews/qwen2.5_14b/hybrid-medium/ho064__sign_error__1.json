@@ -1,0 +1,12 @@
+{
+ "key": "57c532b452ec4261",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in A7 (=A6-1) breaks the pattern of incrementing the year by 1. However, it does not affect the final total calculation since B7 still references the same total cost as B6.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

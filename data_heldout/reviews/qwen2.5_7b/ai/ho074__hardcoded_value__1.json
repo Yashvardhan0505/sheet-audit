@@ -1,0 +1,25 @@
+{
+ "key": "77f28cdf77d7e2ec",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!B2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!B2.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!C2.",
+    "fix": "=Inputs!C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The formula should be MIN instead of MAX to find the minimum cost per pass over the years.",
+    "fix": "=MIN(D3:D5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

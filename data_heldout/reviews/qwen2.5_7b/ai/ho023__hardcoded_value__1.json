@@ -1,0 +1,25 @@
+{
+ "key": "bb73a210d1aae8f6",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Inputs!B3",
+    "problem": "The value is a formula (}=0.15) instead of a plain number (0.15).",
+    "fix": "Change the formula to a plain number: 0.15",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Results!D5",
+    "problem": "The formula should be an absolute reference to the conversion rate in the control group, but it's not.",
+    "fix": "Change the formula to =C5/$B$5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Results!D6",
+    "problem": "The formula should be an absolute reference to the conversion rate in the test group, but it's not.",
+    "fix": "Change the formula to =C6/$B$6",
+    "confidence": "high"
+   }
+  ]
+ }
+}

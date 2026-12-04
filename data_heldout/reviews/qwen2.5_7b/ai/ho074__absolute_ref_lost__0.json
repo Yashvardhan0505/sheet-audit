@@ -1,0 +1,25 @@
+{
+ "key": "82153ac5cbd42330",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!B2",
+    "problem": "The formula references Inputs!B2, but the initial value in Inputs!B2 is 0. This will result in a total cost of 0 for the first year, which might not be intended.",
+    "fix": "Ensure that the initial value in Inputs!B2 is set to a non-zero value or adjust the formula if the intention is to start with 0.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D3",
+    "problem": "The formula in D3 is `=B3*C3`, but the values in B3 and C3 are both 0, which will result in a total cost of 0 for the first year, which might not be intended.",
+    "fix": "Ensure that the initial values in B3 and C3 are set to non-zero values or adjust the formula if the intention is to start with 0.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The formula in D7 is `=AVERAGE(D3:D5)`, but the values in D3, D4, and D5 are all 0, which will result in an average of 0, which might not be intended.",
+    "fix": "Ensure that the initial values in D3, D4, and D5 are set to non-zero values or adjust the formula if the intention is to start with 0.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

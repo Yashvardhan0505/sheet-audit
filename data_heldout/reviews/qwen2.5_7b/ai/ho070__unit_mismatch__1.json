@@ -1,0 +1,25 @@
+{
+ "key": "c8d02fce0d2eda29",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Comparison!D4",
+    "problem": "The formula should be =B4-C4, but it is =D4-C4. This will result in an incorrect net cost savings calculation.",
+    "fix": "=B4-C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!E4",
+    "problem": "The formula should be =D4/(1+Inputs!$G$3)^A4, but it is =E4. This will result in an incorrect NPV calculation.",
+    "fix": "=D4/(1+Inputs!$G$3)^A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!E7",
+    "problem": "The formula should be =SUM(E4:E7), but it is =E6. This will result in an incorrect total NPV of cost savings calculation.",
+    "fix": "=SUM(E4:E7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

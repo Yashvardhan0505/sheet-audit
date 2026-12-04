@@ -1,0 +1,31 @@
+{
+ "key": "a58ab5e938c17e49",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula should reference the correct input cell for the monthly power cost calculation. It should be =B5*Inputs!$B$4*24*30 instead of =B5*Inputs!$B$3*24*30.",
+    "fix": "=B5*Inputs!$B$4*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "The SUM function should include the correct range. It should be =SUM(D5:D6, D7) instead of =SUM(D5:D6).",
+    "fix": "=SUM(D5:D6, D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "The SUM function should include the correct range. It should be =SUM(F5:F6, F7) instead of =SUM(F5:F5).",
+    "fix": "=SUM(F5:F6, F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "The SUM function should include the correct range. It should be =SUM(G5:G6, G7) instead of =SUM(G5:G5).",
+    "fix": "=SUM(G5:G6, G7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

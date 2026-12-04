@@ -1,0 +1,12 @@
+{
+ "key": "9bf4b86ee49a827c",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in F5 uses AVERAGE instead of SUM, which is a different aggregation method and not necessarily a mistake. It could be intended to show the average score across models for that month.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

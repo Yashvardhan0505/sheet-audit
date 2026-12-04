@@ -1,0 +1,37 @@
+{
+ "key": "8a723467fb5c8b77",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "SUM function includes a row that does not have a formula, causing a recursion error.",
+    "fix": "Adjust the range to exclude the row that does not have a formula, e.g., =SUM(D5:D6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "The range in the SUM function is incorrect, missing the row that has a formula.",
+    "fix": "Adjust the range to include the row that has a formula, e.g., =SUM(F5:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "The range in the SUM function is incorrect, missing the row that has a formula.",
+    "fix": "Adjust the range to include the row that has a formula, e.g., =SUM(G5:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!B9",
+    "problem": "The formula multiplies the total annual cost by the annual maintenance cost as a percentage of the total power cost, which is incorrect. It should multiply by the annual power cost.",
+    "fix": "Change the formula to =G7*B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!B11",
+    "problem": "The formula adds the total annual cost and the total annual maintenance cost, which is incorrect. It should add the total annual cost and the annual maintenance cost.",
+    "fix": "Change the formula to =B10+B9",
+    "confidence": "high"
+   }
+  ]
+ }
+}

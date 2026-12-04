@@ -1,0 +1,49 @@
+{
+ "key": "753f797e09eee75b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!F3",
+    "problem": "The formula should be =D3*E3, but it is missing the multiplication operator.",
+    "fix": "=D3*E3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G3",
+    "problem": "The formula should reference Inputs!$B$3, but it references Inputs!$B$2.",
+    "fix": "=F3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H3",
+    "problem": "The formula should reference Inputs!$C$2, but it references Inputs!$C$3.",
+    "fix": "=F3*Inputs!$C$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I3",
+    "problem": "The formula should be =G3+H3, but it is missing the addition operator.",
+    "fix": "=G3+H3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "The formula should reference Inputs!$B$3, but it references Inputs!$B$2.",
+    "fix": "=SUM(G3:G5)*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H6",
+    "problem": "The formula should reference Inputs!$C$2, but it references Inputs!$C$3.",
+    "fix": "=SUM(H3:H5)*Inputs!$C$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I6",
+    "problem": "The formula should be =SUM(I3:I5), but it is missing the SUM function.",
+    "fix": "=SUM(I3:I5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

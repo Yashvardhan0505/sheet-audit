@@ -1,0 +1,31 @@
+{
+ "key": "e21b7330fa53a3d6",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Breakdown!B2",
+    "problem": "The formula should be =Inputs!B4*(1+Inputs!B5)^A2, but it is incorrectly set to =Inputs!B4*(1+Inputs!B5)^A2-1, which results in -1. This is likely a mistake as it should start from 1.",
+    "fix": "=Inputs!B4*(1+Inputs!B5)^A2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!C2",
+    "problem": "The formula should be =Inputs!B6*(1+Inputs!B7)^(A2-1), but it is incorrectly set to =Inputs!B6*(1+Inputs!B7)^(A2-1), which results in 0. This is likely a mistake as it should start from the initial value.",
+    "fix": "=Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!D2",
+    "problem": "The formula should be =Inputs!B2*(1+Inputs!B3)^(A2-1), but it is incorrectly set to =Inputs!B2*(1+Inputs!B3)^(A2-1), which results in 0. This is likely a mistake as it should start from the initial value.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!E2",
+    "problem": "The formula should be =B2*C2*D2, but it is incorrectly set to =B2*C2*D2, which results in 0. This is likely a mistake as it should start from the initial value.",
+    "fix": "=B2*C2*D2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

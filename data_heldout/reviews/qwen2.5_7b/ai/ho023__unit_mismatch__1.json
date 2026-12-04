@@ -1,0 +1,25 @@
+{
+ "key": "55007090fb70692f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "B6",
+    "problem": "The conversion rate should be 0.18, not 180.",
+    "fix": "Change the formula to =C6/B6 -> 0.18",
+    "confidence": "high"
+   },
+   {
+    "cell": "D8",
+    "problem": "The formula should calculate the difference in conversion rates, not just the difference in percentages.",
+    "fix": "Change the formula to =(D6-D5)*100/D5 -> 20",
+    "confidence": "high"
+   },
+   {
+    "cell": "B12",
+    "problem": "The formula should compare the uplift to the goal, not just the uplift itself.",
+    "fix": "Change the formula to =IF(D8>=B$10,\"Success\",\"Fail\") -> \"Success\"",
+    "confidence": "high"
+   }
+  ]
+ }
+}

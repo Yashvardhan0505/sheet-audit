@@ -1,0 +1,25 @@
+{
+ "key": "901d2b276cdf8190",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Monthly Storage Cost!A4",
+    "problem": "The formula should be =A3+1 instead of =A3+1 -> 1",
+    "fix": "=A3+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Yearly Storage Cost!A7",
+    "problem": "The formula should be =A6+1 instead of =A6+1 -> 8",
+    "fix": "=A6+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Yearly Storage Cost!B17",
+    "problem": "The formula should be =SUM(B3:B15) instead of =SUM(B3:B16)",
+    "fix": "=SUM(B3:B15)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

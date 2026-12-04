@@ -1,0 +1,17 @@
+{
+ "key": "087fb7b075260ab8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in D4 correctly calculates the net cost savings for year 0, and D5 should indeed be the same as D4 since the costs and savings are assumed to remain constant over the years.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in E4 correctly calculates the NPV of cost savings for year 0 using the discount rate, and E5 should indeed be the same as E4 since the cost savings and discount rate are assumed to remain constant over the years.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

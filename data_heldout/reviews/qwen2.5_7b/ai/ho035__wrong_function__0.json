@@ -1,0 +1,31 @@
+{
+ "key": "53e8b70da34e129f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G3",
+    "problem": "The formula should be =F3*Inputs!$B$3, but it is missing the 'F' part, making it =D3*Inputs!$B$3.",
+    "fix": "Change the formula to =F3*Inputs!$B$3.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H3",
+    "problem": "The formula should be =G3*Inputs!$C$3, but it is missing the 'G' part, making it =F3*Inputs!$C$3.",
+    "fix": "Change the formula to =G3*Inputs!$C$3.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I3",
+    "problem": "The formula should be =G3+H3, but it is missing the 'H' part, making it =F3+G3.",
+    "fix": "Change the formula to =G3+H3.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "The formula should be =AVERAGE(G3:G5), but it is missing the 'G' part, making it =AVERAGE(F3:G5).",
+    "fix": "Change the formula to =AVERAGE(G3:G5).",
+    "confidence": "high"
+   }
+  ]
+ }
+}

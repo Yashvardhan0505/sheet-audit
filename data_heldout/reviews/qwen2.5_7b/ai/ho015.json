@@ -1,0 +1,49 @@
+{
+ "key": "af2a6a7cda45584a",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Budget!B3",
+    "problem": "The formula should reference the 'Flight Cost' input, not the value directly.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B4",
+    "problem": "The formula should reference the 'Hotel Cost per Night' input and multiply by the number of nights, not the number of conference days.",
+    "fix": "=Inputs!B3*Inputs!B9",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B5",
+    "problem": "The formula should reference the 'Conference Fee' input, not the value directly.",
+    "fix": "=Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B6",
+    "problem": "The formula should reference the 'Transport to/from Venue' input, not the value directly.",
+    "fix": "=Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B7",
+    "problem": "The formula should reference the 'Meals per Day' input and multiply by the number of conference days, not the number of nights.",
+    "fix": "=Inputs!B6*Inputs!B8",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B8",
+    "problem": "The formula should reference the 'Miscellaneous Expenses' input, not the value directly.",
+    "fix": "=Inputs!B7",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B10",
+    "problem": "The formula should sum all the costs, but it is missing the 'Miscellaneous Expenses' row.",
+    "fix": "=SUM(B3:B8)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

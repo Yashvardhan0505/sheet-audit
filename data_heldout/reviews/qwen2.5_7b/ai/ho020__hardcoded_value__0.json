@@ -1,0 +1,73 @@
+{
+ "key": "671055dc036dd7e1",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =Inputs!$B$2 if the initial value is meant to be from the input, or reference the previous month's value if it's meant to be cumulative.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =Inputs!$B$2 if the initial value is meant to be from the input, or reference the previous month's value if it's meant to be cumulative.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =Inputs!$B$2 if the initial value is meant to be from the input, or reference the previous month's value if it's meant to be cumulative.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C5",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =SUM(C2:C4) if the intention is to sum the values from February to March.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D5",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or the input value.",
+    "fix": "Change the formula to =SUM(D2:D4) if the intention is to sum the values from February to March.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula references the wrong cell. It should reference the value from the Escalations sheet.",
+    "fix": "Change the formula to =Escalations!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C2",
+    "problem": "The formula references the wrong cell. It should reference the value from the Escalations sheet.",
+    "fix": "Change the formula to =Escalations!B2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D2",
+    "problem": "The formula references the wrong cell. It should reference the value from the Escalations sheet.",
+    "fix": "Change the formula to =Escalations!B2*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B5",
+    "problem": "The formula references the wrong cell. It should reference the value from the Escalations sheet.",
+    "fix": "Change the formula to =SUM(Escalations!B2:B4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C5",
+    "problem": "The formula references the wrong cell. It should reference the value from the Escalations sheet.",
+    "fix": "Change the formula to =SUM(Escalations!C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D5",
+    "problem": "The formula references the wrong cell. It should reference the value from the Escalations sheet.",
+    "fix": "Change the formula to =SUM(Escalations!D2:D4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

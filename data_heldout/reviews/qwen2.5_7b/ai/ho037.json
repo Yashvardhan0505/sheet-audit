@@ -1,0 +1,97 @@
+{
+ "key": "351fb636c80566b6",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs. It should be =Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0 to correctly calculate the number of jobs for January.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is missing the initial job runtime. It should be =Inputs!$B$11 to correctly calculate the job runtime for January.",
+    "fix": "=Inputs!$B$11",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the initial daily job cost. It should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*(1+Inputs!$B$5)^0 to correctly calculate the daily job cost for January.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!H2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5, but it is missing the initial total monthly cost. It should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5*(1+Inputs!$B$5)^0 to correctly calculate the total monthly cost for January.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should be =SUM(Runtime!C2:C7), but it is missing the initial number of jobs. It should be =SUM(Runtime!C2:C7) to correctly calculate the total number of jobs.",
+    "fix": "=SUM(Runtime!C2:C7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B3",
+    "problem": "The formula should be =SUM(Runtime!D2:D7), but it is missing the initial job runtime. It should be =SUM(Runtime!D2:D7) to correctly calculate the total job runtime.",
+    "fix": "=SUM(Runtime!D2:D7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B4",
+    "problem": "The formula should be =SUM(Runtime!E2:E7), but it is missing the initial daily job runtime. It should be =SUM(Runtime!E2:E7) to correctly calculate the total daily job runtime.",
+    "fix": "=SUM(Runtime!E2:E7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B5",
+    "problem": "The formula should be =SUM(Runtime!F2:F7), but it is missing the initial job frequency per day. It should be =SUM(Runtime!F2:F7) to correctly calculate the total job frequency per day.",
+    "fix": "=SUM(Runtime!F2:F7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B6",
+    "problem": "The formula should be =SUM(Runtime!G2:G7), but it is missing the initial daily job cost. It should be =SUM(Runtime!G2:G7) to correctly calculate the total daily job cost.",
+    "fix": "=SUM(Runtime!G2:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B7",
+    "problem": "The formula should be =SUM(Runtime!H2:H7), but it is missing the initial total monthly cost. It should be =SUM(Runtime!H2:H7) to correctly calculate the total monthly cost.",
+    "fix": "=SUM(Runtime!H2:H7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H2",
+    "problem": "The formula should be =SUM(B2:G2), but it is missing the initial total. It should be =SUM(B2:G2) to correctly calculate the total.",
+    "fix": "=SUM(B2:G2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H7",
+    "problem": "The formula should be =SUM(B7:G7), but it is missing the initial total. It should be =SUM(B7:G7) to correctly calculate the total.",
+    "fix": "=SUM(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H8",
+    "problem": "The formula should be =AVERAGE(B7:G7), but it is missing the initial average. It should be =AVERAGE(B7:G7) to correctly calculate the average.",
+    "fix": "=AVERAGE(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H9",
+    "problem": "The formula should be =MAX(B7:G7), but it is missing the initial maximum. It should be =MAX(B7:G7) to correctly calculate the maximum.",
+    "fix": "=MAX(B7:G7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H10",
+    "problem": "The formula should be =MIN(B7:G7), but it is missing the initial minimum. It should be =MIN(B7:G7) to correctly calculate the minimum.",
+    "fix": "=MIN(B7:G7)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

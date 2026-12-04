@@ -1,0 +1,25 @@
+{
+ "key": "1e5fb06272854dd0",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Team Utilization!D2",
+    "problem": "The formula should use the correct growth rate from Inputs!$B$4, not Inputs!$B$3.",
+    "fix": "Change the formula to =($B2*24)-C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Team Utilization!E3",
+    "problem": "The formula should use the correct idle cost per GPU hour from Inputs!$B$3, not Inputs!B4.",
+    "fix": "Change the formula to =(C3*Inputs!$B$2)+(D3*Inputs!$B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Team Utilization!G2",
+    "problem": "The formula should sum the total cost for all teams, not just Team A.",
+    "fix": "Change the formula to =SUM(E2:E4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

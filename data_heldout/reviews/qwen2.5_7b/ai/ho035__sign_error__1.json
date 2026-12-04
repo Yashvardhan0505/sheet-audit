@@ -1,0 +1,19 @@
+{
+ "key": "c3c385ba39e03f77",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!D3",
+    "problem": "The formula should be =C3-B3 to calculate the number of upgrades needed, but it is =C3+B3.",
+    "fix": "Change the formula to =C3-B3.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "The formula should be =SUM(G3:G5)*Inputs!$B$3 to correctly apply the hourly rate to the total effort, but it is missing the multiplication.",
+    "fix": "Change the formula to =SUM(G3:G5)*Inputs!$B$3.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

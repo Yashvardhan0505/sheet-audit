@@ -1,0 +1,55 @@
+{
+ "key": "4b60446c9405275b",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is currently set to =Inputs!$B$10*(1+Inputs!$B$7)^0 -> 0. The -> 0 is unnecessary and should be removed.",
+    "fix": "Remove the -> 0 from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11 -> 0, but it is currently set to =Inputs!$B$11. The -> 0 is unnecessary and should be removed.",
+    "fix": "Remove the -> 0 from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is currently set to =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5 -> 0. The -> 0 is unnecessary and should be removed.",
+    "fix": "Remove the -> 0 from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H2",
+    "problem": "The formula should be =SUM(B2:G2), but it is currently set to =SUM(B2:G2) -> '#EXC RecursionError: Do you need to use cycles=True?'. The -> '#EXC RecursionError: Do you need to use cycles=True?' is unnecessary and should be removed.",
+    "fix": "Remove the -> '#EXC RecursionError: Do you need to use cycles=True?' from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H7",
+    "problem": "The formula should be =SUM(B7:G7), but it is currently set to =SUM(B7:G7) -> '#EXC RecursionError: Do you need to use cycles=True?'. The -> '#EXC RecursionError: Do you need to use cycles=True?' is unnecessary and should be removed.",
+    "fix": "Remove the -> '#EXC RecursionError: Do you need to use cycles=True?' from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H8",
+    "problem": "The formula should be =AVERAGE(B7:G7), but it is currently set to =AVERAGE(B7:G7) -> '#EXC RecursionError: Do you need to use cycles=True?'. The -> '#EXC RecursionError: Do you need to use cycles=True?' is unnecessary and should be removed.",
+    "fix": "Remove the -> '#EXC RecursionError: Do you need to use cycles=True?' from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H9",
+    "problem": "The formula should be =MAX(B7:G7), but it is currently set to =MAX(B7:G7) -> '#EXC RecursionError: Do you need to use cycles=True?'. The -> '#EXC RecursionError: Do you need to use cycles=True?' is unnecessary and should be removed.",
+    "fix": "Remove the -> '#EXC RecursionError: Do you need to use cycles=True?' from the formula.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!H10",
+    "problem": "The formula should be =MIN(B7:G7), but it is currently set to =MIN(B7:G7) -> '#EXC RecursionError: Do you need to use cycles=True?'. The -> '#EXC RecursionError: Do you need to use cycles=True?' is unnecessary and should be removed.",
+    "fix": "Remove the -> '#EXC RecursionError: Do you need to use cycles=True?' from the formula.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

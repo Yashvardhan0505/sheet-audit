@@ -1,0 +1,22 @@
+{
+ "key": "fa1abc891d8d7fd0",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in B4 correctly calculates the on-premise total cost for year 0, and subsequent years (B5, B6, B7) should reference the previous year's value, which is correct as B5 = B4.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "The formula in D4 correctly calculates the net cost savings for year 0, and subsequent years (D5, D6, D7) should reference the previous year's value, which is correct as D5 = D4.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "The formula in E4 correctly calculates the NPV of cost savings for year 0, and subsequent years (E5, E6, E7) should reference the previous year's value, which is correct as E5 = E4.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

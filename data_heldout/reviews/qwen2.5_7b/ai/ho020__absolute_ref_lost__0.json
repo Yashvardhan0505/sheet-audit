@@ -1,0 +1,37 @@
+{
+ "key": "c19ad97b0cef9f9f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!D4",
+    "problem": "Formula should be =C4*(1+Inputs!$B$2) instead of =C4*(1+Inputs!B4)",
+    "fix": "Change the formula to =C4*(1+Inputs!$B$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C5",
+    "problem": "Formula should be =SUM(C2:C4) instead of =SUM(D2:D4)",
+    "fix": "Change the formula to =SUM(C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B5",
+    "problem": "Formula should be =SUM(B2:B4) instead of =SUM(B2:B4)",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Costs!C5",
+    "problem": "Formula should be =SUM(C2:C4) instead of =SUM(C2:C4)",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Costs!D5",
+    "problem": "Formula should be =SUM(D2:D4) instead of =SUM(D2:D4)",
+    "fix": "No change needed, formula is correct",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "key": "bae7a9aebeb48234",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!G4",
+    "problem": "The formula should be =F4*Inputs!$B$3, but it is missing the dollar sign before B, making it relative.",
+    "fix": "Change the formula to =F4*$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H4",
+    "problem": "The formula should be =G4*Inputs!$C$3, but it is missing the dollar sign before C, making it relative.",
+    "fix": "Change the formula to =G4*$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I6",
+    "problem": "The formula should be =SUM(I3:I5), but it is missing the dollar sign before 3, making it relative.",
+    "fix": "Change the formula to =SUM($I$3:$I$5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

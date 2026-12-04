@@ -1,0 +1,25 @@
+{
+ "key": "e497810b250c2003",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Team Utilization!D2",
+    "problem": "The formula should be =($B2*24)-C2, but it is missing the subtraction sign.",
+    "fix": "Change the formula to =($B2*24)-C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!D3",
+    "problem": "The formula should be =($B3*24)-C3, but it is missing the subtraction sign.",
+    "fix": "Change the formula to =($B3*24)-C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!D4",
+    "problem": "The formula should be =($B4*24)-C4, but it is missing the subtraction sign.",
+    "fix": "Change the formula to =($B4*24)-C4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "key": "37efa6ffb07ffadb",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!G2",
+    "problem": "The SUM range is missing the last row (F4). It should be =SUM(F2:F4)",
+    "fix": "Change the formula to =SUM(F2:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!H2",
+    "problem": "The AVERAGE range is missing the last row (F4). It should be =AVERAGE(F2:F4)",
+    "fix": "Change the formula to =AVERAGE(F2:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!D2, D3, D4",
+    "problem": "The formula references a non-absolute cell (C2, C3, C4) which will shift when copied. It should be =C2*Inputs!$B$3, =C3*Inputs!$B$3, =C4*Inputs!$B$3",
+    "fix": "Change the formula to use absolute references: =C2*Inputs!$B$3, =C3*Inputs!$B$3, =C4*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!E2, E3, E4",
+    "problem": "The formula references a non-absolute cell (B2, B3, B4) which will shift when copied. It should be =C2*Inputs!$B$2, =C3*Inputs!$B$2, =C4*Inputs!$B$2",
+    "fix": "Change the formula to use absolute references: =C2*Inputs!$B$2, =C3*Inputs!$B$2, =C4*Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: ServiceOwnershipMatrix!F2, F3, F4",
+    "problem": "The formula references a non-absolute cell (E2, E3, E4) which will shift when copied. It should be =C2*Inputs!$B$2*E2/100, =C3*Inputs!$B$2*E3/100, =C4*Inputs!$B$2*E4/100",
+    "fix": "Change the formula to use absolute references: =C2*Inputs!$B$2*E2/100, =C3*Inputs!$B$2*E3/100, =C4*Inputs!$B$2*E4/100",
+    "confidence": "high"
+   }
+  ]
+ }
+}

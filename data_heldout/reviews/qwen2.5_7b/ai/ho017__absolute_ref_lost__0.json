@@ -1,0 +1,31 @@
+{
+ "key": "16096dbfc3dcc3ce",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Calculations!C2",
+    "problem": "Formula should be =B2*Inputs!$B$1 to correctly calculate the variable cost based on the send volume and variable cost per 1,000 emails.",
+    "fix": "Change the formula to =B2*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!B3",
+    "problem": "Formula should be =B2*(1+Inputs!$B$3) to correctly calculate the send volume with growth.",
+    "fix": "Change the formula to =B2*(1+Inputs!$B$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Calculations!C3",
+    "problem": "Formula should be =B3*Inputs!$B$1 to correctly calculate the variable cost based on the updated send volume and variable cost per 1,000 emails.",
+    "fix": "Change the formula to =B3*Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Summary!B2",
+    "problem": "The formula should calculate the average of the total cost over multiple months, but currently, it's set to 0. Assuming the intention is to calculate the average, the formula should be =AVERAGE(Calculations!E:E).",
+    "fix": "Ensure the formula is =AVERAGE(Calculations!E:E)",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "key": "5d953e78b38f5f09",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Floor Costs!B3",
+    "problem": "The formula references Inputs!B1, but B1 is 'Rate of Printer' and should be a numerical value. This is likely a mistake.",
+    "fix": "Change the formula to =Inputs!B1*Inputs!A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!C3",
+    "problem": "The formula is 0, but it should be referencing Inputs!B2*Inputs!B5, which is the rate of Print-Server multiplied by the number of Print-Servers per floor.",
+    "fix": "Change the formula to =Inputs!B2*Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!D3",
+    "problem": "The formula is 0, but it should be the sum of the printer and print-server costs per floor multiplied by the annual maintenance rate.",
+    "fix": "Change the formula to = (Inputs!B1*Inputs!A4 + Inputs!B2*Inputs!A5) * Inputs!A3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!F3",
+    "problem": "The formula is summing the costs of only one floor, but it should be summing the costs of all floors.",
+    "fix": "Change the formula to =SUM(B3:B6)/4",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Floor Costs!E4, E5, E6",
+    "problem": "These cells are using the wrong formula. They should be calculating the total cost for each floor, not just the maintenance cost.",
+    "fix": "Change the formula to =B4+C4+D4 for E4, =B5+C5+D5 for E5, and =B6+C6+D6 for E6",
+    "confidence": "high"
+   }
+  ]
+ }
+}

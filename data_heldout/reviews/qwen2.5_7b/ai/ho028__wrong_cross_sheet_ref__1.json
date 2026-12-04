@@ -1,0 +1,157 @@
+{
+ "key": "62fb23f2290c2bc7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Evaluation!B2",
+    "problem": "The formula should be =Inputs!$B$2*(1+Inputs!$C$2) instead of =Inputs!$B$2*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$2*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!C2",
+    "problem": "The formula should be =Inputs!$B$3*(1+Inputs!$C$3) instead of =Inputs!$B$5*(1+Inputs!$C$5). The reference to Model D is incorrect.",
+    "fix": "=Inputs!$B$3*(1+Inputs!$C$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!D2",
+    "problem": "The formula should be =Inputs!$B$4*(1+Inputs!$C$4) instead of =Inputs!$B$5*(1+Inputs!$C$4). The reference to Model D is incorrect.",
+    "fix": "=Inputs!$B$4*(1+Inputs!$C$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!E2",
+    "problem": "The formula should be =Inputs!$B$5*(1+Inputs!$C$5) instead of =Inputs!$B$5*(1+Inputs!$C$5). The reference to Model D is redundant.",
+    "fix": "=Inputs!$B$5*(1+Inputs!$C$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F2",
+    "problem": "The formula should be =SUM(B2:E2) instead of =SUM(B2:E2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B2:E2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!B3",
+    "problem": "The formula should be =B2*(1+Inputs!$C$2) instead of =B2*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=B2*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!C3",
+    "problem": "The formula should be =C2*(1+Inputs!$C$3) instead of =C2*(1+Inputs!$C$3) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=C2*(1+Inputs!$C$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!D3",
+    "problem": "The formula should be =D2*(1+Inputs!$C$4) instead of =D2*(1+Inputs!$C$4) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=D2*(1+Inputs!$C$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!E3",
+    "problem": "The formula should be =E2*(1+Inputs!$C$5) instead of =E2*(1+Inputs!$C$5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=E2*(1+Inputs!$C$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F3",
+    "problem": "The formula should be =SUM(B3:E3) instead of =SUM(B3:E3) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B3:E3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!B4",
+    "problem": "The formula should be =B3*(1+Inputs!$C$2) instead of =B3*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=B3*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!C4",
+    "problem": "The formula should be =C3*(1+Inputs!$C$3) instead of =C3*(1+Inputs!$C$3) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=C3*(1+Inputs!$C$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!D4",
+    "problem": "The formula should be =D3*(1+Inputs!$C$4) instead of =D3*(1+Inputs!$C$4) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=D3*(1+Inputs!$C$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!E4",
+    "problem": "The formula should be =E3*(1+Inputs!$C$5) instead of =E3*(1+Inputs!$C$5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=E3*(1+Inputs!$C$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F4",
+    "problem": "The formula should be =SUM(B4:E4) instead of =SUM(B4:E4) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B4:E4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!B5",
+    "problem": "The formula should be =B4*(1+Inputs!$C$2) instead of =B4*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=B4*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!C5",
+    "problem": "The formula should be =C4*(1+Inputs!$C$3) instead of =C4*(1+Inputs!$C$3) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=C4*(1+Inputs!$C$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!D5",
+    "problem": "The formula should be =D4*(1+Inputs!$C$4) instead of =D4*(1+Inputs!$C$4) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=D4*(1+Inputs!$C$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!E5",
+    "problem": "The formula should be =E4*(1+Inputs!$C$5) instead of =E4*(1+Inputs!$C$5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=E4*(1+Inputs!$C$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F5",
+    "problem": "The formula should be =SUM(B5:E5) instead of =SUM(B5:E5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B5:E5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!B6",
+    "problem": "The formula should be =B5*(1+Inputs!$C$2) instead of =B5*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=B5*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!C6",
+    "problem": "The formula should be =C5*(1+Inputs!$C$3) instead of =C5*(1+Inputs!$C$3) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=C5*(1+Inputs!$C$3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!D6",
+    "problem": "The formula should be =D5*(1+Inputs!$C$4) instead of =D5*(1+Inputs!$C$4) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=D5*(1+Inputs!$C$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!E6",
+    "problem": "The formula should be =E5*(1+Inputs!$C$5) instead of =E5*(1+Inputs!$C$5) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=E5*(1+Inputs!$C$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F6",
+    "problem": "The formula should be =SUM(B6:E6) instead of =SUM(B6:E6) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B6:E6)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

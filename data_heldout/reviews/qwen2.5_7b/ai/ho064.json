@@ -1,0 +1,37 @@
+{
+ "key": "1f4f6cff684dfda4",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!A2",
+    "problem": "The formula should be 'Month 0' instead of 'Month' | B2: 'Storage (GB)' | C2: 'Storage Cost' | D2: 'Retention Cost' | E2: 'Downsampling Cost' | F2: 'Total Cost'",
+    "fix": "A2: \"0\"",
+    "confidence": "high"
+   },
+   {
+    "cell": "Monthly Storage Cost!F3",
+    "problem": "The formula should sum all costs, but it only sums retention and downsampling costs.",
+    "fix": "F3: =SUM(C3:E3)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Monthly Storage Cost!F17",
+    "problem": "The formula should sum all total costs, but it only sums the costs from the previous sheet.",
+    "fix": "F17: =SUM(F3:F16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B2",
+    "problem": "The formula should reference the total cost from the previous sheet, but it references the wrong cell.",
+    "fix": "B2: ='Monthly Storage Cost'!F17",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B3",
+    "problem": "The formula should reference the total cost from the previous sheet, but it references the wrong cell.",
+    "fix": "B3: ='Monthly Storage Cost'!F17",
+    "confidence": "high"
+   }
+  ]
+ }
+}

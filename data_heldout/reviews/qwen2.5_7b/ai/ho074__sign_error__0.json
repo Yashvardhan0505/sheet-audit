@@ -1,0 +1,67 @@
+{
+ "key": "e0e925256e05db0d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!B2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!B2.",
+    "fix": "=Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!C2.",
+    "fix": "=Inputs!C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D2",
+    "problem": "The formula should be a reference to the input cell, not a direct value. It should be =Inputs!B2*(1+Inputs!$B$4)^(A2-1)*Inputs!C2*(1+Inputs!$B$5)^(A2-1).",
+    "fix": "=Inputs!B2*(1+Inputs!$B$4)^(A2-1)*Inputs!C2*(1+Inputs!$B$5)^(A2-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!B3",
+    "problem": "The formula should reference the previous year's data rate, not the input cell. It should be =B2*(1+Inputs!$B$4).",
+    "fix": "=B2*(1+Inputs!$B$4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!C3",
+    "problem": "The formula should reference the previous year's cost per GB, not the input cell. It should be =C2*(1+Inputs!$B$5).",
+    "fix": "=C2*(1+Inputs!$B$5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D3",
+    "problem": "The formula should reference the previous year's total cost per pass, not the input cell. It should be =B3*C3.",
+    "fix": "=B3*C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!B7",
+    "problem": "The SUM range should include all years, not just D3:D5. It should be =SUM(D3:D5).",
+    "fix": "=SUM(D3:D6)",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The AVERAGE range should include all years, not just D3:D5. It should be =AVERAGE(D3:D5).",
+    "fix": "=AVERAGE(D3:D6)",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!F7",
+    "problem": "The MIN range should include all years, not just D3:D5. It should be =MIN(D3:D5).",
+    "fix": "=MIN(D3:D6)",
+    "confidence": "medium"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!H7",
+    "problem": "The MAX range should include all years, not just D3:D5. It should be =MAX(D3:D5).",
+    "fix": "=MAX(D3:D6)",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "key": "a8feb6cb790a2a66",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Breakdown!B2",
+    "problem": "The formula should be =Inputs!B4, not =Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B4.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!D2",
+    "problem": "The formula should be =Inputs!B3, not =Inputs!B2.",
+    "fix": "Change the formula to =Inputs!B3.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Breakdown!E2",
+    "problem": "The formula should be =B2*C2*D2, not =E2.",
+    "fix": "Change the formula to =B2*C2*D2.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

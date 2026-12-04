@@ -1,0 +1,19 @@
+{
+ "key": "dd992bad69be3d69",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The formula should be =MAX(D3:D5) instead of =MIN(D3:D5) to find the maximum cost per pass over the years.",
+    "fix": "=MAX(D3:D5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!H7",
+    "problem": "The formula should be =MAX(D3:D5) instead of =MIN(D3:D5) to find the maximum cost per pass over the years.",
+    "fix": "=MAX(D3:D5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

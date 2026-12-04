@@ -1,0 +1,31 @@
+{
+ "key": "2c7c10edd2d3da77",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!B4",
+    "problem": "The formula references a cell that is not yet defined (A4).",
+    "fix": "Change the formula to =Inputs!$B$9*(1+Inputs!$B$11)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Monthly Storage Cost!F17",
+    "problem": "The formula references a cell that is not yet defined (B16).",
+    "fix": "Change the formula to =SUM(F3:F16)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B3",
+    "problem": "The formula references a cell that is not yet defined (Monthly Storage Cost!F17).",
+    "fix": "Change the formula to ='Monthly Storage Cost'!F17",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B17",
+    "problem": "The formula references a cell that is not yet defined (B16).",
+    "fix": "Change the formula to =SUM(B3:B16)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "key": "7b21543eb4c68431",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula should reference the correct input cell. It should be =B5*Inputs!$B$3*24*30 instead of =B5*Inputs!$B$3*24*30.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D5",
+    "problem": "The formula should reference the correct input cell. It should be =B5*Inputs!$B$2*24*365 instead of =B5*Inputs!$B$2*24*365.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!E5",
+    "problem": "The formula should reference the correct input cell. It should be =B5*Inputs!$B$6 instead of =B5*Inputs!$B$6.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F5",
+    "problem": "The formula should reference the correct input cell. It should be =E5*Inputs!$B$3*24*365 instead of =E5*Inputs!$B$3*24*365.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G5",
+    "problem": "The formula should reference the correct input cells. It should be =D5+F5 instead of =D5+F5.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "The formula should sum the correct range. It should be =SUM(D5:D6) instead of =SUM(D5:D6).",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "The formula should sum the correct range. It should be =SUM(F5:F6) instead of =SUM(F5:F6).",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "The formula should sum the correct range. It should be =SUM(G5:G6) instead of =SUM(G5:G6).",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!A9",
+    "problem": "The formula should reference the correct input cell. It should be =G7*Inputs!$B$7 instead of =G7*Inputs!$B$7.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!A11",
+    "problem": "The formula should reference the correct input cell. It should be =G7+B9 instead of =G7+B9.",
+    "fix": "No change needed as the formula is correct.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

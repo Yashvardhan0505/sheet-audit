@@ -1,0 +1,55 @@
+{
+ "key": "611ddbea2cb79441",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Power and Cooling Budget!C5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$3*24*30",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!E5",
+    "problem": "The formula references B5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =B5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F5",
+    "problem": "The formula references E5, which is not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =E5*Inputs!$B$3*24*365",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G5",
+    "problem": "The formula references D5 and E5, which are not defined in the Inputs sheet. It should reference Inputs!B3.",
+    "fix": "Change the formula to =D5+F5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!D7",
+    "problem": "The formula references D5 and D6, but D6 is not defined. It should reference D4 or D6 should be defined.",
+    "fix": "Change the formula to =AVERAGE(D5:D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!F7",
+    "problem": "The formula references F5 and F6, but F6 is not defined. It should reference F4 or F6 should be defined.",
+    "fix": "Change the formula to =SUM(F5:F4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Power and Cooling Budget!G7",
+    "problem": "The formula references G5 and G6, but G6 is not defined. It should reference G4 or G6 should be defined.",
+    "fix": "Change the formula to =SUM(G5:G4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

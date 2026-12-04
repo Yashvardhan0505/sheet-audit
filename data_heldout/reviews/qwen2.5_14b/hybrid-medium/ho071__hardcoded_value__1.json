@@ -1,0 +1,37 @@
+{
+ "key": "d6d30a3ace4e3b39",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "F1 is correctly set to a static label since it's the header row for Revenue, not a formula to compute revenue.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "G1 is correctly set to a static label since it's the header row for App Store Share, not a formula to compute the share.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "B2 is correctly set to 1 as it represents the first month, while B3 and onwards follow the growth rate formula.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "D1 is correctly set as a label, while D2 and onwards are the actual calculations of net change.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "F1 is correctly set as a label, while F2 and onwards are the actual calculations of total cost.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "C2 is correctly set to 0 as it represents the first month with no churned subscribers, while C3 and onwards follow the churn rate formula.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

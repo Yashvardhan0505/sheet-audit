@@ -1,0 +1,13 @@
+{
+ "key": "341055cd7aa3ff40",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!D6",
+    "problem": "The formula should reference the 'Subtotal' row (D5) instead of re-computing the sum.",
+    "fix": "=Project Budget!D5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

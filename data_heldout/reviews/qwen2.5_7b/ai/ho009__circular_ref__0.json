@@ -1,0 +1,19 @@
+{
+ "key": "611077f6f39cdd00",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!D5",
+    "problem": "The formula references itself, causing a recursion error.",
+    "fix": "Change the formula to =SUM(D2:D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!D6",
+    "problem": "The formula references D5, which is incorrect as it should be a new total.",
+    "fix": "Change the formula to =D5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

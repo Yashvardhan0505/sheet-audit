@@ -1,0 +1,25 @@
+{
+ "key": "bd50629e5288552f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!F3",
+    "problem": "The formula in F3 should be =SUM(C3:D3)+E3, but it is missing the downsampling cost E3.",
+    "fix": "Change the formula to =SUM(C3:D3)+E3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B3",
+    "problem": "The formula in B3 should reference the total cost for the first month, not the total cost from the 'Monthly Storage Cost' sheet.",
+    "fix": "Change the formula to ='Monthly Storage Cost'!F3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B17",
+    "problem": "The formula in B17 should sum the yearly costs, but it is referencing the monthly total cost.",
+    "fix": "Change the formula to =SUM(B3:B16)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

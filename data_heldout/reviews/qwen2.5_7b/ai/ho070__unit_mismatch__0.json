@@ -1,0 +1,25 @@
+{
+ "key": "c47be1525e324803",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Comparison!D4",
+    "problem": "The formula should be =B4-C4, but it is =D4. This will result in incorrect net cost savings.",
+    "fix": "=B4-C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!E4",
+    "problem": "The formula should be =D4/(1+Inputs!$G$3)^A4, but it is =E4. This will result in incorrect net present value (NPV) of cost savings.",
+    "fix": "=D4/(1+Inputs!$G$3)^A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!F4",
+    "problem": "The formula should be =SUM(E4:E7), but it is =SUM(E4:E7). This is correct, but the formula is redundant and could be simplified to just =E4+E5+E6+E7.",
+    "fix": "=E4+E5+E6+E7",
+    "confidence": "medium"
+   }
+  ]
+ }
+}

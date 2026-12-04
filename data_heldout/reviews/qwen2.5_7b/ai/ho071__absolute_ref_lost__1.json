@@ -1,0 +1,25 @@
+{
+ "key": "b14f0d72bda5429d",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Revenue!B3",
+    "problem": "The formula should be =Inputs!$B$3 * (1 + Inputs!$B$6) instead of =Inputs!$B$3",
+    "fix": "=Inputs!$B$3 * (1 + Inputs!$B$6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!C3",
+    "problem": "The formula should be =0 instead of =0",
+    "fix": "=0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Costs!B5",
+    "problem": "The formula should be =Inputs!$B$3 * (1 + Inputs!$B$6)^3 instead of =Inputs!B6 * (1 + Inputs!$B$6)^3",
+    "fix": "=Inputs!$B$3 * (1 + Inputs!$B$6)^3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

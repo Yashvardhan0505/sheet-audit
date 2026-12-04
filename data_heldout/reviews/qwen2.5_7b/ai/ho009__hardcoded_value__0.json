@@ -1,0 +1,25 @@
+{
+ "key": "beb35a03ab420c06",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!C2",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B2, not Inputs!B$2.",
+    "fix": "Change the formula to =Inputs!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C3",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B3, not Inputs!B$3.",
+    "fix": "Change the formula to =Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Project Budget!C4",
+    "problem": "The formula should reference the correct input cell, which is Inputs!B4, not Inputs!B$4.",
+    "fix": "Change the formula to =Inputs!B4",
+    "confidence": "high"
+   }
+  ]
+ }
+}

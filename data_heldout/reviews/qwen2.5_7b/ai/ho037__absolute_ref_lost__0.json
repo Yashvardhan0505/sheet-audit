@@ -1,0 +1,31 @@
+{
+ "key": "2bdd5598efee25b9",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Runtime!C2",
+    "problem": "The formula should be =Inputs!$B$10*(1+Inputs!$B$7)^0, but it is missing the initial number of jobs. It should be =Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0 to correctly calculate the number of jobs for January.",
+    "fix": "=Inputs!$B$10*(1+Inputs!$B$7)^0*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!D2",
+    "problem": "The formula should be =Inputs!$B$11, but it is missing the initial job runtime. It should be =Inputs!$B$11 to correctly calculate the job runtime for January.",
+    "fix": "=Inputs!$B$11",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!G2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5, but it is missing the initial job runtime. It should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*(1+Inputs!$B$5)^0 to correctly calculate the daily job cost for January.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Runtime!H2",
+    "problem": "The formula should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5, but it is missing the initial job runtime. It should be =Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5*(1+Inputs!$B$5)^0 to correctly calculate the total monthly cost for January.",
+    "fix": "=Inputs!$B$2*Inputs!$B$3*Inputs!$B$4*Inputs!$B$5*Inputs!$B$5*(1+Inputs!$B$5)^0",
+    "confidence": "high"
+   }
+  ]
+ }
+}

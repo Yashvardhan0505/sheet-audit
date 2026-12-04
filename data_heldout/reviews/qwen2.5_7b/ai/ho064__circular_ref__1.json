@@ -1,0 +1,19 @@
+{
+ "key": "7eb62bd164890370",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!B17",
+    "problem": "The formula uses a relative reference to 'Monthly Storage Cost'!F17, which will shift when copied down. It should be an absolute reference: ='Monthly Storage Cost'!$F$17",
+    "fix": "Change the formula to ='Monthly Storage Cost'!$F$17",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B17",
+    "problem": "The formula sums a range that includes an empty cell (B16), which should be B15. The range should be corrected to B3:B15.",
+    "fix": "Change the formula to =SUM(B3:B15)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

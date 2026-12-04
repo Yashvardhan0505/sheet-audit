@@ -1,0 +1,25 @@
+{
+ "key": "077c90895427ff55",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!F3",
+    "problem": "The formula should be =D3*E3, not =D4*E4. The formula in F3 is copied from F4, which should be D3*E3.",
+    "fix": "Change F3 to =D3*E3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "The formula should be =SUM(G3:G5), not =SUM(G3:G5). The range is correct, but the formula is redundant.",
+    "fix": "Remove the formula in G6 as it is redundant.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H6",
+    "problem": "The formula should be =SUM(H3:H5), not =SUM(H3:H5). The range is correct, but the formula is redundant.",
+    "fix": "Remove the formula in H6 as it is redundant.",
+    "confidence": "high"
+   }
+  ]
+ }
+}

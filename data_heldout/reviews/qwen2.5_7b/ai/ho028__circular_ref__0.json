@@ -1,0 +1,31 @@
+{
+ "key": "4f7bba9719d2b41f",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Evaluation!B2",
+    "problem": "The formula should be =Inputs!$B$2*(1+Inputs!$C$2) instead of =Inputs!$B$2*(1+Inputs!$C$2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=Inputs!$B$2*(1+Inputs!$C$2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F2",
+    "problem": "The formula should be =SUM(B2,E2) instead of =SUM(B2:E2) -> 0. The -> 0 is unnecessary and incorrect.",
+    "fix": "=SUM(B2,E2)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!A3",
+    "problem": "The formula should be =A2+1 instead of =A2+1 -> 2. The -> 2 is unnecessary and incorrect.",
+    "fix": "=A2+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Evaluation!F5",
+    "problem": "The formula should be =SUM(B5,D5,E5) instead of =SUM(B5:E5) -> '#EXC RecursionError: Do you need to use cycles=True?'. The -> is unnecessary and incorrect, and the formula should only sum the relevant cells.",
+    "fix": "=SUM(B5,D5,E5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

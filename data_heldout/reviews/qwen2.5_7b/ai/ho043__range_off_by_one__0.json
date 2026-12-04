@@ -1,0 +1,19 @@
+{
+ "key": "9d1ab8ea0d8570fe",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Team Utilization!D2",
+    "problem": "The formula should be an absolute reference to the total GPUs, not a relative one. It should be =($B2*24)-C2.",
+    "fix": "=($B$2*24)-C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Team Utilization!G2",
+    "problem": "The formula should sum the costs for all teams, not just the first two. It should be =SUM(E2:E4).",
+    "fix": "=SUM(E2:E4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

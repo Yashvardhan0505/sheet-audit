@@ -1,0 +1,37 @@
+{
+ "key": "0327db414e0c7e51",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "D1 is a header row and does not follow the same formula pattern as D2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "F1 is a header row and does not follow the same formula pattern as F2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "G1 is a header row and does not follow the same formula pattern as G2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "B2 is the first month's value and does not follow the same formula pattern as B3, which calculates the next month's value based on the growth rate.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "D1 is a header row and does not follow the same formula pattern as D2.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "F1 is a header row and does not follow the same formula pattern as F2.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

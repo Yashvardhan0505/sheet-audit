@@ -1,0 +1,79 @@
+{
+ "key": "856149d24ea0e2b7",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!F3",
+    "problem": "The formula should be =D3*E3, but it is using the value from B3 instead of E3.",
+    "fix": "Change the formula to =D3*E3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G3",
+    "problem": "The formula should be =F3*Inputs!$B$3, but it is using the value from B3 instead of B$3.",
+    "fix": "Change the formula to =F3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H3",
+    "problem": "The formula should be =G3*Inputs!$C$3, but it is using the value from C3 instead of C$3.",
+    "fix": "Change the formula to =G3*Inputs!$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I3",
+    "problem": "The formula should be =G3+H3, but it is using the value from I3 instead of H3.",
+    "fix": "Change the formula to =G3+H3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!F4",
+    "problem": "The formula should be =D4*E4, but it is using the value from B4 instead of E4.",
+    "fix": "Change the formula to =D4*E4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G4",
+    "problem": "The formula should be =F4*Inputs!$B$3, but it is using the value from B4 instead of B$3.",
+    "fix": "Change the formula to =F4*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H4",
+    "problem": "The formula should be =G4*Inputs!$C$3, but it is using the value from C4 instead of C$3.",
+    "fix": "Change the formula to =G4*Inputs!$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I4",
+    "problem": "The formula should be =G4+H4, but it is using the value from I4 instead of H4.",
+    "fix": "Change the formula to =G4+H4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!F5",
+    "problem": "The formula should be =D5*E5, but it is using the value from B5 instead of E5.",
+    "fix": "Change the formula to =D5*E5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G5",
+    "problem": "The formula should be =F5*Inputs!$B$3, but it is using the value from B5 instead of B$3.",
+    "fix": "Change the formula to =F5*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H5",
+    "problem": "The formula should be =G5*Inputs!$C$3, but it is using the value from C5 instead of C$3.",
+    "fix": "Change the formula to =G5*Inputs!$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I5",
+    "problem": "The formula should be =G5+H5, but it is using the value from I5 instead of H5.",
+    "fix": "Change the formula to =G5+H5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

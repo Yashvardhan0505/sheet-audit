@@ -1,0 +1,13 @@
+{
+ "key": "26ff175af099f21c",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Project Budget!D6",
+    "problem": "The formula in D6 should be =SUM(D2:D4) instead of =D5 to calculate the total cost.",
+    "fix": "=SUM(D2:D4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "key": "f47c054008dd7dbd",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Dependencies!F3",
+    "problem": "The formula should be =D3*E3, but it is using the value from B3 instead of E3.",
+    "fix": "Change the formula to =D3*E3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G3",
+    "problem": "The formula should be =F3*Inputs!$B$3, but it is using the value from B3 instead of B$3.",
+    "fix": "Change the formula to =F3*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H3",
+    "problem": "The formula should be =G3*Inputs!$C$3, but it is using the value from C3 instead of C$3.",
+    "fix": "Change the formula to =G3*Inputs!$C$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I3",
+    "problem": "The formula should be =G3+H3, but it is using the value from I3 instead of H3.",
+    "fix": "Change the formula to =G3+H3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!G6",
+    "problem": "The formula should be =SUM(G3:G5), but it is using the value from G3 instead of G5.",
+    "fix": "Change the formula to =SUM(G3:G5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!H6",
+    "problem": "The formula should be =SUM(H3:H5), but it is using the value from H3 instead of H5.",
+    "fix": "Change the formula to =SUM(H3:H5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Dependencies!I6",
+    "problem": "The formula should be =SUM(I3:I5), but it is using the value from I3 instead of I5.",
+    "fix": "Change the formula to =SUM(I3:I5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

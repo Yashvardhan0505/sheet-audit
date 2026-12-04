@@ -1,0 +1,37 @@
+{
+ "key": "e8f71fa43d263188",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Budget!B4",
+    "problem": "Incorrect reference. Should be =Inputs!B3.",
+    "fix": "=Inputs!B3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B5",
+    "problem": "Incorrect reference. Should be =Inputs!B4.",
+    "fix": "=Inputs!B4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B6",
+    "problem": "Incorrect reference. Should be =Inputs!B5.",
+    "fix": "=Inputs!B5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B7",
+    "problem": "Incorrect reference. Should be =Inputs!B6.",
+    "fix": "=Inputs!B6",
+    "confidence": "high"
+   },
+   {
+    "cell": "Budget!B10",
+    "problem": "Incorrect formula. Should be =SUM(B3:B8, B4:B8).",
+    "fix": "=SUM(B3:B8, B4:B8)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

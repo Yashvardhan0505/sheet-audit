@@ -1,0 +1,145 @@
+{
+ "key": "209030ec8ed1ee59",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Revenue!C2",
+    "problem": "Incorrect formula. The formula should be = -Inputs!$B$5 * E2.",
+    "fix": "= -Inputs!$B$5 * E2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!D2",
+    "problem": "Incorrect formula. The formula should be = B2 + C2.",
+    "fix": "= B2 + C2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!E2",
+    "problem": "Incorrect formula. The formula should be = Inputs!$B$7 + D2.",
+    "fix": "= Inputs!$B$7 + D2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!F2",
+    "problem": "Incorrect formula. The formula should be = E2 * Inputs!$B$4.",
+    "fix": "= E2 * Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!G2",
+    "problem": "Incorrect formula. The formula should be = F2 * Inputs!$B$1.",
+    "fix": "= F2 * Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!B3",
+    "problem": "Incorrect formula. The formula should be = Inputs!$B$3 * (1 + Inputs!$B$6).",
+    "fix": "= Inputs!$B$3 * (1 + Inputs!$B$6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!C3",
+    "problem": "Incorrect formula. The formula should be = -Inputs!$B$5 * E2.",
+    "fix": "= -Inputs!$B$5 * E2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!D3",
+    "problem": "Incorrect formula. The formula should be = B3 + C3.",
+    "fix": "= B3 + C3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!E3",
+    "problem": "Incorrect formula. The formula should be = E2 + D3.",
+    "fix": "= E2 + D3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!F3",
+    "problem": "Incorrect formula. The formula should be = E3 * Inputs!$B$4.",
+    "fix": "= E3 * Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!G3",
+    "problem": "Incorrect formula. The formula should be = F3 * Inputs!$B$1.",
+    "fix": "= F3 * Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!B4",
+    "problem": "Incorrect formula. The formula should be = Inputs!$B$3 * (1 + Inputs!$B$6).",
+    "fix": "= Inputs!$B$3 * (1 + Inputs!$B$6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!C4",
+    "problem": "Incorrect formula. The formula should be = -Inputs!$B$5 * E3.",
+    "fix": "= -Inputs!$B$5 * E3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!D4",
+    "problem": "Incorrect formula. The formula should be = B4 + C4.",
+    "fix": "= B4 + C4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!E4",
+    "problem": "Incorrect formula. The formula should be = E3 + D4.",
+    "fix": "= E3 + D4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!F4",
+    "problem": "Incorrect formula. The formula should be = E4 * Inputs!$B$4.",
+    "fix": "= E4 * Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!G4",
+    "problem": "Incorrect formula. The formula should be = F4 * Inputs!$B$1.",
+    "fix": "= F4 * Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!B5",
+    "problem": "Incorrect formula. The formula should be = Inputs!$B$3 * (1 + Inputs!$B$6).",
+    "fix": "= Inputs!$B$3 * (1 + Inputs!$B$6)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!C5",
+    "problem": "Incorrect formula. The formula should be = -Inputs!$B$5 * E4.",
+    "fix": "= -Inputs!$B$5 * E4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!D5",
+    "problem": "Incorrect formula. The formula should be = B5 + C5.",
+    "fix": "= B5 + C5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!E5",
+    "problem": "Incorrect formula. The formula should be = E4 + D5.",
+    "fix": "= E4 + D5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!F5",
+    "problem": "Incorrect formula. The formula should be = E5 * Inputs!$B$4.",
+    "fix": "= E5 * Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!G5",
+    "problem": "Incorrect formula. The formula should be = F5 * Inputs!$B$1.",
+    "fix": "= F5 * Inputs!$B$1",
+    "confidence": "high"
+   }
+  ]
+ }
+}

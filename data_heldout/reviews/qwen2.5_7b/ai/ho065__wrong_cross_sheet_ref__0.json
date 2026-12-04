@@ -1,0 +1,85 @@
+{
+ "key": "f0abcdd890a0fd65",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Floor Costs!B3",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B1*Inputs!A4.",
+    "fix": "=Inputs!B1*Inputs!A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!C3",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B2*Inputs!A5.",
+    "fix": "=Inputs!B2*Inputs!A5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!D3",
+    "problem": "Formula references the wrong input cells. It should be (Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3.",
+    "fix": "(Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!F3",
+    "problem": "The formula should sum the total costs for all floors, not just the first three. It should be =SUM(B3:B6)/4.",
+    "fix": "=SUM(B3:B6)/4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!B4",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B1*Inputs!A4.",
+    "fix": "=Inputs!B1*Inputs!A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!C4",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B2*Inputs!A5.",
+    "fix": "=Inputs!B2*Inputs!A5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!D4",
+    "problem": "Formula references the wrong input cells. It should be (Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3.",
+    "fix": "(Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!B5",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B1*Inputs!A4.",
+    "fix": "=Inputs!B1*Inputs!A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!C5",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B2*Inputs!A5.",
+    "fix": "=Inputs!B2*Inputs!A5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!D5",
+    "problem": "Formula references the wrong input cells. It should be (Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3.",
+    "fix": "(Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!B6",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B1*Inputs!A4.",
+    "fix": "=Inputs!B1*Inputs!A4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!C6",
+    "problem": "Formula references the wrong input cell. It should be Inputs!B2*Inputs!A5.",
+    "fix": "=Inputs!B2*Inputs!A5",
+    "confidence": "high"
+   },
+   {
+    "cell": "Floor Costs!D6",
+    "problem": "Formula references the wrong input cells. It should be (Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3.",
+    "fix": "(Inputs!B1*Inputs!A4+Inputs!B2*Inputs!A5)*Inputs!A3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

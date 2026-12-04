@@ -1,0 +1,13 @@
+{
+ "key": "742c0aa55d3067a9",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!C5",
+    "problem": "The formula uses a subtraction where it should be addition. The correct formula should be =Inputs!B4 * (1 + Inputs!B3) ^ 3.",
+    "fix": "Replace the formula with =Inputs!B4 * (1 + Inputs!B3) ^ 3",
+    "confidence": "high"
+   }
+  ]
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "key": "2ca67d398f6bf4f8",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Revenue!C2",
+    "problem": "The formula should be = -Inputs!$B$5 * E2, but it is missing the negative sign.",
+    "fix": "Change the formula to = -Inputs!$B$5 * E2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Revenue!G2",
+    "problem": "The formula should be = F2 * Inputs!$B$1, but it is missing the reference to the revenue share rate.",
+    "fix": "Change the formula to = F2 * Inputs!$B$1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Costs!F2",
+    "problem": "The formula should be = E2 * Inputs!$B$2, but it is missing the reference to the infrastructure cost per subscriber.",
+    "fix": "Change the formula to = E2 * Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Costs!F3",
+    "problem": "The formula should be = E3 * Inputs!$B$2, but it is missing the reference to the infrastructure cost per subscriber.",
+    "fix": "Change the formula to = E3 * Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Costs!F4",
+    "problem": "The formula should be = E4 * Inputs!$B$2, but it is missing the reference to the infrastructure cost per subscriber.",
+    "fix": "Change the formula to = E4 * Inputs!$B$2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Costs!F5",
+    "problem": "The formula should be = E5 * Inputs!$B$2, but it is missing the reference to the infrastructure cost per subscriber.",
+    "fix": "Change the formula to = E5 * Inputs!$B$2",
+    "confidence": "high"
+   }
+  ]
+ }
+}

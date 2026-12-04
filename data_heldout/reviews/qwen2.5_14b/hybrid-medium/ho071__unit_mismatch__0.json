@@ -1,0 +1,42 @@
+{
+ "key": "d47ea3449e9730e1",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "D1 is a header row and does not follow the same pattern as D2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 1,
+    "reason": "F1 is a header row and does not follow the same pattern as F2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 2,
+    "reason": "G1 is a header row and does not follow the same pattern as G2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 3,
+    "reason": "B2 is the first month's value and does not follow the same pattern as B3, which is the second month's value with growth applied.",
+    "verdict": "intended"
+   },
+   {
+    "id": 4,
+    "reason": "D1 is a header row and does not follow the same pattern as D2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 5,
+    "reason": "F1 is a header row and does not follow the same pattern as F2, which is a calculation row.",
+    "verdict": "intended"
+   },
+   {
+    "id": 6,
+    "reason": "C2 is the first month's churned subscribers, which is zero as it's the initial state, and does not follow the same pattern as C3, which is the second month's churned subscribers.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

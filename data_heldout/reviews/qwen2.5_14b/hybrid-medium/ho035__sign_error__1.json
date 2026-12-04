@@ -1,0 +1,12 @@
+{
+ "key": "7ffff5c6a9a710d8",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "D3 uses addition because the number of upgrades is the difference between the target and current dependencies plus the current dependencies, while D4 uses subtraction because it calculates the difference between target and current dependencies directly.",
+    "verdict": "intended"
+   }
+  ]
+ }
+}

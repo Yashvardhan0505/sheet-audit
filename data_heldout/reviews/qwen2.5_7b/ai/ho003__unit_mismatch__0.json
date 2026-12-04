@@ -1,0 +1,49 @@
+{
+ "key": "cef888e944250cbb",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Comparison!A5",
+    "problem": "The formula should be =A4+1, but it is =A6+1. This will cause the year to be off by one in subsequent rows.",
+    "fix": "=A4+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!A6",
+    "problem": "The formula should be =A5+1, but it is =A5+1. This is redundant and can be simplified to just =A5+1.",
+    "fix": "=A5+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!A7",
+    "problem": "The formula should be =A6+1, but it is =A6+1. This is redundant and can be simplified to just =A6+1.",
+    "fix": "=A6+1",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!B4",
+    "problem": "The formula should be =B3*(1+Inputs!$B$7), but it is =B3*(1+Inputs!$B$7). This is redundant and can be simplified to just =B3*(1+Inputs!$B$7).",
+    "fix": "=B3*(1+Inputs!$B$7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!C4",
+    "problem": "The formula should be =C3*(1+Inputs!$B$8), but it is =C3*(1+Inputs!$B$8). This is redundant and can be simplified to just =C3*(1+Inputs!$B$8).",
+    "fix": "=C3*(1+Inputs!$B$8)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!D4",
+    "problem": "The formula should be =D3*(1+Inputs!$B$7), but it is =D3*(1+Inputs!$B$7). This is redundant and can be simplified to just =D3*(1+Inputs!$B$7).",
+    "fix": "=D3*(1+Inputs!$B$7)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Comparison!E4",
+    "problem": "The formula should be =E3*(1+Inputs!$B$8), but it is =E3*(1+Inputs!$B$8). This is redundant and can be simplified to just =E3*(1+Inputs!$B$8).",
+    "fix": "=E3*(1+Inputs!$B$8)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

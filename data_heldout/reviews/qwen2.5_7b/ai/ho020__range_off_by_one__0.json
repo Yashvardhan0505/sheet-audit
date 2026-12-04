@@ -1,0 +1,73 @@
+{
+ "key": "ffda069ad2e7cc82",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Escalations!B2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or be set to a default value if no data is available.",
+    "fix": "Replace with =0 if no previous month data is available, or reference the correct previous month cell.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or be set to a default value if no data is available.",
+    "fix": "Replace with =0 if no previous month data is available, or reference the correct previous month cell.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D2",
+    "problem": "The formula references itself, which is incorrect. It should reference the value from the previous month or be set to a default value if no data is available.",
+    "fix": "Replace with =0 if no previous month data is available, or reference the correct previous month cell.",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!C5",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =SUM(C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Escalations!D5",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =SUM(D2:D4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B2",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =Escalations!B2",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C2",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =Escalations!B2*Inputs!$B$3",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D2",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =Escalations!B2*Inputs!$B$4",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!B5",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =SUM(Escalations!B2:B4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!C5",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =SUM(Escalations!C2:C4)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Costs!D5",
+    "problem": "The formula references cells in the wrong sheet. It should reference the correct cells in the 'Escalations' sheet.",
+    "fix": "Replace with =SUM(Escalations!D2:D4)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

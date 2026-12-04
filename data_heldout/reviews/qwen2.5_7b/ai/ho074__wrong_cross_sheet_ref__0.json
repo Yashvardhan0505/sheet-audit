@@ -1,0 +1,19 @@
+{
+ "key": "ba973ecfa490ad80",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Cost Per Pass!B2",
+    "problem": "The formula uses Inputs!B2, but the intended reference should be Inputs!B$2 to ensure it doesn't shift when copied down.",
+    "fix": "Change the formula to =Inputs!$B$2*(1+Inputs!$B$4)^(A3-1)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Cost Per Pass!D7",
+    "problem": "The formula uses MIN instead of MAX to find the maximum cost per pass over years.",
+    "fix": "Change the formula to =MAX(D3:D5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

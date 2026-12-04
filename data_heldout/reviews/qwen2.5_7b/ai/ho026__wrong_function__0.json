@@ -1,0 +1,19 @@
+{
+ "key": "bfb6537a4f7e2ab3",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!D2",
+    "problem": "The formula in D2 is summing only B2:B5, but it should be summing B2:B5 and C2:C5 to get the average of both metrics.",
+    "fix": "Change D2 to =AVERAGE(B2:B5, C2:C5)",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D3",
+    "problem": "The formula in D3 is calculating the average of C2:C5, but it should be calculating the average of the change failure rates for Q2, Q3, and Q4.",
+    "fix": "Change D3 to =AVERAGE(C3:C5)",
+    "confidence": "high"
+   }
+  ]
+ }
+}

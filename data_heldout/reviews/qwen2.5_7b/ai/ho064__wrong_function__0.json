@@ -1,0 +1,25 @@
+{
+ "key": "779b4f227818c435",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Monthly Storage Cost!A3",
+    "problem": "The formula in A3 should be =0, not 0 | B3: =Inputs!$B$9*(1+Inputs!$B$11)^A3 -> 1000",
+    "fix": "Change A3 to =0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Monthly Storage Cost!F17",
+    "problem": "The formula in F17 should be =SUM(F3:F16) / 12 to get the average monthly cost, not =SUM(F3:F16)",
+    "fix": "Change F17 to =SUM(F3:F16) / 12",
+    "confidence": "high"
+   },
+   {
+    "cell": "Yearly Storage Cost!B17",
+    "problem": "The formula in B17 should be =Monthly Storage Cost!F17 * 12 to get the yearly cost, not ='Monthly Storage Cost'!F17",
+    "fix": "Change B17 to =Monthly Storage Cost!F17 * 12",
+    "confidence": "high"
+   }
+  ]
+ }
+}

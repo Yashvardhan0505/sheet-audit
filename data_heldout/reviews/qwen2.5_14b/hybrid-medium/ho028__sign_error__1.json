@@ -1,0 +1,12 @@
+{
+ "key": "b8bb6900f0e24eeb",
+ "answer": {
+  "verdicts": [
+   {
+    "id": 0,
+    "reason": "The formula in C3 uses (1-Inputs!$C$3) while the pattern in C4 uses (1+Inputs!$C$3). Since C3 is subtracting the improvement rate instead of adding it, this is a mistake.",
+    "verdict": "mistake"
+   }
+  ]
+ }
+}

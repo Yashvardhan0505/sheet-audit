@@ -1,0 +1,19 @@
+{
+ "key": "7d6d6dbb78d16d98",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet: Inputs!B3",
+    "problem": "The value is a formula (}=0.15) instead of a plain number (0.15).",
+    "fix": "Change the formula to a plain number: 0.15",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet: Results!D8",
+    "problem": "The formula should be (D6-D5)/D5 to calculate the uplift correctly.",
+    "fix": "Change the formula to =(D6-D5)/D5",
+    "confidence": "high"
+   }
+  ]
+ }
+}

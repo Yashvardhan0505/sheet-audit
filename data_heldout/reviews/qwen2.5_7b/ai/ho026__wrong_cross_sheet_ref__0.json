@@ -1,0 +1,31 @@
+{
+ "key": "2be2f1985cc22885",
+ "answer": {
+  "findings": [
+   {
+    "cell": "Sheet!D2",
+    "problem": "The formula in D2 is calculating the average of the change failure rate, but it should be calculating the average of the deployment frequency.",
+    "fix": "Change the formula in D2 to =AVERAGE(B2:B5) -> 0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D3",
+    "problem": "The formula in D3 is calculating the average of the change failure rate, but it should be calculating the average of the deployment frequency.",
+    "fix": "Change the formula in D3 to =AVERAGE(B2:B5) -> 0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D4",
+    "problem": "The formula in D4 is calculating the average of the change failure rate, but it should be calculating the average of the deployment frequency.",
+    "fix": "Change the formula in D4 to =AVERAGE(B2:B5) -> 0",
+    "confidence": "high"
+   },
+   {
+    "cell": "Sheet!D5",
+    "problem": "The formula in D5 is calculating the average of the change failure rate, but it should be calculating the average of the deployment frequency.",
+    "fix": "Change the formula in D5 to =AVERAGE(B2:B5) -> 0",
+    "confidence": "high"
+   }
+  ]
+ }
+}
